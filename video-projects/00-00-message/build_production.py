@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import math
 import subprocess
+import textwrap
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -148,7 +149,10 @@ def phone(im: Image.Image, x: int, y: int, w: int, h: int, message: str | None, 
     centered(d,(x+w/2,y+145),"UNKNOWN",font(max(13,int(w*.065)),True),(131,174,224,255))
     if message:
         d.rounded_rectangle((x+22,y+190,x+w-22,y+h-65), radius=18, fill=(22,44,75,255), outline=(63,101,151,255), width=2)
-        centered(d,(x+w/2,y+h*.59),message,font(max(15,int(w*.075)),True),(246,249,255,255),spacing=10)
+        message_font_size=max(15,int(w*.075))
+        max_chars=max(9,int((w-58)/(message_font_size*0.58)))
+        wrapped="\n".join(textwrap.fill(line,width=max_chars) for line in message.splitlines())
+        centered(d,(x+w/2,y+h*.59),wrapped,font(message_font_size,True),(246,249,255,255),spacing=10)
     d.ellipse((x+w*.47,y+h-42,x+w*.53,y+h-36),fill=(126,146,174,255))
 
 
