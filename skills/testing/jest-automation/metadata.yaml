@@ -1,0 +1,12 @@
+name: jest-automation
+title: "Jest Testing Engineering"
+category: testing
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Build maintainable JavaScript and TypeScript test suites with Jest, mocks, coverage, async tests, and CI."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
