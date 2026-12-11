@@ -1,0 +1,11 @@
+name: incident-response
+version: 1.0.0
+category: cybersecurity
+subcategory: defensive-security
+language: [text, python, bash]
+tags: [incident-response, defensive-security, secure-development, risk-management]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: high
+requires_human_approval_for: [security-testing, production-containment, credential-revocation, incident-communications]
