@@ -1,0 +1,18 @@
+name: cinematic-background-soundscape
+title: "Cinematic Background Soundscape Design"
+category: media-production
+description: "Build immersive film-style background audio using ambience beds, environmental layers, room tone, spatial perspective, transitions, and automation."
+source_type: original
+source_url: null
+source_commit: null
+source_path: null
+license: pending-repository-policy
+reviewed_at: null
+review_status: draft
+risk_level: medium
+reviewed_by: null
+execution_required_for_review: false
+tags:
+  - cinematic
+  - film
+  - post-production
