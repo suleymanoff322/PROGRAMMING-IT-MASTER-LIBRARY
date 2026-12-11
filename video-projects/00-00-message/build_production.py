@@ -309,9 +309,9 @@ def build_dialogue(locale: str) -> None:
     # Keep the source speech close to a real actor: almost-natural speed/pitch,
     # gentle dynamics only, and no metallic modulation or heavy synthetic effects.
     voice_specs = {
-        "alex": ("-2%", "0Hz", "highpass=f=65,lowpass=f=15500,acompressor=threshold=0.20:ratio=1.5:attack=18:release=190,alimiter=limit=0.96"),
+        "alex": ("-2%", "+0Hz", "highpass=f=65,lowpass=f=15500,acompressor=threshold=0.20:ratio=1.5:attack=18:release=190,alimiter=limit=0.96"),
         "unknown": ("-7%", "-4Hz", "highpass=f=70,lowpass=f=9000,acompressor=threshold=0.20:ratio=1.6:attack=20:release=210,aecho=0.8:0.16:110:0.10,alimiter=limit=0.94"),
-        "noah": ("-1%", "0Hz", "highpass=f=65,lowpass=f=15500,acompressor=threshold=0.20:ratio=1.5:attack=18:release=190,alimiter=limit=0.96"),
+        "noah": ("-1%", "+0Hz", "highpass=f=65,lowpass=f=15500,acompressor=threshold=0.20:ratio=1.5:attack=18:release=190,alimiter=limit=0.96"),
     }
     stem_files=[]
     for speaker, lines in DIALOGUE[locale].items():
