@@ -1,12 +1,20 @@
 name: mlops-engineering
 title: "MLOps Engineering"
 category: ai-ml
-status: draft
-language: en
-maintainer: repository
-origin: original-repository-authored
-summary: "Build reproducible, governed machine-learning delivery pipelines covering data, experiments, models, deployment, monitoring, and rollback."
-files:
-  - SKILL.md
-  - metadata.yaml
-  - audit.md
+description: "Build reproducible, governed machine-learning delivery pipelines covering data, experiments, models, deployment, monitoring, and rollback."
+source_type: original
+source_url: null
+source_commit: null
+source_path: null
+license: pending-repository-policy
+reviewed_at: null
+review_status: draft
+risk_level: medium
+reviewed_by: null
+execution_required_for_review: false
+tags:
+  - mlops
+  - machine-learning
+  - deployment
+  - monitoring
+  - governance
