@@ -37,14 +37,14 @@ MESSAGES = {
 }
 DIALOGUE = {
     "en": {
-        "alex": [(5200, "Who is this? Noah, is that you?"), (13000, "This… can't be real."), (21000, "There's nobody here!")],
+        "alex": [(5200, "Who is this? Noah... is that you?"), (13000, "This… can't be real."), (21000, "There's nobody here!")],
         "unknown": [(33200, "I've never left you.")],
-        "noah": [(40200, "Alex? I'm getting the same message.")],
+        "noah": [(40200, "Alex...? I'm getting the same message.")],
     },
     "de": {
-        "alex": [(5200, "Wer ist das? Noah, bist du das?"), (13000, "Das ... kann nicht sein."), (21000, "Hier ist niemand!")],
+        "alex": [(5200, "Wer ist das? Noah... bist du das?"), (13000, "Das ... kann nicht sein."), (21000, "Hier ist niemand!")],
         "unknown": [(33200, "Ich habe dich nie verlassen.")],
-        "noah": [(40200, "Alex? Ich bekomme dieselbe Nachricht.")],
+        "noah": [(40200, "Alex...? Ich bekomme dieselbe Nachricht.")],
     },
 }
 VOICES = {
