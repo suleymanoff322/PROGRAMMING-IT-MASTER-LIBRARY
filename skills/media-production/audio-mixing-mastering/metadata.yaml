@@ -1,0 +1,18 @@
+name: audio-mixing-mastering
+title: "Audio Mixing and Mastering for Video"
+category: media-production
+description: "Balance dialogue, voiceover, music, and effects with controlled dynamics, loudness, translation checks, and reliable final delivery."
+source_type: original
+source_url: null
+source_commit: null
+source_path: null
+license: pending-repository-policy
+reviewed_at: null
+review_status: draft
+risk_level: medium
+reviewed_by: null
+execution_required_for_review: false
+tags:
+  - audio
+  - sound
+  - editing
