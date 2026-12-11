@@ -1,0 +1,10 @@
+name: api-authentication-security
+version: 1.0.0
+category: backend
+subcategory: api-engineering
+tags: [oauth2, oidc, jwt, sessions, authorization, api-security, csrf]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: high
+requires_human_approval_for: [production-deploy, auth-policy-changes, secret-rotation, destructive-data-changes]
