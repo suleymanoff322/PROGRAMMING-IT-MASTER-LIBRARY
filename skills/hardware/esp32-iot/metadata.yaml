@@ -9,3 +9,14 @@ source_type: original
 license: CC0-1.0
 risk_level: high
 requires_human_approval_for: [electrical-wiring-changes, firmware-production-release, ota-deployments, network-exposure]
+
+# Canonical fields added by repository normalization
+title: "ESP32 and IoT Engineering"
+description: "Develop secure connected-device firmware for ESP32 platforms."
+source_url: null
+source_commit: null
+source_path: null
+reviewed_at: null
+review_status: "draft"
+reviewed_by: null
+execution_required_for_review: false
