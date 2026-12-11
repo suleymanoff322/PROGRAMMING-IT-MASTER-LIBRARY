@@ -71,16 +71,24 @@ Film-style editing covers narrative pacing, scene coverage, screen direction, ma
 
 The localization skills include English spoken naturalness and locale choice, plus German formality (du/Sie), grammar, compounds, pronunciation, and subtitle line breaks. All packages remain drafts pending human review. Confirm rights for footage, music, fonts, recordings, synthetic voices, and likenesses.
 
-## Structural validation
+## Metadata normalization and validation
 
-The GitHub recursive tree was inspected from the `main` branch. All 121 Skill packages had both required sidecars, all 20 category README indexes existed, and the tree response was complete.
+All **121** `metadata.yaml` files were inspected against the 15 canonical fields in `METADATA_SCHEMA.md`. Missing canonical fields were added while preserving existing version, language, subcategory, tag, license, risk, and human-approval data. Missing descriptions were taken from the corresponding Skill frontmatter where available. Unknown source provenance is represented explicitly rather than invented.
 
-This is a repository structure check. It does not establish that all technical recommendations are current, every YAML document parses under every YAML implementation, or any Skill is safe for autonomous production execution. The local validator is a structural/static aid, not a security certification.
+Twenty legacy `source_type` values using `original-repository-authored` were normalized to the canonical enum `original`. All metadata files were then checked for required fields, duplicate top-level keys, allowed source/review/risk enums, boolean format, tag-list format, and category/path alignment. No unresolved issues remained in the GitHub text checks.
+
+All **20** category indexes were checked for local link validity and coverage of every Skill package in their category. Every package has `SKILL.md`, `metadata.yaml`, and `audit.md`.
+
+The repository validator was strengthened to perform these checks locally with `--strict-metadata`, as well as frontmatter/name consistency, duplicate Skill names, local-link safety, root documents, and selected secret-like pattern checks. The script was saved and fetched back from GitHub, but was not executed against a local repository clone in this session. The GitHub API-based file checks described above were performed directly against the current `main` branch.
+
+This is still a structural/static check. It does not establish that all technical recommendations are current, prove full YAML parsing for every YAML edge case, or certify any Skill as safe for autonomous production execution.
 
 ## Recent work
 
 - Added 5 dedicated cinematic post-production Skill packages: cinematic film editing, background soundscape design, foley, film-score editing, and cinematic final audio mix.
 - Updated the media-production category index and root README.
+- Standardized canonical metadata across all 121 Skill packages and corrected 20 legacy source-type values.
+- Strengthened strict validator checks for metadata enums, tags, duplicate keys, package path alignment, and complete category-index coverage.
 - Expanded the inventory with the updated repository totals.
 
 ## Maintenance commands
