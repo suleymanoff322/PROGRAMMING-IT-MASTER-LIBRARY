@@ -1,0 +1,12 @@
+name: powershell-automation
+title: "PowerShell Automation Engineering"
+category: systems
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Write maintainable PowerShell automation with safe parameter handling, error control, remoting boundaries, testing, and logging."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
