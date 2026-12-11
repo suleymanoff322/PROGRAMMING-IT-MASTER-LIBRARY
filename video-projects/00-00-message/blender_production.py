@@ -441,7 +441,7 @@ def build_one_scene(locale, index, duration, out_dir):
     bpy.ops.render.render(animation=True)
     still = frames_dir / "frame_0001.png"
     if still.exists():
-        still.replace(out_dir / f"scene{index:02d}-poster.png")
+        shutil.copy2(still, out_dir / f"scene{index:02d}-poster.png")
     clip = out_dir / f"scene{index:02d}.mp4"
     cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
