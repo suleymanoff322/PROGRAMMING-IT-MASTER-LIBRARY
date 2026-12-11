@@ -24,6 +24,15 @@ All Skill packages should expose a consistent set of metadata fields so reposito
 | `execution_required_for_review` | boolean | Required | Whether review requires controlled execution. Default false. |
 | `tags` | list[string] | Required | Search and grouping labels. |
 
+## Package path and value rules
+
+- The `category` value must match the package's category directory or a nested category path beneath it. For example, a Skill under `skills/programming/languages/c/` may use `programming/languages`.
+- `source_type` is restricted to `original`, `external`, or `unspecified`. Legacy labels such as `original-repository-authored`, `repository-authored`, or `internal` normalize to `original`; unknown labels normalize to `unspecified` unless provenance is verified.
+- `review_status` must use one of the lifecycle values above. Legacy `internal-draft` maps to `draft`. Do not infer approval from the existence of files.
+- `risk_level` is one of `low`, `medium`, `high`, or `critical`. `execution_required_for_review` must be a YAML boolean.
+- `tags` must be a non-empty YAML list of strings.
+- Every Skill `SKILL.md` frontmatter `name` must match the metadata `name`; names must be unique across the repository.
+
 ## Optional preserved fields
 
 Existing useful fields such as `version`, `subcategory`, `language`, `requires_human_approval_for`, `status`, `origin`, and domain-specific configuration must be preserved unless a separately reviewed migration explicitly replaces them.
