@@ -1,0 +1,11 @@
+name: terraform-infrastructure
+version: 1.0.0
+category: devops
+subcategory: infrastructure-as-code
+language: [yaml, hcl, bash]
+tags: [terraform-infrastructure, devops, automation, security, reliability]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: high
+requires_human_approval_for: [production-deploy, cloud-iam-changes, infrastructure-destroy, secret-rotation]
