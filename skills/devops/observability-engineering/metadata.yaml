@@ -9,3 +9,14 @@ source_type: original
 license: CC0-1.0
 risk_level: medium
 requires_human_approval_for: [production-deploy, cloud-iam-changes, infrastructure-destroy, secret-rotation]
+
+# Canonical fields added by repository normalization
+title: "Observability Engineering"
+description: "Instrument systems with actionable logs, metrics, traces, and alerting."
+source_url: null
+source_commit: null
+source_path: null
+reviewed_at: null
+review_status: "draft"
+reviewed_by: null
+execution_required_for_review: false
