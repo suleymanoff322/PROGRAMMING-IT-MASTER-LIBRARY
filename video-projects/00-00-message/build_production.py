@@ -261,7 +261,8 @@ def build_dialogue(locale: str) -> None:
         line_files.append(path)
     delays=(5200,13000,21000)
     args=["ffmpeg","-y","-hide_banner","-loglevel","error","-f","lavfi","-t","45","-i","anullsrc=r=48000:cl=stereo"]
-    args += ["-i",str(p) for p in line_files]
+    for path in line_files:
+        args += ["-i", str(path)]
     filters=[]
     labels=[]
     for i,delay in enumerate(delays,start=1):
