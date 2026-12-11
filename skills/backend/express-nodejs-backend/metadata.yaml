@@ -9,3 +9,14 @@ source_type: original
 license: CC0-1.0
 risk_level: medium
 requires_human_approval_for: [production-deploy, destructive-migrations, auth-policy-changes, secret-rotation]
+
+# Canonical fields added by repository normalization
+title: "Express and Node.js Backend Engineering"
+description: "Build secure, observable Node.js services using Express."
+source_url: null
+source_commit: null
+source_path: null
+reviewed_at: null
+review_status: "draft"
+reviewed_by: null
+execution_required_for_review: false
