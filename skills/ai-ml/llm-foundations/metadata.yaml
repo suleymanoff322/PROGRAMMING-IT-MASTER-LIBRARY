@@ -1,0 +1,11 @@
+name: llm-foundations
+version: 1.0.0
+category: ai-ml
+subcategory: llm
+language: [python]
+tags: [llm-foundations, ai, machine-learning, evaluation, security]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: medium
+requires_human_approval_for: [production-deploy, sensitive-data-processing, external-tool-actions, model-access-policy-changes]
