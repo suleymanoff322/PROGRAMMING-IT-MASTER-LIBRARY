@@ -1,0 +1,11 @@
+name: redis-engineering
+version: 1.0.0
+category: databases
+subcategory: key-value-and-messaging
+language: [redis-cli, lua]
+tags: [redis, caching, streams, pubsub, persistence, sentinel, cluster, rate-limiting]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: medium
+requires_human_approval_for: [flush-or-delete, production-config, failover, access-control-changes]
