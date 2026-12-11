@@ -1,0 +1,11 @@
+name: css-engineering
+version: 1.0.0
+category: web
+subcategory: frontend
+language: [html, css, javascript, typescript]
+tags: [css-engineering, web, frontend, standards, testing]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: low
+requires_human_approval_for: [production-deploy, privacy-sensitive-data-collection, permission-policy-changes]
