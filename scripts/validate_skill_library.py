@@ -7,6 +7,7 @@ This is a structural check, not a full YAML parser or security certification.
 """
 from __future__ import annotations
 
+import argparse
 import re
 from pathlib import Path
 
@@ -50,6 +51,14 @@ def check_local_links(markdown_file: Path, errors: list[str]) -> int:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate Skill package structure and metadata.")
+    parser.add_argument(
+        "--strict-metadata",
+        action="store_true",
+        help="require every canonical field defined in METADATA_SCHEMA.md",
+    )
+    args = parser.parse_args()
+
     if not SKILLS_DIR.is_dir():
         print("ERROR: skills/ directory was not found.")
         return 2
@@ -90,6 +99,27 @@ def main() -> int:
             frontmatter = scalar_fields(match.group(1))
 
         meta_fields = scalar_fields(read_text(metadata))
+        if args.strict_metadata:
+            canonical_keys = (
+                "name", "title", "category", "description", "source_type",
+                "source_url", "source_commit", "source_path", "license",
+                "reviewed_at", "review_status", "risk_level", "reviewed_by",
+                "execution_required_for_review", "tags",
+            )
+            for key in canonical_keys:
+                if key not in meta_fields:
+                    errors.append(f"{metadata.relative_to(ROOT)}: missing canonical field {key}")
+            allowed_review = {"discovered", "quarantined", "draft", "reviewed", "approved", "active", "rejected"}
+            allowed_risk = {"low", "medium", "high", "critical"}
+            allowed_source = {"original", "external", "unspecified"}
+            if meta_fields.get("review_status") not in allowed_review:
+                errors.append(f"{metadata.relative_to(ROOT)}: invalid review_status")
+            if meta_fields.get("risk_level") not in allowed_risk:
+                errors.append(f"{metadata.relative_to(ROOT)}: invalid risk_level")
+            if meta_fields.get("source_type") not in allowed_source:
+                errors.append(f"{metadata.relative_to(ROOT)}: invalid source_type")
+            if meta_fields.get("execution_required_for_review") not in {"true", "false"}:
+                errors.append(f"{metadata.relative_to(ROOT)}: execution_required_for_review must be true or false")
         for key in ("name", "category"):
             if not meta_fields.get(key):
                 errors.append(f"{metadata.relative_to(ROOT)}: missing required field {key}")
