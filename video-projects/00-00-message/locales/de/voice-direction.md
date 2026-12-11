@@ -1,12 +1,14 @@
-# Deutsche Sprachregie
+# Deutsche Sprachregie — Getrennte Sprecher-Spuren
 
-- Sprache: klares Standarddeutsch (Hochdeutsch), ohne ausgeprägten Regionaldialekt.
-- Figur: Alex, junge männliche Stimme.
-- Vortrag: natürlich und nah am Mikrofon; gegen Ende leicht außer Atem.
-- Nur die Dialogzeilen sprechen; die Handy-Nachrichten bleiben stummer Bildschirmtext.
-- Für alle späteren deutschen Folgen dieselbe Stimme und Sprechweise beibehalten.
-- Dialogaufnahmen:
-  - 00:05.2 — „Wer ist das? Noah, bist du das?“ Skeptisch und leise.
-  - 00:13.0 — „Das ... kann nicht sein.“ Ungläubig geflüstert.
-  - 00:21.0 — „Hier ist niemand!“ Verängstigt, aber nicht schreien.
-- Untertitel und Nachrichten auf dem Handy nicht laut vorlesen.
+Jede Rolle erhält eine eigene WAV-Spur. Die Stimmen werden bei der Aufnahme und Bearbeitung nicht zusammengeführt; erst der finale Filmschnitt mischt sie für die MP4-Datei.
+
+- **Alex — de-DE-ConradNeural:** junge männliche Hauptfigur, natürlich und nah am Mikrofon. Anfangs unsicher und leise, später atemlos und erschrocken.
+  - 00:05.2 — „Wer ist das? Noah, bist du das?“
+  - 00:13.0 — „Das ... kann nicht sein.“
+  - 00:21.0 — „Hier ist niemand!“
+- **UNKNOWN — de-DE-KillianNeural:** tiefe, langsame, intime Flüsterstimme mit dezentem Echo; nicht schreien.
+  - 00:33.2 — „Ich habe dich nie verlassen.“
+- **Noah — de-DE-BerndNeural:** eigene junge männliche Stimmfarbe, überrascht und verwirrt, nicht roboterhaft.
+  - 00:40.2 — „Alex? Ich bekomme dieselbe Nachricht.“
+
+Handy-Benachrichtigungen bleiben stummer Bildschirmtext, sofern keine Dialogzeile ausdrücklich einer Figur zugeordnet ist. Die WAV-Spuren von Alex, UNKNOWN und Noah bleiben im Ausgabepaket getrennt.
