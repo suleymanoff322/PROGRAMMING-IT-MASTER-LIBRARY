@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parent
 W, H = 720, 1280
 FPS = 24
+BACKGROUND_CACHE = {}
 DURATIONS = (5, 6, 8, 11, 9, 6)
 MESSAGES = {
     "en": {
@@ -35,10 +36,22 @@ MESSAGES = {
     },
 }
 DIALOGUE = {
-    "en": ("Who is this? Noah, is that you?", "This… can't be real.", "There's nobody here!"),
-    "de": ("Wer ist das? Noah, bist du das?", "Das ... kann nicht sein.", "Hier ist niemand!"),
+    "en": {
+        "alex": [(5200, "Who is this? Noah, is that you?"), (13000, "This… can't be real."), (21000, "There's nobody here!")],
+        "unknown": [(33200, "I've never left you.")],
+        "noah": [(40200, "Alex? I'm getting the same message.")],
+    },
+    "de": {
+        "alex": [(5200, "Wer ist das? Noah, bist du das?"), (13000, "Das ... kann nicht sein."), (21000, "Hier ist niemand!")],
+        "unknown": [(33200, "Ich habe dich nie verlassen.")],
+        "noah": [(40200, "Alex? Ich bekomme dieselbe Nachricht.")],
+    },
 }
-VOICES = {"en": "en-US-GuyNeural", "de": "de-DE-ConradNeural"}
+VOICES = {
+    "en": {"alex": "en-US-GuyNeural", "unknown": "en-US-ChristopherNeural", "noah": "en-US-RyanNeural"},
+    "de": {"alex": "de-DE-ConradNeural", "unknown": "de-DE-KillianNeural", "noah": "de-DE-BerndNeural"},
+}
+ANIM_FPS = 15
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
@@ -64,6 +77,8 @@ def glow(image: Image.Image, box, color=(50, 135, 255), blur=42, opacity=150) ->
 
 
 def background(kind: str) -> Image.Image:
+    if kind in BACKGROUND_CACHE:
+        return BACKGROUND_CACHE[kind].copy()
     im = Image.new("RGBA", (W, H))
     px = im.load()
     for y in range(H):
@@ -93,6 +108,7 @@ def background(kind: str) -> Image.Image:
         for x in (160, 360, 560):
             d.rectangle((x-36, 80, x+36, 116), fill=(70, 91, 120, 150))
         glow(im, (250, 50, 480, 250), (75, 115, 180), 75, 75)
+    BACKGROUND_CACHE[kind] = im.copy()
     return im
 
 
