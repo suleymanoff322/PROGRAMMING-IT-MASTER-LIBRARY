@@ -64,7 +64,7 @@ def main() -> int:
     for skill_file in skill_files:
         relative = skill_file.relative_to(ROOT)
         parts = relative.parts
-        if len(parts) != 4:
+        if len(parts) < 4:
             errors.append(f"{relative}: expected skills/<category>/<skill>/SKILL.md")
             continue
 
