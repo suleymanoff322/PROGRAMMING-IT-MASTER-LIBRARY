@@ -1,0 +1,10 @@
+name: rest-api-engineering
+version: 1.0.0
+category: backend
+subcategory: api-engineering
+tags: [rest, http, openapi, pagination, idempotency, api-design]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: medium
+requires_human_approval_for: [production-deploy, auth-policy-changes, secret-rotation, destructive-data-changes]
