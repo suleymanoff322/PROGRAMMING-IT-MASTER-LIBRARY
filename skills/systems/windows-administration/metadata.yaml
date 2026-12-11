@@ -1,0 +1,12 @@
+name: windows-administration
+title: "Windows System Administration"
+category: systems
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Administer Windows workstations and servers using secure configuration, identity, patching, and operational practices."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
