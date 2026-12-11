@@ -9,3 +9,14 @@ source_type: original
 license: CC0-1.0
 risk_level: high
 requires_human_approval_for: [security-rules-deploy, production-deploy, data-deletion, iam-changes, billing-sensitive-changes]
+
+# Canonical fields added by repository normalization
+title: "Firebase Engineering"
+description: "Build secure Firebase applications with Authentication, Firestore, Realtime Database, Storage, and Cloud Functions."
+source_url: null
+source_commit: null
+source_path: null
+reviewed_at: null
+review_status: "draft"
+reviewed_by: null
+execution_required_for_review: false
