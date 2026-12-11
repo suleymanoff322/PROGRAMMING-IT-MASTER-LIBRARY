@@ -13,7 +13,7 @@ files:
 
 # Canonical fields added by repository normalization
 description: "Build defense-in-depth network controls, segmentation, monitoring, and secure network operations."
-source_type: "original-repository-authored"
+source_type: original
 source_url: null
 source_commit: null
 source_path: null
