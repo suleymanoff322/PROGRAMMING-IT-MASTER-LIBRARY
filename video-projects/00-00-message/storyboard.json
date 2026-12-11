@@ -1,0 +1,18 @@
+{
+  "project": "00:00 Message",
+  "episode": 1,
+  "title": "00:00-da gələn mesaj",
+  "runtime_seconds": 45,
+  "aspect_ratio": "9:16",
+  "resolution_target": "1080x1920",
+  "visual_style": "cinematic Roblox blocky 3D machinima, polished materials, expressive avatars, dramatic night lighting",
+  "language": "az",
+  "scenes": [
+    {"id":"S01","start":0,"duration":5,"location":"Alex bedroom","shot":"extreme close-up, slow push-in","action":"Phone on desk lights up at 00:00; UNKNOWN message appears.","on_screen_text":"ARXANA BAXMA!","dialogue":[],"sfx":["notification_ping","low_suspense_hit"]},
+    {"id":"S02","start":5,"duration":6,"location":"Alex bedroom","shot":"medium close-up, slight handheld feel","action":"Alex reads the message and looks toward the dark bedroom door; second message appears.","on_screen_text":"Mən sənin otağındayam.","dialogue":["Kimdir bu? Noah, sən edirsən?"],"sfx":["room_tone","notification_ping"]},
+    {"id":"S03","start":11,"duration":8,"location":"Alex bedroom, phone camera preview","shot":"over-shoulder phone close-up","action":"Phone camera preview reveals UNKNOWN behind Alex, black hooded Roblox avatar with faint red eye lights.","on_screen_text":"","dialogue":["Bu… mümkün deyil."],"sfx":["rising_drone","subtle_digital_glitch"]},
+    {"id":"S04","start":19,"duration":11,"location":"bedroom doorway to apartment hallway","shot":"quick whip-pan, then tracking shot","action":"Alex turns; room is empty. He backs into the hallway and runs as ceiling lights switch off behind him.","on_screen_text":"","dialogue":["Orada heç kim yoxdur!"],"sfx":["fast_footsteps","light_buzz","lights_clicking_off","rising_pulse"]},
+    {"id":"S05","start":30,"duration":9,"location":"dim apartment hallway","shot":"phone close-up, reflection in glass","action":"Phone vibrates; message appears. A vague silhouette is reflected behind Alex, not fully revealed.","on_screen_text":"Mən səni heç vaxt tərk etməmişəm.","dialogue":[],"sfx":["phone_vibration","bass_impact","near_silence"]},
+    {"id":"S06","start":39,"duration":6,"location":"Noah bedroom","shot":"extreme close-up of Noah phone, smash cut to black","action":"Noah's phone receives a message from UNKNOWN; cut to black immediately after it is readable.","on_screen_text":"İndi isə dostunun telefonuna bax.","dialogue":[],"sfx":["double_notification_ping","hard_silence"]}
+  ]
+}
