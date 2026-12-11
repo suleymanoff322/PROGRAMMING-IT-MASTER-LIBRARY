@@ -8,9 +8,10 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DURATIONS = (5, 6, 8, 11, 9, 6)
+DURATIONS = (5, 6, 8, 11, 9, 6.9)
 SCENE_NAMES = tuple(f"scene{i:02d}.mp4" for i in range(1, 7))
-RUNTIME = sum(DURATIONS)
+TRANSITION_DURATION = 0.18
+RUNTIME = sum(DURATIONS) - TRANSITION_DURATION * (len(DURATIONS) - 1)
 
 
 def filter_path(path: Path) -> str:
@@ -55,24 +56,35 @@ def run_ffmpeg(locale: str, output: Path, scene_dir: Path, audio_dir: Path) -> N
         command += ["-i", str(sfx)]
 
     filters = []
-    video_labels = []
     for i, duration in enumerate(DURATIONS):
         label = f"v{i}"
-        video_labels.append(f"[{label}]")
         filters.append(
             f"[{i}:v]"
             f"scale=1080:1920:force_original_aspect_ratio=increase,"
             f"crop=1080:1920,fps=30,setsar=1,"
-            f"tpad=stop_mode=clone:stop_duration={duration},"
-            f"trim=duration={duration},setpts=PTS-STARTPTS,"
-            f"format=yuv420p,fade=t=in:st=0:d=0.12[{label}]"
+            f"tpad=stop_mode=clone:stop_duration=1.0,"
+            f"trim=duration={duration},setpts=PTS-STARTPTS,settb=AVTB,"
+            f"format=yuv420p[{label}]"
         )
 
-    joined_video = "".join(video_labels)
-    filters.append(f"{joined_video}concat=n=6:v=1:a=0[vcat]")
-    # Keep dialogue captions in the matching .srt sidecar instead of burning
-    # them into the picture; localized phone messages remain inside the artwork.
-    filters.append("[vcat]format=yuv420p[vout]")
+    # Short dissolves keep the six story beats connected and remove the abrupt
+    # black/flash gaps. The climax cuts remain readable because the blend is brief.
+    current = "v0"
+    elapsed = DURATIONS[0]
+    for i in range(1, len(DURATIONS)):
+        offset = elapsed - i * TRANSITION_DURATION
+        next_label = f"vx{i}"
+        filters.append(
+            f"[{current}][v{i}]xfade=transition=fade:"
+            f"duration={TRANSITION_DURATION}:offset={offset:.3f},"
+            f"format=yuv420p[{next_label}]"
+        )
+        current = next_label
+        elapsed += DURATIONS[i]
+
+    # Keep dialogue captions in the matching .srt sidecar; the localized phone
+    # messages remain part of the artwork and stay visible in the image itself.
+    filters.append(f"[{current}]format=yuv420p[vout]")
 
     filters.append(
         f"[{dialogue_index}:a]aresample=48000,atrim=duration={RUNTIME},"
