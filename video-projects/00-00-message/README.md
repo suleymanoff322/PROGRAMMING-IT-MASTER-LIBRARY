@@ -31,11 +31,16 @@ Never mix English and German dialogue or subtitles in one export. Do not bake te
 - locales/de/ — German captions and voice direction.
 - production-notes.md — shared visual rules and separate audio/export settings.
 - visual-prompts.md — locked Roblox character, location and six-scene prompts.
-- render.py — FFmpeg renderer that outputs one selected language version.
+- build_production.py — builds the six Roblox-inspired 2.5D scene clips per locale, English/German eSpeak dialogue stems, a suspense drone and soft notification effects without paid AI generation credits.
+- render.py — FFmpeg renderer that outputs one selected language version; burns dialogue-only captions while phone messages are rendered inside the phone UI.
 - assets/scenes/README.md — six shared clean video inputs required by the renderer.
 - assets/audio/README.md — separate English/German dialogue stems and optional shared music/SFX.
 - validate_localization.py — checks scene timing and EN/DE subtitle alignment.
-- GitHub Actions validates localization and Python syntax on project changes; a manual workflow renders both MP4 versions once source assets are present.
+- GitHub Actions validates localization and Python syntax on project changes; a separate build workflow creates all visual/audio inputs and renders both MP4 versions automatically, then publishes them as a downloadable Actions artifact.
 
 ## Important production rule
 Keep Alex, Noah and UNKNOWN visually identical in both language versions. The only differences between EN and DE exports are spoken dialogue, localized phone messages, subtitles and language metadata.
+
+## GitHub-only production path
+
+The build does not require Buzzy/OpenArt quota or external AI API keys. It uses Pillow for consistent block-style artwork, FFmpeg for subtle cinematic camera motion and final editing, and eSpeak NG for separate EN/DE dialogue. This is a procedural 2.5D Roblox-inspired production rather than a claim of AI-generated full 3D animation. The `00:00 Message` story, character designs, scene order, localized messages and separate language masters remain unchanged.
