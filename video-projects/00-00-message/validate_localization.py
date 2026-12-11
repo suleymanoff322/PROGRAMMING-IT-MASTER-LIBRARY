@@ -52,8 +52,8 @@ def main() -> None:
         if captions["locale"] != locale:
             raise SystemExit(f"Locale mismatch in {folder / 'captions.json'}")
         cues = captions["cues"]
-        if len(cues) != 7:
-            raise SystemExit(f"{locale}: expected 7 caption cues, got {len(cues)}")
+        if len(cues) != 9:
+            raise SystemExit(f"{locale}: expected 9 caption cues, got {len(cues)}")
         ids = [cue["id"] for cue in cues]
         if len(ids) != len(set(ids)):
             raise SystemExit(f"{locale}: duplicate caption cue ids")
@@ -66,8 +66,8 @@ def main() -> None:
         if count != len(cues):
             raise SystemExit(f"{locale}: SRT has {count} cues but JSON has {len(cues)}")
         dialogue_count = srt_cue_count(folder / "dialogue-only.srt")
-        if dialogue_count != 3:
-            raise SystemExit(f"{locale}: expected 3 dialogue-only subtitle cues, got {dialogue_count}")
+        if dialogue_count != 5:
+            raise SystemExit(f"{locale}: expected 5 dialogue-only subtitle cues, got {dialogue_count}")
         script = ROOT / f"script-{locale}.md"
         if not script.exists() or not script.read_text(encoding="utf-8").strip():
             raise SystemExit(f"Missing or empty script: {script}")
@@ -86,7 +86,7 @@ def main() -> None:
             raise SystemExit(f"Subtitle timing differs between EN and DE for {en_cue['id']}")
 
     print("Localization validation passed.")
-    print(f"Scenes: {len(scenes)} | Runtime: {cursor}s | EN cues: 7 | DE cues: 7")
+    print(f"Scenes: {len(scenes)} | Runtime: {cursor}s | EN cues: 9 | DE cues: 9 | Dialogue cues: 5 per language")
     print("English and German exports are independently defined and timing-aligned.")
 
 
