@@ -28,9 +28,6 @@ def run_ffmpeg(locale: str, output: Path, scene_dir: Path, audio_dir: Path) -> N
     dialogue = audio_dir / f"dialogue-{locale}.wav"
     if not dialogue.is_file():
         missing.append(str(dialogue))
-    subtitles = ROOT / "locales" / locale / "dialogue-only.srt"
-    if not subtitles.is_file():
-        missing.append(str(subtitles))
     if missing:
         joined = "\n  - ".join(missing)
         raise SystemExit("Required render inputs are missing:\n  - " + joined)
@@ -73,13 +70,9 @@ def run_ffmpeg(locale: str, output: Path, scene_dir: Path, audio_dir: Path) -> N
 
     joined_video = "".join(video_labels)
     filters.append(f"{joined_video}concat=n=6:v=1:a=0[vcat]")
-    srt = filter_path(subtitles)
-    filters.append(
-        f"[vcat]subtitles='{srt}':original_size=1080x1920:"
-        "force_style='FontName=DejaVu Sans,FontSize=40,"
-        "PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,"
-        "BorderStyle=1,Outline=3,Shadow=1,MarginV=145,Alignment=2'[vout]"
-    )
+    # Keep dialogue captions in the matching .srt sidecar instead of burning
+    # them into the picture; localized phone messages remain inside the artwork.
+    filters.append("[vcat]format=yuv420p[vout]")
 
     filters.append(
         f"[{dialogue_index}:a]aresample=48000,atrim=duration={RUNTIME},"
