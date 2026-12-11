@@ -7,6 +7,10 @@ on:
       - '.github/workflows/build-00-00-message.yml'
   workflow_dispatch:
 
+concurrency:
+  group: 00-00-message-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
