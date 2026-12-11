@@ -23,5 +23,13 @@ Hier ist niemand!
 Ich habe dich nie verlassen.
 
 7
+00:00:33,200 --> 00:00:36,400
+Ich habe dich nie verlassen.
+
+8
 00:00:40,000 --> 00:00:44,500
 Schau jetzt auf das Handy deines Freundes.
+
+9
+00:00:40,200 --> 00:00:44,200
+Alex? Ich bekomme dieselbe Nachricht.
