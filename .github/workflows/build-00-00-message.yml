@@ -1,0 +1,98 @@
+name: Build 00:00 Message — EN and DE Shorts
+
+on:
+  push:
+    paths:
+      - 'video-projects/00-00-message/**'
+      - '.github/workflows/build-00-00-message.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-bilingual-shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg, eSpeak NG and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+
+      - name: Install Python image dependency
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "Pillow>=10,<13"
+
+      - name: Validate source files and localization
+        run: |
+          python -m py_compile \
+            video-projects/00-00-message/build_production.py \
+            video-projects/00-00-message/render.py \
+            video-projects/00-00-message/validate_localization.py
+          python video-projects/00-00-message/validate_localization.py
+
+      - name: Generate Roblox-inspired scene clips and audio
+        run: python video-projects/00-00-message/build_production.py --locale both
+
+      - name: Render English Short
+        run: |
+          python video-projects/00-00-message/render.py \
+            --locale en \
+            --scene-dir video-projects/00-00-message/assets/scenes/en \
+            --output output/The-00-00-Message-EN.mp4
+
+      - name: Render German Short
+        run: |
+          python video-projects/00-00-message/render.py \
+            --locale de \
+            --scene-dir video-projects/00-00-message/assets/scenes/de \
+            --output output/Die-Nachricht-um-Mitternacht-DE.mp4
+
+      - name: Verify final video duration and vertical resolution
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          files = [
+              Path("output/The-00-00-Message-EN.mp4"),
+              Path("output/Die-Nachricht-um-Mitternacht-DE.mp4"),
+          ]
+          for path in files:
+              data = json.loads(subprocess.check_output([
+                  "ffprobe", "-v", "error", "-show_entries",
+                  "format=duration:stream=codec_type,width,height",
+                  "-of", "json", str(path)
+              ], text=True))
+              duration = float(data["format"]["duration"])
+              video = next(s for s in data["streams"] if s["codec_type"] == "video")
+              assert abs(duration - 45) <= 0.15, f"{path}: duration={duration}"
+              assert (video["width"], video["height"]) == (1080, 1920), (
+                  f"{path}: unexpected dimensions {video['width']}x{video['height']}"
+              )
+              print(f"{path}: {duration:.2f}s, {video['width']}x{video['height']} — OK")
+          PY
+
+      - name: Include matching subtitle files
+        run: |
+          cp video-projects/00-00-message/locales/en/captions.srt output/The-00-00-Message-EN.srt
+          cp video-projects/00-00-message/locales/de/captions.srt output/Die-Nachricht-um-Mitternacht-DE.srt
+
+      - name: Upload bilingual MP4 and SRT files
+        uses: actions/upload-artifact@v4
+        with:
+          name: 00-00-message-youtube-shorts-en-de
+          path: output/*
+          if-no-files-found: error
+          retention-days: 30
