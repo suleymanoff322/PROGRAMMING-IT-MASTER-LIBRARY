@@ -1,0 +1,23 @@
+name: summer-cycle
+title: Summer Cycle cinematic rendering reference
+category: sources/media-production
+description: External Three.js illustrated countryside project reviewed as a reference for toon shading, outlines, cinematic camera motion, atmospheric lighting, time-of-day transitions, and synthesized ambience.
+source_type: external
+source_url: https://github.com/StarKnightt/summer-cycle
+source_commit: 7b0c25a61459ffea10361c1ea0e58a14dffaa199
+source_path: /
+license: MIT
+reviewed_at: 2026-12-11
+review_status: quarantined
+risk_level: medium
+reviewed_by: repository intake
+execution_required_for_review: false
+tags:
+  - three-js
+  - toon-shading
+  - cel-shading
+  - outlines
+  - cinematic-camera
+  - color-grading
+  - procedural-audio
+  - visual-continuity
