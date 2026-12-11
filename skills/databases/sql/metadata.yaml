@@ -11,3 +11,9 @@ execution_required_for_review: false
 tags:
   - sql
   - databases
+
+# Canonical fields added by repository normalization
+source_url: null
+source_commit: null
+source_path: null
+reviewed_by: null
