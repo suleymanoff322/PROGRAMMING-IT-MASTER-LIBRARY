@@ -13,7 +13,7 @@ files:
 
 # Canonical fields added by repository normalization
 description: "Design reliable data pipelines, ingestion, transformation, orchestration, quality checks, lineage, and governed storage."
-source_type: "original-repository-authored"
+source_type: original
 source_url: null
 source_commit: null
 source_path: null
