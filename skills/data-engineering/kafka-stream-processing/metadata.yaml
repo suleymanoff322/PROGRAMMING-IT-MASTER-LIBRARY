@@ -13,7 +13,7 @@ files:
 
 # Canonical fields added by repository normalization
 description: "Design reliable event streaming with Apache Kafka, schema contracts, partitioning, consumer groups, delivery semantics, and operations."
-source_type: "original-repository-authored"
+source_type: original
 source_url: null
 source_commit: null
 source_path: null
