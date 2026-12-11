@@ -1,0 +1,12 @@
+name: pytest-automation
+title: "pytest Automation Engineering"
+category: testing
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Build reliable Python test suites with pytest, fixtures, parametrization, mocking, coverage, and CI practices."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
