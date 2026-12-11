@@ -1,13 +1,18 @@
-# AI Video and Audio Production Skills
+# AI Video, Film, and Audio Production Skills
 
 ## AI video generation and visual editing
 - [AI Video Generation and Production](ai-video-generation-production/)
 - [Video Editing and Post-Production](video-editing-post-production/)
+- [Cinematic Film Editing](cinematic-film-editing/)
 - [Video Frame, Shot Editing, and Continuity](frame-shot-editing-continuity/)
 - [Short-Form Video and YouTube Shorts Editing](short-form-video-editing/)
 - [Color Grading and Visual Finishing](color-grading-visual-finishing/)
 
-## Audio editing and finishing
+## Film sound, ambience, foley, and final mix
+- [Cinematic Background Soundscape Design](cinematic-background-soundscape/)
+- [Foley and Practical Sound Effects](foley-and-practical-sound-effects/)
+- [Film Score and Cinematic Music Editing](film-score-editing/)
+- [Cinematic Final Audio Mix](cinematic-final-audio-mix/)
 - [Audio Editing and Sound Design](audio-editing-sound-design/)
 - [Dialogue and Voiceover Editing](dialogue-voiceover-editing/)
 - [Audio Mixing and Mastering for Video](audio-mixing-mastering/)
@@ -19,4 +24,4 @@
 - [Subtitle and Caption Production](subtitle-caption-production/)
 - [AI Dubbing and Lip-Sync Localization](ai-dubbing-lip-sync-localization/)
 
-All packages are original repository-authored drafts. Confirm rights for footage, music, fonts, voices, and synthetic media. Preserve original sources, review language quality, and inspect every final export with picture and sound enabled. Platform-specific features and delivery limits must be checked against current provider documentation.
+All packages are original repository-authored drafts. Confirm rights for footage, music, fonts, recordings, synthetic voices, and likenesses. Preserve original sources, review language quality, and inspect every final export with picture and sound enabled. Film/theatrical, broadcaster, and streaming delivery requirements differ and must be confirmed for the target delivery.
