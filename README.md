@@ -26,6 +26,10 @@ Build a broad, reliable skill library without blindly importing untrusted reposi
 - Game development: Unity, Unreal Engine, Roblox Studio, Godot
 - Media production: AI video generation, cinematic film editing, frame/shot continuity, background soundscapes, foley, film scores, cinematic final audio mix, English and German localization, subtitles, dubbing, lip-sync, color grading
 
+## Media production reference
+
+- Summer Cycle integration plan: optional illustrated/toon rendering, cinematic camera movement, painterly finishing, atmospheric lighting, and layered ambience. This is currently a quarantined external reference, not an activated Skill.
+
 ## Structure
 `sources/` upstream registry · `skills/` skill packages · `quarantine/` unreviewed material · `audit/` reviews · `reports/` coverage reports · `scripts/` reviewed maintenance tools.
 
