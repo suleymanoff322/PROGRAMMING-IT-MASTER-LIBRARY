@@ -1,0 +1,40 @@
+name: Render 00:00 Message — English and German
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-bilingual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install FFmpeg and subtitle font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Validate bilingual assets
+        run: python3 video-projects/00-00-message/validate_localization.py
+      - name: Render English version
+        run: |
+          python3 video-projects/00-00-message/render.py \
+            --locale en \
+            --output output/The-00-00-Message-EN.mp4
+      - name: Render German version
+        run: |
+          python3 video-projects/00-00-message/render.py \
+            --locale de \
+            --output output/Die-Nachricht-um-Mitternacht-DE.mp4
+      - name: Upload both language versions
+        uses: actions/upload-artifact@v4
+        with:
+          name: 00-00-message-bilingual-final
+          path: |
+            output/The-00-00-Message-EN.mp4
+            output/Die-Nachricht-um-Mitternacht-DE.mp4
+          if-no-files-found: error
+          retention-days: 14
