@@ -1,12 +1,20 @@
 name: software-supply-chain-security
 title: "Software Supply Chain Security"
 category: cybersecurity
-status: draft
-language: en
-maintainer: repository
-origin: original-repository-authored
-summary: "Protect software dependencies, build systems, artifacts, provenance, and release pipelines against supply-chain risk."
-files:
-  - SKILL.md
-  - metadata.yaml
-  - audit.md
+description: "Protect software dependencies, build systems, artifacts, provenance, and release pipelines against supply-chain risk."
+source_type: original
+source_url: null
+source_commit: null
+source_path: null
+license: pending-repository-policy
+reviewed_at: null
+review_status: draft
+risk_level: medium
+reviewed_by: null
+execution_required_for_review: false
+tags:
+  - supply-chain
+  - dependencies
+  - sbom
+  - ci-security
+  - provenance
