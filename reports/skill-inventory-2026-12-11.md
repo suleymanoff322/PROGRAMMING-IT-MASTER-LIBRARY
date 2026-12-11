@@ -39,6 +39,19 @@
 | Software architecture | 2 |
 | **Total** | **121** |
 
+## Continuous integration
+
+The repository now has an automated GitHub Actions workflow at `.github/workflows/skill-library-validation.yml`.
+
+- Triggers: every push, every pull request, and manual dispatch.
+- Permissions: `contents: read` only; no repository secrets or write token permissions are used.
+- Supply-chain controls: checkout and Python setup actions are pinned to immutable commit SHAs.
+- Steps: Python syntax compilation, metadata normalization preview (must report zero pending additions), and the strict validator across the full Skill library.
+- Latest verified run: **success** on commit `02e68d57a125eb8f23e423a0405fe5c2bfd44bbf`.
+- CI result: 121 Skill packages, 121 unique metadata names, 20 categories, 363 package text files scanned, 114 local category-index links checked, and no configured structural or metadata issues.
+
+The run proves that the configured checks passed on that commit. It is not a full YAML parser, a semantic content review, or a security certification.
+
 ## Media production coverage
 
 The media-production category contains 18 original repository-authored drafts:
