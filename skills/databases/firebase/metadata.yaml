@@ -1,0 +1,11 @@
+name: firebase-engineering
+version: 1.0.0
+category: databases
+subcategory: backend-platform
+language: [javascript, typescript, dart, swift, kotlin]
+tags: [firebase, firestore, realtime-database, authentication, storage, cloud-functions, security-rules, emulator]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: high
+requires_human_approval_for: [security-rules-deploy, production-deploy, data-deletion, iam-changes, billing-sensitive-changes]
