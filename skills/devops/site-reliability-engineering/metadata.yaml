@@ -1,0 +1,12 @@
+name: site-reliability-engineering
+title: "Site Reliability Engineering"
+category: devops
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Improve service reliability through SLOs, error budgets, incident response, capacity planning, and resilient operations."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
