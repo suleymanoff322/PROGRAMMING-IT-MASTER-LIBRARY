@@ -17,7 +17,7 @@
       "end": 8,
       "type": "dialogue",
       "speaker": "Alex",
-      "text": "Who is this? Noah, is that you?"
+      "text": "Who is this? Noah... is that you?"
     },
     {
       "id": "second_message",
@@ -73,7 +73,7 @@
       "end": 44.2,
       "type": "dialogue",
       "speaker": "Noah",
-      "text": "Alex? I'm getting the same message."
+      "text": "Alex...? I'm getting the same message."
     }
   ]
 }
