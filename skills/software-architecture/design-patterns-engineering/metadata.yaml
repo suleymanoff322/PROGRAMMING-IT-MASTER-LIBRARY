@@ -13,7 +13,7 @@ files:
 
 # Canonical fields added by repository normalization
 description: "Select and apply software design patterns pragmatically while preserving clarity, cohesion, testability, and maintainability."
-source_type: "original-repository-authored"
+source_type: original
 source_url: null
 source_commit: null
 source_path: null
