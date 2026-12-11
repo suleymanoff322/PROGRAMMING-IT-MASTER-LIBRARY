@@ -1,0 +1,18 @@
+name: english-video-localization
+title: "English Video Editing and Localization"
+category: media-production
+description: "Adapt video scripts, dialogue, voiceover, captions, titles, and pacing into natural English for the intended audience and platform."
+source_type: original
+source_url: null
+source_commit: null
+source_path: null
+license: pending-repository-policy
+reviewed_at: null
+review_status: draft
+risk_level: medium
+reviewed_by: null
+execution_required_for_review: false
+tags:
+  - video
+  - localization
+  - audio
