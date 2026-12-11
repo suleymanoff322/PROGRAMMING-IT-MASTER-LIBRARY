@@ -13,7 +13,7 @@ files:
 
 # Canonical fields added by repository normalization
 description: "Design, test, review, and deploy Solidity smart contracts with security-first development and controlled release practices."
-source_type: "original-repository-authored"
+source_type: original
 source_url: null
 source_commit: null
 source_path: null
