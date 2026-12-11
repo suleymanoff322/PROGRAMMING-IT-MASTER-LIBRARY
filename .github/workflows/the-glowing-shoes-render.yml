@@ -1,0 +1,68 @@
+name: The Glowing Shoes — Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_zip_url:
+        description: "Direct HTTPS URL to ZIP containing scene01.mp4 ... scene15.mp4"
+        required: true
+        type: string
+      music_url:
+        description: "Optional direct HTTPS URL to licensed background music (leave blank to keep original audio only)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Download source clips
+        env:
+          SOURCE_ZIP_URL: ${{ inputs.source_zip_url }}
+          MUSIC_URL: ${{ inputs.music_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/glowing-shoes/clips output
+          curl --fail --location --retry 3 --output /tmp/source.zip "$SOURCE_ZIP_URL"
+          unzip -q /tmp/source.zip -d /tmp/glowing-shoes/clips
+          for n in $(seq -w 1 15); do
+            test -s "/tmp/glowing-shoes/clips/scene${n}.mp4" || {
+              echo "Missing scene${n}.mp4 in supplied ZIP"
+              find /tmp/glowing-shoes/clips -maxdepth 2 -type f
+              exit 1
+            }
+          done
+          if [ -n "$MUSIC_URL" ]; then
+            curl --fail --location --retry 3 --output /tmp/glowing-shoes/music.mp3 "$MUSIC_URL"
+            echo "MUSIC_ARG=--music /tmp/glowing-shoes/music.mp3" >> "$GITHUB_ENV"
+          else
+            echo "MUSIC_ARG=" >> "$GITHUB_ENV"
+          fi
+
+      - name: Render vertical short
+        run: |
+          python3 video-projects/the-glowing-shoes/render.py \
+            --input-dir /tmp/glowing-shoes/clips \
+            --output output/The-Glowing-Shoes-Reels.mp4 ${MUSIC_ARG}
+
+      - name: Upload final video
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-glowing-shoes-render
+          path: |
+            output/The-Glowing-Shoes-Reels.mp4
+            video-projects/the-glowing-shoes/captions.json
+          if-no-files-found: error
+          retention-days: 14
