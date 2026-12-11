@@ -22,7 +22,7 @@ Build a broad, reliable skill library without blindly importing untrusted reposi
 - Data engineering: data pipelines, governance, Apache Spark, Kafka stream processing
 - Hardware/embedded/robotics: Arduino, ESP32, Raspberry Pi, IoT, firmware, electronics circuit design, ROS 2, robotics systems
 - Game development: Unity, Unreal Engine, Roblox Studio, Godot
-- Media production: AI video generation, video/frame editing, sound design, audio mixing, English and German localization, subtitles, dubbing, lip-sync, color grading
+- Media production: AI video generation, cinematic film editing, frame/shot continuity, background soundscapes, foley, film scores, cinematic final audio mix, English and German localization, subtitles, dubbing, lip-sync, color grading
 
 ## Structure
 `sources/` upstream registry · `skills/` skill packages · `quarantine/` unreviewed material · `audit/` reviews · `reports/` coverage reports · `scripts/` reviewed maintenance tools.
