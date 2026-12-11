@@ -42,9 +42,7 @@ jobs:
           python video-projects/00-00-message/validate_localization.py
 
       - name: Render true 3D cinematic scenes with Blender Eevee
-        run: |
-          blender --background --factory-startup --python-exit-code 1 \\
-            --python video-projects/00-00-message/blender_production.py -- --locale both
+        run: blender --background --factory-startup --python-exit-code 1 --python video-projects/00-00-message/blender_production.py -- --locale both
 
       - name: Generate natural neural dialogue, score and SFX
         run: python video-projects/00-00-message/build_production.py --locale both --skip-scenes
