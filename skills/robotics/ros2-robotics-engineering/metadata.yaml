@@ -10,3 +10,20 @@ files:
   - SKILL.md
   - metadata.yaml
   - audit.md
+
+# Canonical fields added by repository normalization
+description: "Build modular robotics applications with ROS 2 nodes, topics, services, actions, QoS, launch systems, and simulation workflows."
+source_type: "original-repository-authored"
+source_url: null
+source_commit: null
+source_path: null
+license: "pending-repository-policy"
+reviewed_at: null
+review_status: "draft"
+risk_level: "medium"
+reviewed_by: null
+execution_required_for_review: false
+
+tags:
+  - "ros2-robotics-engineering"
+  - "robotics"
