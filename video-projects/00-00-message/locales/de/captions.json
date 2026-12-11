@@ -3,12 +3,77 @@
   "language_name": "Deutsch",
   "title": "Die Nachricht um Mitternacht",
   "cues": [
-    {"id":"warning","start":0.5,"end":2.8,"type":"phone_message","speaker":null,"text":"SIEH NICHT HINTER DICH!"},
-    {"id":"alex_question","start":5.2,"end":8.0,"type":"dialogue","speaker":"Alex","text":"Wer ist das? Noah, bist du das?"},
-    {"id":"second_message","start":8.1,"end":10.8,"type":"phone_message","speaker":null,"text":"Ich bin in deinem Zimmer."},
-    {"id":"alex_impossible","start":13.0,"end":16.0,"type":"dialogue","speaker":"Alex","text":"Das ... kann nicht sein."},
-    {"id":"alex_nobody_here","start":21.0,"end":24.2,"type":"dialogue","speaker":"Alex","text":"Hier ist niemand!"},
-    {"id":"never_left","start":32.5,"end":36.3,"type":"phone_message","speaker":null,"text":"Ich habe dich nie verlassen."},
-    {"id":"friend_phone","start":40.0,"end":44.5,"type":"phone_message","speaker":null,"text":"Schau jetzt auf das Handy deines Freundes."}
+    {
+      "id": "warning",
+      "start": 0.5,
+      "end": 2.8,
+      "type": "phone_message",
+      "speaker": null,
+      "text": "SIEH NICHT HINTER DICH!"
+    },
+    {
+      "id": "alex_question",
+      "start": 5.2,
+      "end": 8,
+      "type": "dialogue",
+      "speaker": "Alex",
+      "text": "Wer ist das? Noah, bist du das?"
+    },
+    {
+      "id": "second_message",
+      "start": 8.1,
+      "end": 10.8,
+      "type": "phone_message",
+      "speaker": null,
+      "text": "Ich bin in deinem Zimmer."
+    },
+    {
+      "id": "alex_impossible",
+      "start": 13,
+      "end": 16,
+      "type": "dialogue",
+      "speaker": "Alex",
+      "text": "Das ... kann nicht sein."
+    },
+    {
+      "id": "alex_nobody_here",
+      "start": 21,
+      "end": 24.2,
+      "type": "dialogue",
+      "speaker": "Alex",
+      "text": "Hier ist niemand!"
+    },
+    {
+      "id": "never_left",
+      "start": 32.5,
+      "end": 36.3,
+      "type": "phone_message",
+      "speaker": null,
+      "text": "Ich habe dich nie verlassen."
+    },
+    {
+      "id": "friend_phone",
+      "start": 40,
+      "end": 44.5,
+      "type": "phone_message",
+      "speaker": null,
+      "text": "Schau jetzt auf das Handy deines Freundes."
+    },
+    {
+      "id": "unknown_whisper",
+      "start": 33.2,
+      "end": 36.4,
+      "type": "dialogue",
+      "speaker": "UNKNOWN",
+      "text": "Ich habe dich nie verlassen."
+    },
+    {
+      "id": "noah_reply",
+      "start": 40.2,
+      "end": 44.2,
+      "type": "dialogue",
+      "speaker": "Noah",
+      "text": "Alex? Ich bekomme dieselbe Nachricht."
+    }
   ]
 }
