@@ -1,0 +1,11 @@
+name: rag-engineering
+version: 1.0.0
+category: ai-ml
+subcategory: llm-systems
+language: [python]
+tags: [rag-engineering, ai, machine-learning, evaluation, security]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: high
+requires_human_approval_for: [production-deploy, sensitive-data-processing, external-tool-actions, model-access-policy-changes]
