@@ -152,7 +152,10 @@ def setup_scene():
             if block.users == 0:
                 datablocks.remove(block)
     scene = bpy.context.scene
-    try:\n        scene.render.engine = "BLENDER_EEVEE_NEXT"\n    except TypeError:\n        scene.render.engine = "BLENDER_EEVEE"
+    try:
+        scene.render.engine = "BLENDER_EEVEE_NEXT"
+    except TypeError:
+        scene.render.engine = "BLENDER_EEVEE"
     if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
         scene.eevee.taa_render_samples = 16
     scene.render.resolution_x = WIDTH
