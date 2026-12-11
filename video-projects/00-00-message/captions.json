@@ -1,9 +1,13 @@
-[
-  "ARXANA BAXMA!",
-  "Kimdir bu? Noah, sən edirsən?",
-  "Mən sənin otağındayam.",
-  "Bu… mümkün deyil.",
-  "Orada heç kim yoxdur!",
-  "Mən səni heç vaxt tərk etməmişəm.",
-  "İndi isə dostunun telefonuna bax."
-]
+{
+  "project": "00:00 Message",
+  "active_release_languages": ["en", "de"],
+  "separate_caption_files": {
+    "en": "locales/en/captions.json",
+    "de": "locales/de/captions.json"
+  },
+  "subtitle_exports": {
+    "en": "locales/en/captions.srt",
+    "de": "locales/de/captions.srt"
+  },
+  "instruction": "Use exactly one language subtitle file per video export. Never combine English and German subtitle cues."
+}
