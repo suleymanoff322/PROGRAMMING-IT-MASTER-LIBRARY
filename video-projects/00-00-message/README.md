@@ -43,4 +43,4 @@ Keep Alex, Noah and UNKNOWN visually identical in both language versions. The on
 
 ## GitHub-only production path
 
-The build does not require Buzzy/OpenArt quota or external AI API keys. It uses Pillow for consistent block-style artwork, FFmpeg for subtle cinematic camera motion and final editing, and eSpeak NG for separate EN/DE dialogue. This is a procedural 2.5D Roblox-inspired production rather than a claim of AI-generated full 3D animation. The `00:00 Message` story, character designs, scene order, localized messages and separate language masters remain unchanged.
+The build does not require Buzzy/OpenArt quota or external AI API keys. It uses Pillow for consistent block-style artwork, FFmpeg for camera motion, dissolves and final editing, and Edge TTS neural voices for separate EN/DE dialogue. This is a procedural 2.5D Roblox-inspired production rather than a claim of AI-generated full 3D animation. The `00:00 Message` story, character designs, scene order, localized messages and separate language masters remain unchanged.
