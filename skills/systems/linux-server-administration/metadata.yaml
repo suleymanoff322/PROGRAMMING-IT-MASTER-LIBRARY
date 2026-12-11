@@ -10,3 +10,20 @@ files:
   - SKILL.md
   - metadata.yaml
   - audit.md
+
+# Canonical fields added by repository normalization
+description: "Operate Linux servers with secure access, service management, patching, observability, and resilient backups."
+source_type: "original-repository-authored"
+source_url: null
+source_commit: null
+source_path: null
+license: "pending-repository-policy"
+reviewed_at: null
+review_status: "draft"
+risk_level: "medium"
+reviewed_by: null
+execution_required_for_review: false
+
+tags:
+  - "linux-server-administration"
+  - "systems"
