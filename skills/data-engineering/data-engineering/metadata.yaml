@@ -1,0 +1,12 @@
+name: data-engineering
+title: "Data Engineering"
+category: data-engineering
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Design reliable data pipelines, ingestion, transformation, orchestration, quality checks, lineage, and governed storage."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
