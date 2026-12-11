@@ -13,7 +13,7 @@ files:
 
 # Canonical fields added by repository normalization
 description: "Build maintainable JavaScript and TypeScript test suites with Jest, mocks, coverage, async tests, and CI."
-source_type: "original-repository-authored"
+source_type: original
 source_url: null
 source_commit: null
 source_path: null
