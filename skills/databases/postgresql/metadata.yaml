@@ -1,0 +1,11 @@
+name: postgresql-engineering
+title: PostgreSQL Engineering
+category: databases/postgresql
+source_type: original
+license: pending-repository-policy
+review_status: approved
+risk_level: low
+execution_required_for_review: false
+tags:
+  - postgresql
+  - databases
