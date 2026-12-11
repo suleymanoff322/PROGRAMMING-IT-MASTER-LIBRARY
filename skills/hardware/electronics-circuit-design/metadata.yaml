@@ -13,7 +13,7 @@ files:
 
 # Canonical fields added by repository normalization
 description: "Design and validate electronic circuits with component selection, power integrity, PCB practices, measurement, and electrical safety."
-source_type: "original-repository-authored"
+source_type: original
 source_url: null
 source_commit: null
 source_path: null
