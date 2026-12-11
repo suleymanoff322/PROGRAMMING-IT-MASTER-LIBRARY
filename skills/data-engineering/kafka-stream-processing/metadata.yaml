@@ -1,0 +1,12 @@
+name: kafka-stream-processing
+title: "Kafka Stream Processing Engineering"
+category: data-engineering
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Design reliable event streaming with Apache Kafka, schema contracts, partitioning, consumer groups, delivery semantics, and operations."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
