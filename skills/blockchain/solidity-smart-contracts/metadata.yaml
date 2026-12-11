@@ -1,0 +1,12 @@
+name: solidity-smart-contracts
+title: "Solidity Smart Contract Engineering"
+category: blockchain
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Design, test, review, and deploy Solidity smart contracts with security-first development and controlled release practices."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
