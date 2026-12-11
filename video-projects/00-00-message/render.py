@@ -75,7 +75,7 @@ def run_ffmpeg(locale: str, output: Path, scene_dir: Path, audio_dir: Path) -> N
     filters.append(f"{joined_video}concat=n=6:v=1:a=0[vcat]")
     srt = filter_path(subtitles)
     filters.append(
-        f"[vcat]subtitles='{srt}':"
+        f"[vcat]subtitles='{srt}':original_size=1080x1920:"
         "force_style='FontName=DejaVu Sans,FontSize=40,"
         "PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,"
         "BorderStyle=1,Outline=3,Shadow=1,MarginV=145,Alignment=2'[vout]"
