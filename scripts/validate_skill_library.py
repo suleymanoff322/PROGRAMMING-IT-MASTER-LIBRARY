@@ -169,7 +169,8 @@ def validate_metadata(metadata: Path, skill_file: Path, strict: bool, errors: li
             if value is not None and not value.strip():
                 errors.append(f"{relative_meta}: {optional_nullable} must be a non-empty value or null")
 
-        expected_category = "/".join(metadata.parts[1:-2])
+        relative_parts = metadata.relative_to(ROOT).parts
+        expected_category = "/".join(relative_parts[1:-2])
         actual_category = fields.get("category", "")
         if actual_category != expected_category and not actual_category.startswith(expected_category + "/"):
             errors.append(
