@@ -1,0 +1,12 @@
+name: software-architecture-engineering
+title: "Software Architecture Engineering"
+category: software-architecture
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Design software architecture using explicit requirements, quality attributes, boundaries, trade-offs, and evolutionary decision records."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
