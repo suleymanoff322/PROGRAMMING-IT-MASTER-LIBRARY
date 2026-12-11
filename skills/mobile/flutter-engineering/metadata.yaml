@@ -9,3 +9,14 @@ source_type: original
 license: CC0-1.0
 risk_level: medium
 requires_human_approval_for: [production-release, permission-policy-changes, privacy-sensitive-data-collection, destructive-data-migrations]
+
+# Canonical fields added by repository normalization
+title: "Flutter Engineering"
+description: "Build cross-platform applications with Flutter and Dart using robust architecture."
+source_url: null
+source_commit: null
+source_path: null
+reviewed_at: null
+review_status: "draft"
+reviewed_by: null
+execution_required_for_review: false
