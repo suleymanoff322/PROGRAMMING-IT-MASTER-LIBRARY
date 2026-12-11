@@ -53,4 +53,4 @@ Repository-authored skills are marked as drafts until reviewed and accepted thro
 - **ACTIVE** — normalized and available.
 - **REJECTED** — not suitable; reason documented.
 
-See [SOURCE_CATALOG.md](SOURCE_CATALOG.md), [SECURITY_POLICY.md](SECURITY_POLICY.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [SKILL_AUTHORING_STANDARD.md](SKILL_AUTHORING_STANDARD.md).
+See [SOURCE_CATALOG.md](SOURCE_CATALOG.md), [SECURITY_POLICY.md](SECURITY_POLICY.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SKILL_AUTHORING_STANDARD.md](SKILL_AUTHORING_STANDARD.md), and [METADATA_SCHEMA.md](METADATA_SCHEMA.md).
