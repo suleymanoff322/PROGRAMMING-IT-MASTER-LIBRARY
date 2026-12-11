@@ -9,3 +9,11 @@ execution_required_for_review: false
 tags:
   - postgresql
   - databases
+
+# Canonical fields added by repository normalization
+description: "PostgreSQL Engineering guidance for safe, maintainable engineering and operations."
+source_url: null
+source_commit: null
+source_path: null
+reviewed_at: null
+reviewed_by: null
