@@ -1,0 +1,12 @@
+name: design-patterns-engineering
+title: "Software Design Patterns Engineering"
+category: software-architecture
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Select and apply software design patterns pragmatically while preserving clarity, cohesion, testability, and maintainability."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
