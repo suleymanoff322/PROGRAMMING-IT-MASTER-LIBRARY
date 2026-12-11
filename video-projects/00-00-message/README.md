@@ -30,6 +30,9 @@ Never mix English and German dialogue or subtitles in one export. Do not bake te
 - locales/en/ — English captions and voice direction.
 - locales/de/ — German captions and voice direction.
 - production-notes.md — shared visual rules and separate audio/export settings.
+- visual-prompts.md — locked Roblox character, location and six-scene prompts.
+- validate_localization.py — checks scene timing and EN/DE subtitle alignment.
+- GitHub Actions runs the validator on project changes.
 
 ## Important production rule
 Keep Alex, Noah and UNKNOWN visually identical in both language versions. The only differences between EN and DE exports are spoken dialogue, localized phone messages, subtitles and language metadata.
