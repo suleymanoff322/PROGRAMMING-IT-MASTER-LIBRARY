@@ -26,6 +26,9 @@ Build a broad, reliable skill library without blindly importing untrusted reposi
 ## Structure
 `sources/` upstream registry · `skills/` skill packages · `quarantine/` unreviewed material · `audit/` reviews · `reports/` coverage reports · `scripts/` reviewed maintenance tools.
 
+## Quality checks
+Run `python scripts/validate_skill_library.py` from the repository root to check package sidecars, metadata fields, category indexes, required root documents, and selected secret-like patterns. The checker reads skill files as data and does not execute them. It is a structural check, not a security certification.
+
 ## Skill lifecycle
 `DISCOVERED → QUARANTINED → REVIEWED → APPROVED → ACTIVE`
 
