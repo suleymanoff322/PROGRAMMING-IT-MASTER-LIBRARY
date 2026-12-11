@@ -1,14 +1,21 @@
-# Python Skill Track
+# Programming Skill Index
 
-Original, documentation-first Python skills maintained in this library.
+## Python
+- [Python Fundamentals](python-fundamentals/SKILL.md)
+- [Python Advanced](python-advanced/SKILL.md)
+- [Python Automation](python-automation/SKILL.md)
+- [Python Backend](python-backend/SKILL.md)
+- [Python Data Analysis](python-data-analysis/SKILL.md)
+- [Python Testing](python-testing/SKILL.md)
 
-| Skill | Focus |
-|---|---|
-| [Python Fundamentals](python-fundamentals/SKILL.md) | Core syntax, learning, implementation, debugging, tests |
-| [Python Advanced](python-advanced/SKILL.md) | Advanced language features, architecture, concurrency, performance |
-| [Python Automation](python-automation/SKILL.md) | Safe scripts, CLI tools, files, repeatable workflows |
-| [Python Backend](python-backend/SKILL.md) | APIs, backend architecture, validation, persistence |
-| [Python Data Analysis](python-data-analysis/SKILL.md) | pandas, NumPy, data quality, analysis, visualization |
-| [Python Testing](python-testing/SKILL.md) | pytest, unit/integration tests, debugging, quality |
+## JavaScript and TypeScript
+- [JavaScript Fundamentals](javascript-fundamentals/SKILL.md)
+- [JavaScript Advanced](javascript-advanced/SKILL.md)
+- [TypeScript Engineering](typescript-engineering/SKILL.md)
+- [Node.js Backend Development](nodejs-backend/SKILL.md)
 
-Each skill has a `SKILL.md`, `metadata.yaml`, and `audit.md`. These are original documentation-only skills; no upstream scripts are bundled.
+## Frontend Frameworks
+- [React Frontend Development](react-frontend/SKILL.md)
+- [Next.js Development](nextjs-development/SKILL.md)
+
+Each skill folder contains a `SKILL.md`, `metadata.yaml`, and `audit.md`. These entries are original documentation-only materials. No upstream executable code is bundled.
