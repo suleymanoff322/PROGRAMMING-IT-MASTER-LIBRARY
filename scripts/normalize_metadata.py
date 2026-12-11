@@ -35,7 +35,7 @@ def yaml_string(value: str) -> str:
     return json.dumps(value, ensure_ascii=False)
 
 
-def missing_fields(metadata_text: str, skill_text: str, package_name: str, category: str) -> list[str]:
+def missing_fields(metadata_text: str, skill_text: str, audit_text: str, package_name: str, category: str) -> list[str]:
     existing = set(TOP_LEVEL_KEY.findall(metadata_text))
     frontmatter_match = FRONTMATTER.match(skill_text)
     frontmatter = parse_simple_fields(frontmatter_match.group(1)) if frontmatter_match else {}
@@ -51,10 +51,13 @@ def missing_fields(metadata_text: str, skill_text: str, package_name: str, categ
     )
 
     legacy_status = (current.get("status") or "").lower()
+    audit_lower = audit_text.lower()
+    audit_supports_approval = "review status:** approved" in audit_lower or "status: approved" in audit_lower
+    audit_supports_active = "review status:** active" in audit_lower or "status: active" in audit_lower
     mapped_review_status = {
-        "approved": "approved",
-        "active": "active",
-        "rejected": "rejected",
+        "approved": "approved" if audit_supports_approval else "draft",
+        "active": "active" if audit_supports_active else "draft",
+        "rejected": "rejected" if "rejected" in audit_lower else "draft",
         "internal-draft": "draft",
         "draft": "draft",
         "discovered": "discovered",
@@ -102,6 +105,17 @@ def main() -> int:
     metadata_files = sorted(SKILLS.rglob("metadata.yaml"))
     changed = 0
     total_additions = 0
+    if args.write:
+        collisions = []
+        for metadata in metadata_files:
+            backup = (BACKUPS / metadata.relative_to(ROOT)).with_suffix(metadata.suffix + ".bak")
+            if backup.exists():
+                collisions.append(backup.relative_to(ROOT))
+        if collisions:
+            print("ERROR: backup files already exist; refusing to start migration:", file=sys.stderr)
+            for path in collisions:
+                print(f"- {path}", file=sys.stderr)
+            return 3
 
     for metadata in metadata_files:
         skill_file = metadata.parent / "SKILL.md"
@@ -111,10 +125,12 @@ def main() -> int:
 
         original = metadata.read_text(encoding="utf-8")
         skill_text = skill_file.read_text(encoding="utf-8")
+        audit_file = metadata.parent / "audit.md"
+        audit_text = audit_file.read_text(encoding="utf-8") if audit_file.is_file() else ""
         relative = metadata.relative_to(ROOT)
         parts = relative.parts
-        category = parts[1] if len(parts) > 2 else "uncategorized"
-        additions = missing_fields(original, skill_text, metadata.parent.name, category)
+        category = "/".join(parts[1:-2]) if len(parts) > 3 else (parts[1] if len(parts) > 2 else "uncategorized")
+        additions = missing_fields(original, skill_text, audit_text, metadata.parent.name, category)
 
         if not additions:
             continue
@@ -126,11 +142,7 @@ def main() -> int:
         if not args.write:
             continue
 
-        backup = BACKUPS / relative
-        backup = backup.with_suffix(backup.suffix + ".bak")
-        if backup.exists():
-            print(f"ERROR: backup already exists; refusing to overwrite: {backup.relative_to(ROOT)}", file=sys.stderr)
-            return 3
+        backup = (BACKUPS / relative).with_suffix(metadata.suffix + ".bak")
         backup.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(metadata, backup)
 
