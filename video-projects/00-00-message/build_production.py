@@ -306,10 +306,12 @@ async def synthesize_line(text: str, voice: str, output_path: Path, rate: str, p
 def build_dialogue(locale: str) -> None:
     audio_dir=ROOT/"assets"/"audio"
     audio_dir.mkdir(parents=True,exist_ok=True)
+    # Keep the source speech close to a real actor: almost-natural speed/pitch,
+    # gentle dynamics only, and no metallic modulation or heavy synthetic effects.
     voice_specs = {
-        "alex": ("-5%", "-1Hz", "highpass=f=75,lowpass=f=13500,acompressor=threshold=0.12:ratio=2.0:attack=14:release=140,alimiter=limit=0.92"),
-        "unknown": ("-16%", "-12Hz", "highpass=f=90,lowpass=f=5200,acompressor=threshold=0.16:ratio=2.4:attack=22:release=180,aecho=0.8:0.62:65:0.32,alimiter=limit=0.90"),
-        "noah": ("-3%", "+1Hz", "highpass=f=75,lowpass=f=13500,acompressor=threshold=0.12:ratio=2.0:attack=14:release=140,alimiter=limit=0.92"),
+        "alex": ("-2%", "0Hz", "highpass=f=65,lowpass=f=15500,acompressor=threshold=0.20:ratio=1.5:attack=18:release=190,alimiter=limit=0.96"),
+        "unknown": ("-7%", "-4Hz", "highpass=f=70,lowpass=f=9000,acompressor=threshold=0.20:ratio=1.6:attack=20:release=210,aecho=0.8:0.16:110:0.10,alimiter=limit=0.94"),
+        "noah": ("-1%", "0Hz", "highpass=f=65,lowpass=f=15500,acompressor=threshold=0.20:ratio=1.5:attack=18:release=190,alimiter=limit=0.96"),
     }
     stem_files=[]
     for speaker, lines in DIALOGUE[locale].items():
