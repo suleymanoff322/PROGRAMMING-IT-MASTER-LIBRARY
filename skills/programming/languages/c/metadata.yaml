@@ -1,0 +1,17 @@
+name: c
+title: C Programming
+category: programming/languages
+description: Write portable, safe C with explicit memory ownership, careful pointer use, and compiler diagnostics.
+source_type: original
+source_url: null
+source_commit: null
+source_path: null
+license: pending-repository-policy
+reviewed_at: 2026-12-11
+review_status: approved
+risk_level: low
+reviewed_by: library-maintainer
+execution_required_for_review: false
+tags:
+  - c
+  - programming
