@@ -69,7 +69,11 @@ def missing_fields(metadata_text: str, skill_text: str, audit_text: str, package
         ("title", yaml_string(title)),
         ("category", yaml_string(current.get("category") or category)),
         ("description", yaml_string(description)),
-        ("source_type", yaml_string(current.get("source_type") or current.get("origin") or "unspecified")),
+        ("source_type", yaml_string(
+            "original" if (current.get("source_type") or current.get("origin") or "").lower() in {"original", "original-repository-authored", "repository-authored", "internal"}
+            else "external" if (current.get("source_type") or current.get("origin") or "").lower() == "external"
+            else "unspecified"
+        )),
         ("source_url", "null"),
         ("source_commit", "null"),
         ("source_path", "null"),
