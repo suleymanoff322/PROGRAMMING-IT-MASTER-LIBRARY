@@ -1,0 +1,4 @@
+# Local backups created by metadata normalization utility
+.metadata-backups/
+__pycache__/
+*.py[cod]
