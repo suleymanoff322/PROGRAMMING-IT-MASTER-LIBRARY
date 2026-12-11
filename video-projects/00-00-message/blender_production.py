@@ -151,7 +151,7 @@ def setup_scene():
             if block.users == 0:
                 datablocks.remove(block)
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE_NEXT"
+    try:\n        scene.render.engine = "BLENDER_EEVEE_NEXT"\n    except TypeError:\n        scene.render.engine = "BLENDER_EEVEE"
     if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
         scene.eevee.taa_render_samples = 16
     scene.render.resolution_x = WIDTH
@@ -371,13 +371,13 @@ def build_one_scene(locale, index, duration, out_dir):
     words = TEXT[locale]
     if index == 1:
         # A shallow-focus macro shot: notification light is the visual hook.
-        phone(m, words["warning"], (1.5, -0.18, 1.18), 1.28)
+        phone(m, words["warning"], (1.5, -0.18, 1.58), 1.28)
         cube("Desk reflection surface", (1.5, -0.15, 0.86), (2.4, 1.6, 0.12), m["desk"], 0.06)
         camera_setup((2.5, -4.8, 2.2), (1.45, -0.15, 1.15),
                      (1.9, -3.8, 1.75), (1.45, -0.15, 1.15), start, end, 58)
     elif index == 2:
         alex = character(m, "Alex", (-0.7, 0.1, 0), "alex", "hair")
-        phone(m, words["room"], (1.55, -0.32, 1.18), 0.88)
+        phone(m, words["room"], (1.55, -0.32, 1.36), 0.88)
         animate_person(alex, start, end, talk=True)
         alex["root"].location.x = -0.95
         key(alex["root"], start)
@@ -408,7 +408,7 @@ def build_one_scene(locale, index, duration, out_dir):
                      (0.0, -5.3, 1.7), (0, 0.15, 1.25), start, end, 38)
     elif index == 5:
         unknown = character(m, "Unknown", (0, 2.45, 0), "unknown", "unknown", True)
-        phone(m, words["never"], (0.0, -0.95, 0.85), 0.92)
+        phone(m, words["never"], (0.0, -0.95, 0.58), 0.92)
         animate_person(unknown, start, end, talk=True)
         unknown["root"].location.y = 3.1
         key(unknown["root"], start)
@@ -418,7 +418,7 @@ def build_one_scene(locale, index, duration, out_dir):
                      (1.15, -5.4, 1.9), (0, 1.55, 1.35), start, end, 48)
     else:
         noah = character(m, "Noah", (-0.65, 0.05, 0), "noah", "blond")
-        phone(m, words["friend"], (1.45, -0.3, 1.14), 0.9)
+        phone(m, words["friend"], (1.45, -0.3, 1.38), 0.9)
         animate_person(noah, start, end, talk=True)
         camera_setup((3.4, -6.8, 2.5), (0.0, 0.0, 1.35),
                      (2.4, -5.5, 2.2), (0.05, 0.0, 1.35), start, end, 43)
