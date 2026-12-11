@@ -1,0 +1,12 @@
+name: ros2-robotics-engineering
+title: "ROS 2 Robotics Engineering"
+category: robotics
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Build modular robotics applications with ROS 2 nodes, topics, services, actions, QoS, launch systems, and simulation workflows."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
