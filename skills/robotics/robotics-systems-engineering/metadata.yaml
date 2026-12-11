@@ -1,0 +1,12 @@
+name: robotics-systems-engineering
+title: "Robotics Systems Engineering"
+category: robotics
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Plan and integrate robotics hardware, sensors, actuators, embedded software, control loops, simulation, and safety validation."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
