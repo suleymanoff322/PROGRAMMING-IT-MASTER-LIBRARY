@@ -106,12 +106,13 @@ def run_ffmpeg(locale: str, output: Path, scene_dir: Path, audio_dir: Path) -> N
             "asetpts=PTS-STARTPTS,volume=0.85[sfx]"
         )
 
+    filters.append("[dial]asplit=2[dial_sc][dial_mix]")
     filters.append(
-        "[music][dial]sidechaincompress=threshold=0.025:ratio=8:"
+        "[music][dial_sc]sidechaincompress=threshold=0.025:ratio=8:"
         "attack=20:release=280[musicduck]"
     )
     filters.append(
-        "[dial][musicduck][sfx]amix=inputs=3:duration=longest:"
+        "[dial_mix][musicduck][sfx]amix=inputs=3:duration=longest:"
         "dropout_transition=0:normalize=0,alimiter=limit=0.95,"
         f"atrim=duration={RUNTIME}[aout]"
     )
