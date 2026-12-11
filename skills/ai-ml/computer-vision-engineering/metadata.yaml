@@ -1,0 +1,12 @@
+name: computer-vision-engineering
+title: "Computer Vision Engineering"
+category: ai-ml
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Design computer-vision systems for image and video tasks with dataset governance, evaluation, deployment, and privacy safeguards."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
