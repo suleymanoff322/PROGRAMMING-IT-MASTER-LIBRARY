@@ -13,7 +13,7 @@ files:
 
 # Canonical fields added by repository normalization
 description: "Build scalable Apache Spark data processing workloads with partitioning, optimization, fault tolerance, and operational monitoring."
-source_type: "original-repository-authored"
+source_type: original
 source_url: null
 source_commit: null
 source_path: null
