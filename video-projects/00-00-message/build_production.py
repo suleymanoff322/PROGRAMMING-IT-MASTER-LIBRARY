@@ -297,53 +297,62 @@ def build_scene_clips(locale: str) -> None:
         frame_dir.rmdir()
 
 
-async def synthesize_line(text: str, voice: str, output_path: Path) -> None:
-    """Generate a natural neural voice line with consistent locale-specific casting."""
-    speaker = edge_tts.Communicate(
-        text,
-        voice=voice,
-        rate="-7%",
-        pitch="-2Hz",
-        volume="+0%",
-    )
+async def synthesize_line(text: str, voice: str, output_path: Path, rate: str, pitch: str) -> None:
+    """Generate a separate, consistent neural voice line."""
+    speaker = edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch, volume="+0%")
     await speaker.save(str(output_path))
 
 
 def build_dialogue(locale: str) -> None:
     audio_dir=ROOT/"assets"/"audio"
     audio_dir.mkdir(parents=True,exist_ok=True)
-    line_files=[]
-    mp3_files=[]
-    for i,line in enumerate(DIALOGUE[locale],start=1):
-        mp3_path=audio_dir/f".{locale}-line-{i}.mp3"
-        wav_path=audio_dir/f".{locale}-line-{i}.wav"
-        asyncio.run(synthesize_line(line, VOICES[locale], mp3_path))
-        # A light broadcast-style cleanup keeps consonants clear without flattening
-        # the actor's dynamics or making the voice sound synthetic.
-        run([
-            "ffmpeg","-y","-hide_banner","-loglevel","error",
-            "-i",str(mp3_path),
-            "-af","highpass=f=75,lowpass=f=13500,acompressor=threshold=0.12:ratio=2.0:attack=14:release=140,alimiter=limit=0.92",
-            "-ac","2","-ar","48000","-c:a","pcm_s16le",str(wav_path)
-        ])
-        line_files.append(wav_path)
-        mp3_files.append(mp3_path)
+    voice_specs = {
+        "alex": ("-5%", "-1Hz", "highpass=f=75,lowpass=f=13500,acompressor=threshold=0.12:ratio=2.0:attack=14:release=140,alimiter=limit=0.92"),
+        "unknown": ("-16%", "-12Hz", "highpass=f=90,lowpass=f=5200,acompressor=threshold=0.16:ratio=2.4:attack=22:release=180,aecho=0.8:0.62:65:0.32,alimiter=limit=0.90"),
+        "noah": ("-3%", "+1Hz", "highpass=f=75,lowpass=f=13500,acompressor=threshold=0.12:ratio=2.0:attack=14:release=140,alimiter=limit=0.92"),
+    }
+    stem_files=[]
+    for speaker, lines in DIALOGUE[locale].items():
+        line_files=[]
+        mp3_files=[]
+        delays=[]
+        rate,pitch,voice_filter=voice_specs[speaker]
+        for i,(delay,line) in enumerate(lines,start=1):
+            mp3_path=audio_dir/f".{locale}-{speaker}-line-{i}.mp3"
+            wav_path=audio_dir/f".{locale}-{speaker}-line-{i}.wav"
+            asyncio.run(synthesize_line(line, VOICES[locale][speaker], mp3_path, rate, pitch))
+            run([
+                "ffmpeg","-y","-hide_banner","-loglevel","error","-i",str(mp3_path),
+                "-af",voice_filter,"-ac","2","-ar","48000","-c:a","pcm_s16le",str(wav_path)
+            ])
+            line_files.append(wav_path)
+            mp3_files.append(mp3_path)
+            delays.append(delay)
+        args=["ffmpeg","-y","-hide_banner","-loglevel","error","-f","lavfi","-t","45","-i","anullsrc=r=48000:cl=stereo"]
+        for wav_path in line_files:
+            args += ["-i",str(wav_path)]
+        filters=[]
+        labels=[]
+        for i,delay in enumerate(delays,start=1):
+            label=f"v{i}"
+            filters.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={delay}|{delay}[{label}]")
+            labels.append(f"[{label}]")
+        filters.append("[0:a]"+"".join(labels)+f"amix=inputs={len(line_files)+1}:duration=first:normalize=0,alimiter=limit=0.92[out]")
+        stem=audio_dir/f"dialogue-{locale}-{speaker}.wav"
+        args += ["-filter_complex",";".join(filters),"-map","[out]","-t","45","-c:a","pcm_s16le",str(stem)]
+        run(args)
+        stem_files.append(stem)
+        for temporary in line_files+mp3_files:
+            temporary.unlink(missing_ok=True)
 
-    delays=(5200,13000,21000)
-    args=["ffmpeg","-y","-hide_banner","-loglevel","error","-f","lavfi","-t","45","-i","anullsrc=r=48000:cl=stereo"]
-    for path in line_files:
-        args += ["-i", str(path)]
-    filters=[]
-    labels=[]
-    for i,delay in enumerate(delays,start=1):
-        label=f"v{i}"
-        filters.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={delay}|{delay},afade=t=in:st=0:d=0.04[{label}]")
-        labels.append(f"[{label}]")
-    filters.append("[0:a]"+"".join(labels)+"amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.92[out]")
-    args += ["-filter_complex",";".join(filters),"-map","[out]","-t","45","-c:a","pcm_s16le",str(audio_dir/f"dialogue-{locale}.wav")]
+    args=["ffmpeg","-y","-hide_banner","-loglevel","error"]
+    for stem in stem_files:
+        args += ["-i",str(stem)]
+    inputs="".join(f"[{i}:a]" for i in range(len(stem_files)))
+    mix=audio_dir/f"dialogue-{locale}.wav"
+    args += ["-filter_complex",f"{inputs}amix=inputs={len(stem_files)}:duration=longest:normalize=0,alimiter=limit=0.95[out]",
+             "-map","[out]","-t","45","-c:a","pcm_s16le",str(mix)]
     run(args)
-    for path in line_files + mp3_files:
-        path.unlink(missing_ok=True)
 
 
 def build_music_and_sfx() -> None:
