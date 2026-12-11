@@ -3,7 +3,7 @@
 **Status:** Pre-production / bilingual localization complete  
 **Format:** YouTube Shorts, 9:16 vertical, 1080×1920 target  
 **Target duration:** 45 seconds  
-**Visual style:** Cinematic Roblox blocky 3D machinima  
+**Visual style:** Cinematic animated cartoon with expressive Roblox-inspired block characters  
 **Release languages:** English (EN) and German (DE), as separate versions
 
 ## Release design
@@ -43,4 +43,8 @@ Keep Alex, Noah and UNKNOWN visually identical in both language versions. The on
 
 ## GitHub-only production path
 
-The build does not require Buzzy/OpenArt quota or external AI API keys. It uses Pillow for consistent block-style artwork, FFmpeg for camera motion, dissolves and final editing, and Edge TTS neural voices for separate EN/DE dialogue. This is a procedural 2.5D Roblox-inspired production rather than a claim of AI-generated full 3D animation. The `00:00 Message` story, character designs, scene order, localized messages and separate language masters remain unchanged.
+The build does not require Buzzy/OpenArt quota or external AI API keys. It uses Pillow for frame-by-frame illustrated character acting, FFmpeg for camera movement, dissolves and final editing, and Edge TTS neural voices for separately exported EN/DE character stems. This is a stylized procedural animated cartoon with Roblox-inspired block characters, not a claim of AI-generated full 3D animation. The `00:00 Message` story, character designs, scene order, localized messages and separate language masters remain unchanged.
+
+## Independent audio deliverables
+
+Each language export includes separate dialogue WAV files for Alex, UNKNOWN and Noah, plus standalone suspense-score and SFX WAV files. The MP4 uses a balanced mix of those tracks; the source WAV stems remain individually editable for later voice, timing and volume changes.
