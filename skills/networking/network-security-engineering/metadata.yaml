@@ -1,0 +1,12 @@
+name: network-security-engineering
+title: "Network Security Engineering"
+category: networking
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Build defense-in-depth network controls, segmentation, monitoring, and secure network operations."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
