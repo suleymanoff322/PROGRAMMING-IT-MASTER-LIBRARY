@@ -1,0 +1,19 @@
+name: typescript-engineering
+title: TypeScript Engineering
+category: programming/javascript
+description: Build safer JavaScript applications with TypeScript types, generics, narrowing, project configuration, and validation boundaries.
+source_type: original
+source_url: null
+source_commit: null
+source_path: null
+license: pending-repository-policy
+reviewed_at: 2026-12-11
+review_status: approved
+risk_level: low
+reviewed_by: library-maintainer
+execution_required_for_review: false
+tags:
+  - typescript
+  - javascript
+  - types
+  - engineering
