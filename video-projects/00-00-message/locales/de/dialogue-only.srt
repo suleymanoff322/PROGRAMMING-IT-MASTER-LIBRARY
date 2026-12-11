@@ -1,6 +1,6 @@
 1
 00:00:05,200 --> 00:00:08,000
-Wer ist das? Noah, bist du das?
+Wer ist das? Noah... bist du das?
 
 2
 00:00:13,000 --> 00:00:16,000
@@ -16,4 +16,4 @@ Ich habe dich nie verlassen.
 
 5
 00:00:40,200 --> 00:00:44,200
-Alex? Ich bekomme dieselbe Nachricht.
+Alex...? Ich bekomme dieselbe Nachricht.
