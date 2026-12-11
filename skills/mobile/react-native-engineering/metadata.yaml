@@ -1,0 +1,11 @@
+name: react-native-engineering
+version: 1.0.0
+category: mobile
+subcategory: mobile
+language: [kotlin, swift, dart, typescript]
+tags: [react-native-engineering, mobile, app-development, accessibility, security, testing]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: medium
+requires_human_approval_for: [production-release, permission-policy-changes, privacy-sensitive-data-collection, destructive-data-migrations]
