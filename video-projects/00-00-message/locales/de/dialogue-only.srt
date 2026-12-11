@@ -9,3 +9,11 @@ Das ... kann nicht sein.
 3
 00:00:21,000 --> 00:00:24,200
 Hier ist niemand!
+
+4
+00:00:33,200 --> 00:00:36,400
+Ich habe dich nie verlassen.
+
+5
+00:00:40,200 --> 00:00:44,200
+Alex? Ich bekomme dieselbe Nachricht.
