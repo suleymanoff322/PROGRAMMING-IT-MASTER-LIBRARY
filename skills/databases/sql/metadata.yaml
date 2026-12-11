@@ -1,0 +1,13 @@
+name: sql-database-engineering
+title: SQL and Database Engineering
+category: databases/sql
+description: Relational database design, safe queries, optimization, migrations, and reliability.
+source_type: original
+license: pending-repository-policy
+reviewed_at: 2026-12-11
+review_status: approved
+risk_level: low
+execution_required_for_review: false
+tags:
+  - sql
+  - databases
