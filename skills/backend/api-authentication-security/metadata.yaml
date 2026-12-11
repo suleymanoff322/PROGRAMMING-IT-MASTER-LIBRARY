@@ -8,3 +8,14 @@ source_type: original
 license: CC0-1.0
 risk_level: high
 requires_human_approval_for: [production-deploy, auth-policy-changes, secret-rotation, destructive-data-changes]
+
+# Canonical fields added by repository normalization
+title: "API Authentication and Authorization"
+description: "Implement secure identity, token validation, authorization, and session controls for APIs."
+source_url: null
+source_commit: null
+source_path: null
+reviewed_at: null
+review_status: "draft"
+reviewed_by: null
+execution_required_for_review: false
