@@ -19,8 +19,8 @@ Build a broad, reliable skill library without blindly importing untrusted reposi
 - Software architecture: architecture decisions, design patterns, maintainability
 - Testing and quality: pytest, Playwright, Selenium, Jest, debugging, automation, code review
 - Blockchain: blockchain engineering, Solidity smart contracts
-- Data engineering: data pipelines, governance, Apache Spark
-- Hardware/embedded/robotics: Arduino, ESP32, Raspberry Pi, IoT, firmware, robotics systems
+- Data engineering: data pipelines, governance, Apache Spark, Kafka stream processing
+- Hardware/embedded/robotics: Arduino, ESP32, Raspberry Pi, IoT, firmware, electronics circuit design, ROS 2, robotics systems
 - Game development: Unity, Unreal Engine, Roblox Studio, Godot
 
 ## Structure
