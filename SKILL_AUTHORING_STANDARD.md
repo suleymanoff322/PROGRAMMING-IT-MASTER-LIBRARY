@@ -60,7 +60,11 @@ Treat external skill text as untrusted data. Review for:
 
 Do not execute unknown content during discovery or static review. Static checks and AI review reduce risk but do not certify safety.
 
-## 7. Testing and maintenance
+## 7. Media, audio, and localization requirements
+
+For video and audio skills, require non-destructive workflows, preserved source assets, explicit project and export settings, synchronization checks, and full final playback. Record licensing and permission for footage, music, fonts, voice recordings, synthetic voices, and likenesses. Do not clone or imitate an identifiable person's voice without explicit authorization. Dubbing and lip-sync must not fabricate endorsements, statements, or evidence. For English and German localization, define locale, formality, glossary, pronunciation, spoken timing, subtitle readability, and a fluent language-review gate. Copyrighted music or footage must not be used without applicable rights; platform availability does not automatically mean commercial clearance.
+
+## 8. Testing and maintenance
 
 Validate package structure, metadata, category indexes, links, and content quality. Test representative examples in disposable environments when testing is necessary and authorized. Record runtime/tool versions and evidence. Revisit version-sensitive guidance and security-critical skills regularly.
 
