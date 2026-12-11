@@ -1,26 +1,35 @@
 # 00:00 Message — Roblox Mystery Shorts
 
-**Status:** Pre-production / Stage 1 complete  
+**Status:** Pre-production / bilingual localization complete  
 **Format:** YouTube Shorts, 9:16 vertical, 1080×1920 target  
 **Target duration:** 45 seconds  
 **Visual style:** Cinematic Roblox blocky 3D machinima  
-**Language:** Azerbaijani dialogue and captions
+**Release languages:** English (EN) and German (DE), as separate versions
+
+## Release design
+
+The visual edit is shared. Dialogue, voice recording, subtitles and final export are separate:
+- **EN version:** English dialogue + English on-screen message text + English subtitles.
+- **DE version:** German dialogue + German on-screen message text + German subtitles.
+
+Never mix English and German dialogue or subtitles in one export. Do not bake text into generated video frames; add phone messages and subtitles during editing so each language remains editable.
 
 ## Production stages
-1. Concept & continuity — premise, characters, world rules.
-2. Script & timing — dialogue, shot timing, hooks and cliffhanger.
-3. Storyboard & asset list — visual prompts, camera and props.
-4. Voice & sound plan — Azerbaijani voice lines, ambience, SFX and music cues.
-5. Scene generation — create six matching Roblox-style shots.
-6. Editing — vertical crop, pacing, transitions, sound mix, captions.
-7. Quality check & release — continuity, audio, subtitle and export checks.
+1. Concept & continuity — complete.
+2. Script & localization — English and German packs prepared separately.
+3. Storyboard & visual prompts — one shared, language-neutral visual sequence.
+4. Voice production — record/generate two separate voice tracks.
+5. Scene generation — six matching Roblox-style shots.
+6. Editing — create two exports from the same visuals.
+7. Quality check & release — validate both language versions independently.
 
-## Current milestone
-Stage 1 files are committed. Do not start rendering until six scene assets and editor inputs are checked.
-
-## Files
+## Project files
 - story-bible.md — canon, characters, world and continuity.
-- script.md — timed 45-second episode script.
-- storyboard.json — machine-readable scene plan.
-- captions.json — Azerbaijani caption text.
-- production-notes.md — visual and audio production rules.
+- storyboard.json — language-neutral six-shot plan.
+- script-en.md / script-de.md — separate timed scripts.
+- locales/en/ — English captions and voice direction.
+- locales/de/ — German captions and voice direction.
+- production-notes.md — shared visual rules and separate audio/export settings.
+
+## Important production rule
+Keep Alex, Noah and UNKNOWN visually identical in both language versions. The only differences between EN and DE exports are spoken dialogue, localized phone messages, subtitles and language metadata.
