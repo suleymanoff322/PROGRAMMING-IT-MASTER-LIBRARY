@@ -1,0 +1,12 @@
+name: playwright-automation
+title: "Playwright Automation Engineering"
+category: testing
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Create robust browser end-to-end tests using Playwright with stable locators, fixtures, isolation, traces, and CI."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
