@@ -1,0 +1,12 @@
+name: linux-server-administration
+title: "Linux Server Administration"
+category: systems
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Operate Linux servers with secure access, service management, patching, observability, and resilient backups."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
