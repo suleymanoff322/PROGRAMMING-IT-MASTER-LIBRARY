@@ -61,9 +61,9 @@ def run_ffmpeg(locale: str, output: Path, scene_dir: Path, audio_dir: Path) -> N
         filters.append(
             f"[{i}:v]"
             f"scale=1080:1920:force_original_aspect_ratio=increase,"
-            f"crop=1080:1920,fps=30,setsar=1,"
+            f"crop=1080:1920,setsar=1,"
             f"tpad=stop_mode=clone:stop_duration=1.0,"
-            f"trim=duration={duration},setpts=PTS-STARTPTS,settb=AVTB,"
+            f"trim=duration={duration},setpts=PTS-STARTPTS,fps=30,settb=AVTB,"
             f"format=yuv420p[{label}]"
         )
 
