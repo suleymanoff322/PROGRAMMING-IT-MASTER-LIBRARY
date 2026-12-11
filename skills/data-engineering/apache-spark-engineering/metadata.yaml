@@ -1,0 +1,12 @@
+name: apache-spark-engineering
+title: "Apache Spark Engineering"
+category: data-engineering
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Build scalable Apache Spark data processing workloads with partitioning, optimization, fault tolerance, and operational monitoring."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
