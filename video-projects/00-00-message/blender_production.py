@@ -345,9 +345,11 @@ def camera_setup(start_loc, start_target, end_loc, end_target, start, end, lens=
     cam.data.lens = lens
     look_at(cam, start_target)
     key(cam, start)
+    key(cam, start, "rotation_euler")
     cam.location = end_loc
     look_at(cam, end_target)
     key(cam, end)
+    key(cam, end, "rotation_euler")
     smooth_keys(cam)
     bpy.context.scene.camera = cam
     cam.data.dof.use_dof = True
@@ -377,8 +379,8 @@ def build_one_scene(locale, index, duration, out_dir):
         # A shallow-focus macro shot: notification light is the visual hook.
         phone(m, words["warning"], (1.5, -0.18, 1.58), 1.28)
         cube("Desk reflection surface", (1.5, -0.15, 0.86), (2.4, 1.6, 0.12), m["desk"], 0.06)
-        camera_setup((2.5, -4.8, 2.2), (1.45, -0.15, 1.15),
-                     (1.9, -3.8, 1.75), (1.45, -0.15, 1.15), start, end, 58)
+        camera_setup((2.5, -4.8, 2.45), (1.45, -0.15, 1.58),
+                     (1.9, -3.8, 2.05), (1.45, -0.15, 1.58), start, end, 58)
     elif index == 2:
         alex = character(m, "Alex", (-0.7, 0.1, 0), "alex", "hair")
         phone(m, words["room"], (1.55, -0.32, 1.36), 0.88)
