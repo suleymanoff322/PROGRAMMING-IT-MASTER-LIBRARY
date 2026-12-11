@@ -1,0 +1,12 @@
+name: routing-engineering
+title: "Routing Engineering"
+category: networking
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Design, troubleshoot, and document IP routing across enterprise, data-center, and cloud networks."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
