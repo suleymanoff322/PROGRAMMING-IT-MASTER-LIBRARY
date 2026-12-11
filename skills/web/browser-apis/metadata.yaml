@@ -1,0 +1,11 @@
+name: browser-apis
+version: 1.0.0
+category: web
+subcategory: web-platform
+language: [html, css, javascript, typescript]
+tags: [browser-apis, web, frontend, standards, testing]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: medium
+requires_human_approval_for: [production-deploy, privacy-sensitive-data-collection, permission-policy-changes]
