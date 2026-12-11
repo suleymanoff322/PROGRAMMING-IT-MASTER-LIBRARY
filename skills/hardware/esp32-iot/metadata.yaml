@@ -1,0 +1,11 @@
+name: esp32-iot
+version: 1.0.0
+category: hardware
+subcategory: embedded-iot
+language: [c, cpp, python]
+tags: [esp32-iot, embedded, iot, firmware, hardware-safety, security]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: high
+requires_human_approval_for: [electrical-wiring-changes, firmware-production-release, ota-deployments, network-exposure]
