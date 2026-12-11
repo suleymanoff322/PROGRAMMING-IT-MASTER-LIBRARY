@@ -1,5 +1,5 @@
 ---
-name: mongodb
+name: mongodb-development
 description: MongoDB Development guidance for safe, maintainable engineering and operations.
 ---
 
