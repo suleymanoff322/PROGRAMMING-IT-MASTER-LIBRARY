@@ -9,3 +9,14 @@ source_type: original
 license: CC0-1.0
 risk_level: low
 requires_human_approval_for: [production-publish, monetization-changes, player-data-migrations, network-security-changes]
+
+# Canonical fields added by repository normalization
+title: "Godot Game Development"
+description: "Build 2D and 3D games using Godot, scenes, nodes, and GDScript."
+source_url: null
+source_commit: null
+source_path: null
+reviewed_at: null
+review_status: "draft"
+reviewed_by: null
+execution_required_for_review: false
