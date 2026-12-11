@@ -9,3 +9,14 @@ source_type: original
 license: CC0-1.0
 risk_level: medium
 requires_human_approval_for: [production-network-changes, disruptive-diagnostics, firewall-policy-changes]
+
+# Canonical fields added by repository normalization
+title: "Operating Systems Engineering"
+description: "Understand processes, threads, memory, filesystems, scheduling, and OS interfaces."
+source_url: null
+source_commit: null
+source_path: null
+reviewed_at: null
+review_status: "draft"
+reviewed_by: null
+execution_required_for_review: false
