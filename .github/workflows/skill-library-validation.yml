@@ -1,0 +1,48 @@
+name: Skill Library Validation
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate all Skill packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # actions/setup-python v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Compile maintenance scripts
+        run: |
+          python -m py_compile \
+            scripts/validate_skill_library.py \
+            scripts/normalize_metadata.py
+
+      - name: Check that metadata migration is complete
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/normalize_metadata.py | tee /tmp/metadata-preview.txt
+          grep -F "Files requiring additions: 0" /tmp/metadata-preview.txt
+
+      - name: Validate all Skill packages
+        run: python scripts/validate_skill_library.py --strict-metadata
