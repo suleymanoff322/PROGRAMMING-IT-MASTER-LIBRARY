@@ -1,5 +1,5 @@
 ---
-name: postgresql
+name: postgresql-engineering
 description: PostgreSQL Engineering guidance for safe, maintainable engineering and operations.
 ---
 
