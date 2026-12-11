@@ -1,0 +1,14 @@
+{
+  "locale": "en",
+  "language_name": "English",
+  "title": "The 00:00 Message",
+  "cues": [
+    {"id":"warning","start":0.5,"end":2.8,"type":"phone_message","speaker":null,"text":"DON'T LOOK BEHIND YOU!"},
+    {"id":"alex_question","start":5.2,"end":7.9,"type":"dialogue","speaker":"Alex","text":"Who is this? Noah, is that you?"},
+    {"id":"second_message","start":8.1,"end":10.8,"type":"phone_message","speaker":null,"text":"I'm in your room."},
+    {"id":"alex_impossible","start":13.0,"end":16.0,"type":"dialogue","speaker":"Alex","text":"This… can't be real."},
+    {"id":"alex_nobody_here","start":21.0,"end":24.2,"type":"dialogue","speaker":"Alex","text":"There's nobody here!"},
+    {"id":"never_left","start":32.5,"end":36.3,"type":"phone_message","speaker":null,"text":"I've never left you."},
+    {"id":"friend_phone","start":40.0,"end":44.5,"type":"phone_message","speaker":null,"text":"Now check your friend's phone."}
+  ]
+}
