@@ -1,0 +1,17 @@
+name: java
+title: Java Development
+category: programming/languages
+description: Build maintainable Java applications using modern language features, JVM tooling, testing, and secure coding.
+source_type: original
+source_url: null
+source_commit: null
+source_path: null
+license: pending-repository-policy
+reviewed_at: 2026-12-11
+review_status: approved
+risk_level: low
+reviewed_by: library-maintainer
+execution_required_for_review: false
+tags:
+  - java
+  - programming
