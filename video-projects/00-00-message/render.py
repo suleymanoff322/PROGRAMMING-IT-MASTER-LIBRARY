@@ -28,7 +28,7 @@ def run_ffmpeg(locale: str, output: Path, scene_dir: Path, audio_dir: Path) -> N
     dialogue = audio_dir / f"dialogue-{locale}.wav"
     if not dialogue.is_file():
         missing.append(str(dialogue))
-    subtitles = ROOT / "locales" / locale / "captions.srt"
+    subtitles = ROOT / "locales" / locale / "dialogue-only.srt"
     if not subtitles.is_file():
         missing.append(str(subtitles))
     if missing:
