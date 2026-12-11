@@ -1,0 +1,11 @@
+name: arduino-embedded
+version: 1.0.0
+category: hardware
+subcategory: embedded-iot
+language: [c, cpp, python]
+tags: [arduino-embedded, embedded, iot, firmware, hardware-safety, security]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: medium
+requires_human_approval_for: [electrical-wiring-changes, firmware-production-release, ota-deployments, network-exposure]
