@@ -1,0 +1,11 @@
+name: linux-administration
+title: Linux Administration
+category: devops/linux
+source_type: original
+license: pending-repository-policy
+review_status: approved
+risk_level: low
+execution_required_for_review: false
+tags:
+  - linux
+  - administration
