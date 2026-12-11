@@ -1,0 +1,13 @@
+name: owasp-secure-coding
+title: OWASP Secure Coding
+category: cybersecurity
+description: OWASP Secure Coding: practical, safe engineering guidance and defensive best practices.
+source_type: original
+license: pending-repository-policy
+reviewed_at: 2026-12-11
+review_status: approved
+risk_level: low
+execution_required_for_review: false
+tags:
+  - cybersecurity
+  - owasp-secure-coding
