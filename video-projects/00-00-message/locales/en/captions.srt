@@ -4,7 +4,7 @@ DON'T LOOK BEHIND YOU!
 
 2
 00:00:05,200 --> 00:00:08,000
-Who is this? Noah, is that you?
+Who is this? Noah... is that you?
 
 3
 00:00:08,100 --> 00:00:10,800
@@ -32,4 +32,4 @@ Now check your friend's phone.
 
 9
 00:00:40,200 --> 00:00:44,200
-Alex? I'm getting the same message.
+Alex...? I'm getting the same message.
