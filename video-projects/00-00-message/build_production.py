@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Build a self-contained, procedural Roblox-inspired 2.5D short without paid AI services.
+"""Build a bilingual Roblox-inspired 2.5D short with neural dialogue and cinematic motion.
 
-Creates six subtly animated scene clips per language, two independent eSpeak dialogue
-tracks, a generated suspense drone, and notification SFX. The existing FFmpeg renderer
-then creates the final EN and DE MP4s.
+Creates six gently moving scene clips per language, natural neural EN/DE dialogue,
+a layered suspense bed, and notification SFX for the FFmpeg renderer.
 """
 from __future__ import annotations
 
 import argparse
+import asyncio
 import math
 import subprocess
 import textwrap
 from pathlib import Path
 
+import edge_tts
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent
@@ -37,7 +38,7 @@ DIALOGUE = {
     "en": ("Who is this? Noah, is that you?", "This… can't be real.", "There's nobody here!"),
     "de": ("Wer ist das? Noah, bist du das?", "Das ... kann nicht sein.", "Hier ist niemand!"),
 }
-VOICES = {"en": "en-us", "de": "de"}
+VOICES = {"en": "en-US-GuyNeural", "de": "de-DE-ConradNeural"}
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
@@ -250,19 +251,51 @@ def build_scene_clips(locale: str) -> None:
         make_scene(index,locale).save(still,optimize=True)
         frames=duration*FPS
         clip=out_dir/f"scene{index:02d}.mp4"
-        zoom="min(zoom+0.00014,1.045)"
-        vf=f"zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},format=yuv420p"
+        zoom="min(zoom+0.00022,1.055)"
+        pan_x = "iw/2-(iw/zoom/2)+12*sin(on/90)"
+        pan_y = "ih/2-(ih/zoom/2)+9*sin(on/110)"
+        if index == 4:
+            # A restrained handheld-like sway for the hallway chase.
+            pan_x = "iw/2-(iw/zoom/2)+18*sin(on/38)"
+            pan_y = "ih/2-(ih/zoom/2)+13*sin(on/52)"
+        vf=(f"zoompan=z='{zoom}':x='max(0,min(iw-iw/zoom,{pan_x}))':"
+            f"y='max(0,min(ih-ih/zoom,{pan_y}))':d={frames}:s={W}x{H}:fps={FPS},"
+            "eq=contrast=1.04:saturation=0.94:brightness=-0.008,format=yuv420p")
         run(["ffmpeg","-y","-hide_banner","-loglevel","error","-loop","1","-framerate",str(FPS),"-i",str(still),"-vf",vf,"-frames:v",str(frames),"-r",str(FPS),"-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p",str(clip)])
+
+
+async def synthesize_line(text: str, voice: str, output_path: Path) -> None:
+    """Generate a natural neural voice line with consistent locale-specific casting."""
+    speaker = edge_tts.Communicate(
+        text,
+        voice=voice,
+        rate="-7%",
+        pitch="-2Hz",
+        volume="+0%",
+    )
+    await speaker.save(str(output_path))
 
 
 def build_dialogue(locale: str) -> None:
     audio_dir=ROOT/"assets"/"audio"
     audio_dir.mkdir(parents=True,exist_ok=True)
     line_files=[]
+    mp3_files=[]
     for i,line in enumerate(DIALOGUE[locale],start=1):
-        path=audio_dir/f".{locale}-line-{i}.wav"
-        run(["espeak-ng","-v",VOICES[locale],"-s","150","-a","175","-w",str(path),line])
-        line_files.append(path)
+        mp3_path=audio_dir/f".{locale}-line-{i}.mp3"
+        wav_path=audio_dir/f".{locale}-line-{i}.wav"
+        asyncio.run(synthesize_line(line, VOICES[locale], mp3_path))
+        # A light broadcast-style cleanup keeps consonants clear without flattening
+        # the actor's dynamics or making the voice sound synthetic.
+        run([
+            "ffmpeg","-y","-hide_banner","-loglevel","error",
+            "-i",str(mp3_path),
+            "-af","highpass=f=75,lowpass=f=13500,acompressor=threshold=0.12:ratio=2.0:attack=14:release=140,alimiter=limit=0.92",
+            "-ac","2","-ar","48000","-c:a","pcm_s16le",str(wav_path)
+        ])
+        line_files.append(wav_path)
+        mp3_files.append(mp3_path)
+
     delays=(5200,13000,21000)
     args=["ffmpeg","-y","-hide_banner","-loglevel","error","-f","lavfi","-t","45","-i","anullsrc=r=48000:cl=stereo"]
     for path in line_files:
@@ -271,12 +304,12 @@ def build_dialogue(locale: str) -> None:
     labels=[]
     for i,delay in enumerate(delays,start=1):
         label=f"v{i}"
-        filters.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={delay}|{delay}[{label}]")
+        filters.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={delay}|{delay},afade=t=in:st=0:d=0.04[{label}]")
         labels.append(f"[{label}]")
     filters.append("[0:a]"+"".join(labels)+"amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.92[out]")
     args += ["-filter_complex",";".join(filters),"-map","[out]","-t","45","-c:a","pcm_s16le",str(audio_dir/f"dialogue-{locale}.wav")]
     run(args)
-    for path in line_files:
+    for path in line_files + mp3_files:
         path.unlink(missing_ok=True)
 
 
