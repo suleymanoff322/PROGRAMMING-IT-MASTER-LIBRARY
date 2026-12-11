@@ -1,0 +1,12 @@
+name: selenium-automation
+title: "Selenium Automation Engineering"
+category: testing
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Develop maintainable cross-browser UI automation with Selenium WebDriver, explicit waits, page objects, and CI."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
