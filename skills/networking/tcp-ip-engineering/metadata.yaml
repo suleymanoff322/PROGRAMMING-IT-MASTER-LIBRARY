@@ -1,0 +1,11 @@
+name: tcp-ip-engineering
+version: 1.0.0
+category: networking
+subcategory: foundations
+language: [text, bash, python]
+tags: [tcp-ip-engineering, fundamentals, troubleshooting, security]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: medium
+requires_human_approval_for: [production-network-changes, disruptive-diagnostics, firewall-policy-changes]
