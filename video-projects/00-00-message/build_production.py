@@ -324,10 +324,10 @@ def build_music_and_sfx() -> None:
         "-f","lavfi","-i","sine=frequency=86:sample_rate=48000:duration=45",
         "-f","lavfi","-i","anoisesrc=color=pink:sample_rate=48000:duration=45",
         "-filter_complex",
-        "[0:a]volume=0.20,tremolo=f=0.07:d=0.30[a];"
-        "[1:a]volume=0.11,tremolo=f=0.10:d=0.22[b];"
-        "[2:a]volume=0.045,tremolo=f=0.06:d=0.38[c];"
-        "[3:a]highpass=f=350,lowpass=f=1800,volume=0.004,tremolo=f=0.05:d=0.60[d];"
+        "[0:a]volume=0.20,tremolo=f=0.10:d=0.30[a];"
+        "[1:a]volume=0.11,tremolo=f=0.12:d=0.22[b];"
+        "[2:a]volume=0.045,tremolo=f=0.10:d=0.38[c];"
+        "[3:a]highpass=f=350,lowpass=f=1800,volume=0.004,tremolo=f=0.10:d=0.60[d];"
         "[a][b][c][d]amix=inputs=4:duration=longest,lowpass=f=420,"
         "afade=t=in:st=0:d=2,afade=t=out:st=41:d=4,volume=0.48[out]",
         "-map","[out]","-t","45","-c:a","pcm_s16le",str(music)
