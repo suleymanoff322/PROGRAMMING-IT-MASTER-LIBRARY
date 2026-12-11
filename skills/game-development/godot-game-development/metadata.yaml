@@ -1,0 +1,11 @@
+name: godot-game-development
+version: 1.0.0
+category: game-development
+subcategory: game-development
+language: [csharp, cpp, gdscript, luau]
+tags: [godot-game-development, game-development, gameplay, performance, testing]
+status: internal-draft
+source_type: original
+license: CC0-1.0
+risk_level: low
+requires_human_approval_for: [production-publish, monetization-changes, player-data-migrations, network-security-changes]
