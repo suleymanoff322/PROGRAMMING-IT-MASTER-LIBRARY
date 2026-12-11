@@ -1,0 +1,12 @@
+name: data-science-engineering
+title: "Data Science Engineering"
+category: ai-ml
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Plan rigorous data analysis and experiments with sound statistics, reproducibility, validation, and transparent communication."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
