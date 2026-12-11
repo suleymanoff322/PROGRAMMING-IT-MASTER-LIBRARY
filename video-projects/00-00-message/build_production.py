@@ -120,9 +120,11 @@ def cuboid(draw, x, y, w, h, depth, front, side=None, top=None, outline=(5, 11, 
     draw.rectangle((x, y, x+w, y+h), fill=front, outline=outline, width=3)
 
 
-def avatar(im: Image.Image, x: int, y: int, scale: float = 1.0, outfit="white", hair="black", running=False, unknown=False):
+def avatar(im: Image.Image, x: int, y: int, scale: float = 1.0, outfit="white", hair="black", running=False, unknown=False, motion: float = 0.0):
     d = ImageDraw.Draw(im, "RGBA")
     s = scale
+    bob = int(4 * math.sin(motion * math.tau)) if motion else 0
+    y += bob
     if unknown:
         skin=(4, 7, 15, 255); torso=(3, 5, 12, 255); pants=(2, 4, 10, 255); hairc=(1, 2, 7, 255)
     else:
@@ -131,7 +133,8 @@ def avatar(im: Image.Image, x: int, y: int, scale: float = 1.0, outfit="white", 
         hairc=(12, 14, 21, 255) if hair=="black" else (186, 142, 73, 255)
     # Block legs / shoes.
     leg_y=y+int(225*s)
-    stride=int(28*s) if running else 0
+    stride=int((15 + 13*math.sin(motion * math.tau))*s) if running else int(3*math.sin(motion * math.tau)*s)
+    arm_swing=int(18*math.sin(motion * math.tau)*s) if running else int(4*math.sin(motion * math.tau)*s)
     cuboid(d, x+int(18*s), leg_y, int(38*s), int(105*s), int(13*s), pants)
     cuboid(d, x+int(65*s), leg_y-stride, int(38*s), int(105*s), int(13*s), pants)
     shoe=(239,242,248,255) if outfit=="white" else (13,17,27,255)
@@ -140,8 +143,8 @@ def avatar(im: Image.Image, x: int, y: int, scale: float = 1.0, outfit="white", 
     # Torso and block arms.
     cuboid(d, x+int(8*s), y+int(105*s), int(105*s), int(124*s), int(18*s), torso)
     arm_y=y+int(120*s)
-    d.rounded_rectangle((x-int(14*s), arm_y, x+int(14*s), y+int(224*s)), radius=int(5*s), fill=skin if not unknown else torso, outline=(4,8,17,255), width=max(1,int(2*s)))
-    d.rounded_rectangle((x+int(109*s), arm_y, x+int(137*s), y+int(224*s)), radius=int(5*s), fill=skin if not unknown else torso, outline=(4,8,17,255), width=max(1,int(2*s)))
+    d.rounded_rectangle((x-int(14*s), arm_y+arm_swing, x+int(14*s), y+int(224*s)+arm_swing), radius=int(5*s), fill=skin if not unknown else torso, outline=(4,8,17,255), width=max(1,int(2*s)))
+    d.rounded_rectangle((x+int(109*s), arm_y-arm_swing, x+int(137*s), y+int(224*s)-arm_swing), radius=int(5*s), fill=skin if not unknown else torso, outline=(4,8,17,255), width=max(1,int(2*s)))
     # Square head with bevel.
     cuboid(d, x+int(9*s), y, int(103*s), int(99*s), int(16*s), skin, outline=(5,9,18,255))
     d.rectangle((x+int(7*s), y-int(10*s), x+int(115*s), y+int(16*s)), fill=hairc, outline=(2,4,8,255), width=max(1,int(2*s)))
@@ -179,7 +182,7 @@ def room_label(im: Image.Image, label: str):
     d.text((48,48),label,font=font(22,True),fill=(182,210,245,220))
 
 
-def make_scene(index: int, locale: str) -> Image.Image:
+def make_scene(index: int, locale: str, phase: float = 0.0) -> Image.Image:
     msg=MESSAGES[locale]
     if index in (1,2,3):
         im=background("bedroom")
@@ -197,10 +200,10 @@ def make_scene(index: int, locale: str) -> Image.Image:
         d.polygon([(0,850),(W,785),(W,H),(0,H)],fill=(37,43,59,255))
         d.line((0,850,W,785),fill=(104,120,146,190),width=5)
         glow(im,(120,280,630,910),(40,115,210),75,125)
-        phone(im,205,360,310,630,msg["warning"])
+        phone(im,205,360+int(7*math.sin(phase*math.tau)),310,630,msg["warning"])
         d.text((45,1080),"00:00",font=font(46,True),fill=(117,156,210,220))
     elif index==2:
-        avatar(im,445,575,0.95,"white","black")
+        avatar(im,445+int(5*math.sin(phase*math.tau)),575,0.95,"white","black",motion=phase)
         # dark door behind Alex
         d.rectangle((55,330,285,930),fill=(5,10,22,255),outline=(47,69,101,255),width=8)
         d.ellipse((240,620,258,638),fill=(174,192,214,255))
@@ -212,8 +215,8 @@ def make_scene(index: int, locale: str) -> Image.Image:
         phone(im,245,300,395,820,None)
         d.rounded_rectangle((275,490,610,1010),radius=12,fill=(6,11,20,255),outline=(77,103,143,255),width=3)
         d.rectangle((290,505,595,995),fill=(9,19,34,255))
-        avatar(im,345,710,0.62,"white","black")
-        avatar(im,490,560,0.56,"black","black",unknown=True)
+        avatar(im,345,710+int(4*math.sin(phase*math.tau)),0.62,"white","black",motion=phase)
+        avatar(im,490+int(18*math.sin(phase*math.tau)),560,0.56,"black","black",unknown=True,motion=phase)
         d.rounded_rectangle((302,520,580,570),radius=10,fill=(0,0,0,135))
         centered(d,(440,545),"CAMERA PREVIEW",font(16,True),(210,225,246,255))
         d.rectangle((390,950,500,965),fill=(18,27,43,255))
@@ -224,20 +227,20 @@ def make_scene(index: int, locale: str) -> Image.Image:
             glow(im,(x-105,110,x+105,300),(56,120,200),50,65)
         # Darken two lamps behind the runner.
         d.rectangle((0,0,210,420),fill=(0,0,0,75))
-        avatar(im,280,520,1.05,"white","black",running=True)
+        avatar(im,250+int(48*phase),520+int(5*math.sin(phase*math.tau)),1.05,"white","black",running=True,motion=phase)
         d.polygon([(0,900),(720,850),(720,1280),(0,1280)],fill=(8,14,27,170))
         d.line((0,1010,720,940),fill=(55,77,106,120),width=4)
     elif index==5:
         # A dark reflection behind the message, only a faint silhouette.
-        avatar(im,485,410,1.18,"black","black",unknown=True)
+        avatar(im,485+int(14*math.sin(phase*math.tau)),410,1.18,"black","black",unknown=True,motion=phase)
         d.rectangle((0,930,W,H),fill=(4,8,18,160))
         glow(im,(130,230,620,950),(180,28,42),75,95)
-        phone(im,180,320,360,700,msg["never"])
+        phone(im,180,320+int(5*math.sin(phase*math.tau)),360,700,msg["never"])
         d.rounded_rectangle((40,1080,680,1160),radius=20,fill=(3,7,16,170))
         centered(d,(360,1120),"YOU ARE NOT ALONE.",font(21,True),(163,187,218,220))
     else:
-        avatar(im,70,550,0.95,"red","blond")
-        phone(im,390,420,260,600,msg["friend"])
+        avatar(im,70+int(7*math.sin(phase*math.tau)),550,0.95,"red","blond",motion=phase)
+        phone(im,390,420+int(6*math.sin(phase*math.tau)),260,600,msg["friend"])
         glow(im,(365,360,680,1010),(185,28,40),75,95)
         d.rectangle((0,1120,W,H),fill=(3,6,14,150))
         centered(d,(360,1180),"UNKNOWN IS ONLINE",font(20,True),(183,201,225,230))
