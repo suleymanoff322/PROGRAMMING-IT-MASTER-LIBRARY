@@ -73,13 +73,13 @@ The localization skills include English spoken naturalness and locale choice, pl
 
 ## Metadata normalization and validation
 
-All **121** `metadata.yaml` files were inspected against the 15 canonical fields in `METADATA_SCHEMA.md`. Missing canonical fields were added while preserving existing version, language, subcategory, tag, license, risk, and human-approval data. Missing descriptions were taken from the corresponding Skill frontmatter where available. Unknown source provenance is represented explicitly rather than invented.
+All **121** `metadata.yaml` files were inspected against the 15 canonical fields in `METADATA_SCHEMA.md`. **76 files** needed one or more canonical fields added; the remaining 45 already contained the full field set. Missing fields were added while preserving existing version, language, subcategory, tag, license, risk, and human-approval data. Missing descriptions were taken from the corresponding Skill frontmatter where available. Unknown source provenance is represented explicitly rather than invented.
 
 Twenty legacy `source_type` values using `original-repository-authored` were normalized to the canonical enum `original`. All metadata files were then checked for required fields, duplicate top-level keys, allowed source/review/risk enums, boolean format, tag-list format, and category/path alignment. No unresolved issues remained in the GitHub text checks.
 
 All **20** category indexes were checked for local link validity and coverage of every Skill package in their category. Every package has `SKILL.md`, `metadata.yaml`, and `audit.md`.
 
-The repository validator was strengthened to perform these checks locally with `--strict-metadata`, as well as frontmatter/name consistency, duplicate Skill names, local-link safety, root documents, and selected secret-like pattern checks. The script was saved and fetched back from GitHub, but was not executed against a local repository clone in this session. The GitHub API-based file checks described above were performed directly against the current `main` branch.
+The repository validator was strengthened to perform these checks locally with `--strict-metadata`, as well as frontmatter/name consistency, duplicate Skill names, duplicate metadata keys, local-link safety and category-index coverage, root documents, and selected secret-like pattern checks. Both the validator and metadata migration utility passed Python syntax compilation. The validator was not executed against a local repository clone in this session. The GitHub API-based file checks described above were performed directly against the current `main` branch.
 
 This is still a structural/static check. It does not establish that all technical recommendations are current, prove full YAML parsing for every YAML edge case, or certify any Skill as safe for autonomous production execution.
 
