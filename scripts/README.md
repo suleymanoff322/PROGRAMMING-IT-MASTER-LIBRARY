@@ -37,3 +37,5 @@ The migration preserves existing metadata and writes backups under `.metadata-ba
 `.github/workflows/skill-library-validation.yml` runs automatically on every push and pull request. It compiles both maintenance scripts, verifies that the metadata preview has no pending additions, and runs the strict validator. It can also be started manually through GitHub Actions.
 
 The workflow needs only `contents: read`; it does not use repository secrets or write permissions. Action dependencies are pinned to immutable commit SHAs.
+
+Latest verified GitHub Actions run: [Skill Library Validation](https://github.com/suleymanoff322/PROGRAMMING-IT-MASTER-LIBRARY/actions/runs/48781085224) — successful on 2026-12-11.
