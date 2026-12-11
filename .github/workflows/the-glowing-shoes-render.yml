@@ -2,6 +2,10 @@ name: The Glowing Shoes — Render
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'video-projects/the-glowing-shoes/scene_urls.json'
+      - '.github/workflows/the-glowing-shoes-render.yml'
 
 permissions:
   contents: read
