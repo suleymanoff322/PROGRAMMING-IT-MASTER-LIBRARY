@@ -1,0 +1,12 @@
+name: identity-access-management
+title: "Identity and Access Management Engineering"
+category: cybersecurity
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Design secure identity, authentication, authorization, federation, privileged access, and account lifecycle controls."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
