@@ -9,11 +9,11 @@ Build a broad, reliable skill library without blindly importing untrusted reposi
 - Languages: Python, C, C++, C#, Java, JavaScript, TypeScript, Go, Rust, PHP, Ruby
 - Web and backend: HTML, CSS, React, Next.js, Node.js, Django, Flask, REST, GraphQL, APIs
 - Mobile: Android, Kotlin, Swift, Flutter, React Native
-- AI/ML: LLMs, neural networks, PyTorch, TensorFlow, RAG, AI agents
+- AI/ML: LLMs, neural networks, PyTorch, TensorFlow, RAG, AI agents, MLOps, data science, computer vision
 - Databases: SQL, PostgreSQL, MySQL, MongoDB, Redis, Firebase
-- Defensive cybersecurity: secure coding, threat modeling, code review, incident response, authorized vulnerability management
-- DevOps/cloud: Linux, Docker, Kubernetes, AWS, Azure, CI/CD, GitHub Actions, Terraform, observability
-- Systems administration: Windows workstations/servers, Linux server operations
+- Defensive cybersecurity: secure coding, threat modeling, code review, incident response, authorized vulnerability management, IAM, software supply chain security
+- DevOps/cloud: Linux, Docker, Kubernetes, AWS, Azure, CI/CD, GitHub Actions, Terraform, observability, site reliability engineering
+- Systems administration: Windows workstations/servers, Linux server operations, PowerShell automation
 - Computer science: algorithms, data structures, operating systems
 - Networking: TCP/IP, DNS, routing, firewalls, VPNs, network security
 - Software architecture: architecture decisions, design patterns, maintainability
@@ -53,4 +53,4 @@ Repository-authored skills are marked as drafts until reviewed and accepted thro
 - **ACTIVE** — normalized and available.
 - **REJECTED** — not suitable; reason documented.
 
-See [SOURCE_CATALOG.md](SOURCE_CATALOG.md), [SECURITY_POLICY.md](SECURITY_POLICY.md), and [CONTRIBUTING.md](CONTRIBUTING.md).
+See [SOURCE_CATALOG.md](SOURCE_CATALOG.md), [SECURITY_POLICY.md](SECURITY_POLICY.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [SKILL_AUTHORING_STANDARD.md](SKILL_AUTHORING_STANDARD.md).
