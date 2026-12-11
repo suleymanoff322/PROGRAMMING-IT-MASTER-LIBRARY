@@ -4,8 +4,11 @@
 - [Machine Learning Foundations](machine-learning-foundations/)
 - [PyTorch Engineering](pytorch-engineering/)
 - [TensorFlow Engineering](tensorflow-engineering/)
+- [Data Science Engineering](data-science-engineering/)
+- [Computer Vision Engineering](computer-vision-engineering/)
 
-## LLM applications and agents
+## MLOps, LLM applications, and agents
+- [MLOps Engineering](mlops-engineering/)
 - [LLM Foundations](llm-foundations/)
 - [Retrieval-Augmented Generation Engineering](rag-engineering/)
 - [AI Agent Engineering](ai-agent-engineering/)
