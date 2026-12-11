@@ -9,3 +9,14 @@ source_type: original
 license: CC0-1.0
 risk_level: low
 requires_human_approval_for: [production-deploy, privacy-sensitive-data-collection, permission-policy-changes]
+
+# Canonical fields added by repository normalization
+title: "CSS Engineering"
+description: "Create responsive, maintainable, performant CSS layouts and design systems."
+source_url: null
+source_commit: null
+source_path: null
+reviewed_at: null
+review_status: "draft"
+reviewed_by: null
+execution_required_for_review: false
