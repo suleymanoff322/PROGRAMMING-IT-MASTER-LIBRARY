@@ -1,0 +1,12 @@
+name: firewall-engineering
+title: "Firewall Engineering"
+category: networking
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Design, configure, validate, and operate host, network, and cloud firewalls using least-privilege policy."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
