@@ -65,6 +65,9 @@ def main() -> None:
         count = srt_cue_count(folder / "captions.srt")
         if count != len(cues):
             raise SystemExit(f"{locale}: SRT has {count} cues but JSON has {len(cues)}")
+        dialogue_count = srt_cue_count(folder / "dialogue-only.srt")
+        if dialogue_count != 3:
+            raise SystemExit(f"{locale}: expected 3 dialogue-only subtitle cues, got {dialogue_count}")
         script = ROOT / f"script-{locale}.md"
         if not script.exists() or not script.read_text(encoding="utf-8").strip():
             raise SystemExit(f"Missing or empty script: {script}")
