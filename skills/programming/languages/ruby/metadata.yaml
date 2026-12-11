@@ -1,0 +1,13 @@
+name: ruby
+title: Ruby Development
+category: programming/languages
+description: Idiomatic Ruby development, testing, debugging, and secure application practices.
+source_type: original
+license: pending-repository-policy
+reviewed_at: 2026-12-11
+review_status: approved
+risk_level: low
+execution_required_for_review: false
+tags:
+  - ruby
+  - programming
