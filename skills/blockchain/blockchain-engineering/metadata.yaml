@@ -1,0 +1,12 @@
+name: blockchain-engineering
+title: "Blockchain Engineering"
+category: blockchain
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Understand and design blockchain applications, networks, wallets, transactions, consensus, and operational controls."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
