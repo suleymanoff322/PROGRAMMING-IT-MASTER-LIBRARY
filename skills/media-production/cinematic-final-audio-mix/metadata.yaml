@@ -1,0 +1,18 @@
+name: cinematic-final-audio-mix
+title: "Cinematic Final Audio Mix"
+category: media-production
+description: "Combine dialogue, ADR, foley, ambience, designed effects, and score into a coherent film-style final mix with stems and delivery QC."
+source_type: original
+source_url: null
+source_commit: null
+source_path: null
+license: pending-repository-policy
+reviewed_at: null
+review_status: draft
+risk_level: medium
+reviewed_by: null
+execution_required_for_review: false
+tags:
+  - cinematic
+  - film
+  - post-production
