@@ -42,7 +42,7 @@ The recommended canonical fields for new packages are:
 
 Existing packages may contain earlier schema variants such as `status`, `summary`, or `origin`. Treat these as legacy fields; migrate them deliberately rather than silently assuming every file uses the same schema.
 
-For original repository-authored skills, do not invent an external source URL, commit, author, or license. For external content, record the exact upstream source and immutable revision where possible. If license evidence is missing or unclear, do not copy the content.
+For original repository-authored skills, do not invent an external source URL, commit, author, or license. For external content, record the exact upstream source and immutable revision where possible. If license evidence is missing or unclear, do not copy the content. See [METADATA_SCHEMA.md](METADATA_SCHEMA.md) for field definitions. Use `python scripts/normalize_metadata.py` for a read-only preview of missing canonical fields; use `--write` only after reviewing the changes and confirming a clean working tree. Use `python scripts/validate_skill_library.py --strict-metadata` after migration.
 
 ## 5. Review lifecycle
 
