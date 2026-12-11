@@ -1,0 +1,17 @@
+name: csharp
+title: C# and .NET Development
+category: programming/languages
+description: Build maintainable C# applications and services on the appropriate .NET platform.
+source_type: original
+source_url: null
+source_commit: null
+source_path: null
+license: pending-repository-policy
+reviewed_at: 2026-12-11
+review_status: approved
+risk_level: low
+reviewed_by: library-maintainer
+execution_required_for_review: false
+tags:
+  - csharp
+  - programming
