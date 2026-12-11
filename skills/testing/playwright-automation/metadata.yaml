@@ -13,7 +13,7 @@ files:
 
 # Canonical fields added by repository normalization
 description: "Create robust browser end-to-end tests using Playwright with stable locators, fixtures, isolation, traces, and CI."
-source_type: "original-repository-authored"
+source_type: original
 source_url: null
 source_commit: null
 source_path: null
