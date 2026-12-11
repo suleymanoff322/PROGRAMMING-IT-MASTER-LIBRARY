@@ -137,12 +137,17 @@ def key(obj, frame, data_path="location"):
 def smooth_keys(obj):
     if not obj.animation_data or not obj.animation_data.action:
         return
-    for fc in obj.animation_data.action.fcurves:
+    # Blender 5.0 removed the legacy Action.fcurves property. New keyframes
+    # already default to Bezier interpolation, so only tune curves when the
+    # legacy collection exists (Blender 4.4/4.5).
+    curves = getattr(obj.animation_data.action, "fcurves", None)
+    if curves is None:
+        return
+    for fc in curves:
         for kp in fc.keyframe_points:
             kp.interpolation = "BEZIER"
             kp.handle_left_type = "AUTO"
             kp.handle_right_type = "AUTO"
-
 
 def setup_scene():
     bpy.ops.object.select_all(action="SELECT")
