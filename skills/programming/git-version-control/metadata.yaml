@@ -1,12 +1,19 @@
 name: git-version-control
 title: "Git Version Control Engineering"
 category: programming
-status: draft
-language: en
-maintainer: repository
-origin: original-repository-authored
-summary: "Use Git safely for branching, collaboration, history review, conflict resolution, release tagging, and repository hygiene."
-files:
-  - SKILL.md
-  - metadata.yaml
-  - audit.md
+description: "Use Git safely for branching, collaboration, history review, conflict resolution, release tagging, and repository hygiene."
+source_type: original
+source_url: null
+source_commit: null
+source_path: null
+license: pending-repository-policy
+reviewed_at: null
+review_status: draft
+risk_level: medium
+reviewed_by: null
+execution_required_for_review: false
+tags:
+  - git
+  - version-control
+  - collaboration
+  - releases
