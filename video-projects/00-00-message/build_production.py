@@ -395,15 +395,18 @@ def build_music_and_sfx() -> None:
 def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--locale",choices=("en","de","both"),default="both")
+    parser.add_argument("--skip-scenes",action="store_true",
+                        help="Skip the legacy Pillow scenes because Blender has already rendered the 3D clips.")
     args=parser.parse_args()
     locales=("en","de") if args.locale=="both" else (args.locale,)
     for locale in locales:
-        print(f"Building {locale.upper()} visual scenes...",flush=True)
-        build_scene_clips(locale)
+        if not args.skip_scenes:
+            print(f"Building {locale.upper()} legacy visual scenes...",flush=True)
+            build_scene_clips(locale)
         print(f"Building {locale.upper()} dialogue...",flush=True)
         build_dialogue(locale)
     build_music_and_sfx()
-    print("Procedural production assets are ready.",flush=True)
+    print("Dialogue, score and SFX assets are ready.",flush=True)
 
 
 if __name__=="__main__":
