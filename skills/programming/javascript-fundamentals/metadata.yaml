@@ -1,0 +1,18 @@
+name: javascript-fundamentals
+title: JavaScript Fundamentals
+category: programming/javascript
+description: Core JavaScript language, browser basics, asynchronous programming, debugging, and clean code.
+source_type: original
+source_url: null
+source_commit: null
+source_path: null
+license: pending-repository-policy
+reviewed_at: 2026-12-11
+review_status: approved
+risk_level: low
+reviewed_by: library-maintainer
+execution_required_for_review: false
+tags:
+  - javascript
+  - web
+  - fundamentals
