@@ -18,4 +18,7 @@
 - [React Frontend Development](react-frontend/SKILL.md)
 - [Next.js Development](nextjs-development/SKILL.md)
 
-Each skill folder contains a `SKILL.md`, `metadata.yaml`, and `audit.md`. These entries are original documentation-only materials. No upstream executable code is bundled.
+## Version control and collaboration
+- [Git Version Control Engineering](git-version-control/)
+
+The language-specific skills are grouped under [languages](languages/). Each skill folder contains a SKILL.md, metadata.yaml, and audit.md. These are original repository-authored drafts; no upstream executable code is bundled.
