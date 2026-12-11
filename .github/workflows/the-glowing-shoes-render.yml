@@ -2,15 +2,6 @@ name: The Glowing Shoes — Render
 
 on:
   workflow_dispatch:
-    inputs:
-      source_zip_url:
-        description: "Direct HTTPS URL to ZIP containing scene01.mp4 ... scene15.mp4"
-        required: true
-        type: string
-      music_url:
-        description: "Optional direct HTTPS URL to licensed background music (leave blank to keep original audio only)"
-        required: false
-        type: string
 
 permissions:
   contents: read
@@ -28,41 +19,59 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
 
-      - name: Download source clips
-        env:
-          SOURCE_ZIP_URL: ${{ inputs.source_zip_url }}
-          MUSIC_URL: ${{ inputs.music_url }}
+      - name: Download verified OpenArt clips
         run: |
           set -euo pipefail
           mkdir -p /tmp/glowing-shoes/clips output
-          curl --fail --location --retry 3 --output /tmp/source.zip "$SOURCE_ZIP_URL"
-          unzip -q /tmp/source.zip -d /tmp/glowing-shoes/clips
-          for n in $(seq -w 1 15); do
-            test -s "/tmp/glowing-shoes/clips/scene${n}.mp4" || {
-              echo "Missing scene${n}.mp4 in supplied ZIP"
-              find /tmp/glowing-shoes/clips -maxdepth 2 -type f
-              exit 1
-            }
-          done
-          if [ -n "$MUSIC_URL" ]; then
-            curl --fail --location --retry 3 --output /tmp/glowing-shoes/music.mp3 "$MUSIC_URL"
-            echo "MUSIC_ARG=--music /tmp/glowing-shoes/music.mp3" >> "$GITHUB_ENV"
-          else
-            echo "MUSIC_ARG=" >> "$GITHUB_ENV"
-          fi
+          python3 - <<'PY'
+          import json, pathlib, urllib.request
+          root = pathlib.Path("/tmp/glowing-shoes/clips")
+          entries = json.loads(pathlib.Path("video-projects/the-glowing-shoes/scene_urls.json").read_text())
+          if len(entries) != 15:
+              raise SystemExit(f"Expected 15 clips, found {len(entries)}")
+          for item in entries:
+              target = root / item["file"]
+              print(f"Downloading {item['file']} ...", flush=True)
+              request = urllib.request.Request(item["url"], headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(request, timeout=90) as response, target.open("wb") as out:
+                  while chunk := response.read(1024 * 1024):
+                      out.write(chunk)
+              if target.stat().st_size < 100_000:
+                  raise SystemExit(f"Download looks incomplete: {item['file']}")
+          PY
 
       - name: Render vertical short
         run: |
           python3 video-projects/the-glowing-shoes/render.py \
             --input-dir /tmp/glowing-shoes/clips \
-            --output output/The-Glowing-Shoes-Reels.mp4 ${MUSIC_ARG}
+            --output output/The-Glowing-Shoes-Reels.mp4
 
-      - name: Upload final video
+      - name: Generate SRT subtitles
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          captions = json.loads(Path("video-projects/the-glowing-shoes/captions.json").read_text(encoding="utf-8"))
+          def stamp(t):
+              ms = round(t * 1000)
+              h, ms = divmod(ms, 3600000)
+              m, ms = divmod(ms, 60000)
+              s, ms = divmod(ms, 1000)
+              return f"{h:02}:{m:02}:{s:02},{ms:03}"
+          lines = []
+          for i, caption in enumerate(captions):
+              start = i * (3.042 - 0.35)
+              end = start + 2.85
+              lines += [str(i+1), f"{stamp(start)} --> {stamp(end)}", caption, ""]
+          Path("output/The-Glowing-Shoes-AZ.srt").write_text("\n".join(lines), encoding="utf-8")
+          PY
+
+      - name: Upload final MP4 and SRT
         uses: actions/upload-artifact@v4
         with:
-          name: the-glowing-shoes-render
+          name: the-glowing-shoes-final
           path: |
             output/The-Glowing-Shoes-Reels.mp4
-            video-projects/the-glowing-shoes/captions.json
+            output/The-Glowing-Shoes-AZ.srt
           if-no-files-found: error
           retention-days: 14
