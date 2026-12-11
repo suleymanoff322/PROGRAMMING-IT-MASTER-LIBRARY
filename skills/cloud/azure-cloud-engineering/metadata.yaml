@@ -9,3 +9,14 @@ source_type: original
 license: CC0-1.0
 risk_level: high
 requires_human_approval_for: [production-deploy, iam-policy-changes, public-network-exposure, data-deletion, billing-sensitive-changes]
+
+# Canonical fields added by repository normalization
+title: "Microsoft Azure Cloud Engineering"
+description: "Design secure, governed, and resilient workloads on Microsoft Azure."
+source_url: null
+source_commit: null
+source_path: null
+reviewed_at: null
+review_status: "draft"
+reviewed_by: null
+execution_required_for_review: false
