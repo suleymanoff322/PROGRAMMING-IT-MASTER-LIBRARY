@@ -4,7 +4,7 @@ SIEH NICHT HINTER DICH!
 
 2
 00:00:05,200 --> 00:00:08,000
-Wer ist das? Noah, bist du das?
+Wer ist das? Noah... bist du das?
 
 3
 00:00:08,100 --> 00:00:10,800
@@ -32,4 +32,4 @@ Schau jetzt auf das Handy deines Freundes.
 
 9
 00:00:40,200 --> 00:00:44,200
-Alex? Ich bekomme dieselbe Nachricht.
+Alex...? Ich bekomme dieselbe Nachricht.
