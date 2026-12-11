@@ -30,7 +30,7 @@ jobs:
       - name: Install FFmpeg and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core blender
+          sudo apt-get install -y ffmpeg fonts-dejavu-core blender libegl1 libegl-mesa0 libgl1 libglx-mesa0 libgl1-mesa-dri libgbm1
 
       - name: Install Python image dependency
         run: |
@@ -47,7 +47,7 @@ jobs:
           python video-projects/00-00-message/validate_localization.py
 
       - name: Render true 3D cinematic scenes with Blender Eevee
-        run: blender --background --factory-startup --python-exit-code 1 --python video-projects/00-00-message/blender_production.py -- --locale both
+        run: LIBGL_ALWAYS_SOFTWARE=1 blender --background --factory-startup --python-exit-code 1 --python video-projects/00-00-message/blender_production.py -- --locale both
 
       - name: Generate natural neural dialogue, score and SFX
         run: python video-projects/00-00-message/build_production.py --locale both --skip-scenes
