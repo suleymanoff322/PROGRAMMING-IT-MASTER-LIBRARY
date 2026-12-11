@@ -1,6 +1,6 @@
 1
 00:00:05,200 --> 00:00:08,000
-Who is this? Noah, is that you?
+Who is this? Noah... is that you?
 
 2
 00:00:13,000 --> 00:00:16,000
@@ -16,4 +16,4 @@ I've never left you.
 
 5
 00:00:40,200 --> 00:00:44,200
-Alex? I'm getting the same message.
+Alex...? I'm getting the same message.
