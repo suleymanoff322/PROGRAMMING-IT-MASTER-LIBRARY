@@ -1,0 +1,12 @@
+name: electronics-circuit-design
+title: "Electronics Circuit Design"
+category: hardware
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Design and validate electronic circuits with component selection, power integrity, PCB practices, measurement, and electrical safety."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
