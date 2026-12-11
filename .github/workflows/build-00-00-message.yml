@@ -1,4 +1,4 @@
-name: Build 00:00 Message — EN and DE Shorts
+name: Build 00:00 Message — Animated Cartoon Cinematic EN and DE
 
 on:
   push:
@@ -99,10 +99,10 @@ jobs:
           cp video-projects/00-00-message/assets/audio/music.wav output/Cinematic-Suspense-Score.wav
           cp video-projects/00-00-message/assets/audio/sfx.wav output/Notification-and-SFX.wav
 
-      - name: Upload bilingual MP4 and SRT files
+      - name: Upload cinematic MP4, subtitles and separate audio stems
         uses: actions/upload-artifact@v4
         with:
-          name: 00-00-message-youtube-shorts-en-de
+          name: 00-00-message-cartoon-cinematic-en-de
           path: output/*
           if-no-files-found: error
           retention-days: 30
