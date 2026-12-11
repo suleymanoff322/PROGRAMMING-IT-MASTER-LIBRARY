@@ -1,0 +1,12 @@
+name: vpn-engineering
+title: "VPN Engineering"
+category: networking
+status: draft
+language: en
+maintainer: repository
+origin: original-repository-authored
+summary: "Plan, deploy, troubleshoot, and govern secure remote-access and site-to-site VPN services."
+files:
+  - SKILL.md
+  - metadata.yaml
+  - audit.md
