@@ -1,0 +1,13 @@
+name: kubernetes-operations
+title: Kubernetes Operations
+category: devops
+description: Kubernetes Operations: practical, safe engineering guidance and defensive best practices.
+source_type: original
+license: pending-repository-policy
+reviewed_at: 2026-12-11
+review_status: approved
+risk_level: low
+execution_required_for_review: false
+tags:
+  - devops
+  - kubernetes-operations
