@@ -1,5 +1,7 @@
 # Programming & IT Master Library
 
+[![Skill Library Validation](https://github.com/suleymanoff322/PROGRAMMING-IT-MASTER-LIBRARY/actions/workflows/skill-library-validation.yml/badge.svg)](https://github.com/suleymanoff322/PROGRAMMING-IT-MASTER-LIBRARY/actions/workflows/skill-library-validation.yml)
+
 A curated, security-reviewed collection of AI agent skills and engineering references for programming, software development, IT operations, and defensive cybersecurity.
 
 ## Mission
@@ -28,7 +30,7 @@ Build a broad, reliable skill library without blindly importing untrusted reposi
 `sources/` upstream registry · `skills/` skill packages · `quarantine/` unreviewed material · `audit/` reviews · `reports/` coverage reports · `scripts/` reviewed maintenance tools.
 
 ## Quality checks
-Run `python scripts/validate_skill_library.py` from the repository root to check Skill frontmatter, metadata consistency, package sidecars, category indexes and local index links, required root documents, and selected secret-like patterns. Add `--strict-metadata` to require every canonical field and validate enums, tags, date format, category-path alignment, and package name consistency. The validator also checks duplicate metadata keys/names and verifies that every Skill is reachable from its category index. Preview legacy metadata migration with `python scripts/normalize_metadata.py`; pass `--write` only after reviewing the preview, checking that the working tree is clean, and making a backup. The migration utility preserves existing fields and creates local backups under `.metadata-backups/`. These are structural tools, not security certification.
+Run `python scripts/validate_skill_library.py` from the repository root to check Skill frontmatter, metadata consistency, package sidecars, category indexes and local index links, required root documents, and selected secret-like patterns. Add `--strict-metadata` to require every canonical field and validate enums, tags, date format, category-path alignment, and package name consistency. The validator also checks duplicate metadata keys/names and verifies that every Skill is reachable from its category index. Preview legacy metadata migration with `python scripts/normalize_metadata.py`; pass `--write` only after reviewing the preview, checking that the working tree is clean, and making a backup. The migration utility preserves existing fields and creates local backups under `.metadata-backups/`. These are structural tools, not security certification. GitHub Actions runs the strict validator on every push and pull request, and supports manual runs from the Actions tab. The workflow uses read-only repository permissions and pinned action commits.
 
 ## Skill lifecycle
 `DISCOVERED → QUARANTINED → REVIEWED → APPROVED → ACTIVE`
