@@ -267,20 +267,34 @@ def build_scene_clips(locale: str) -> None:
     still_dir.mkdir(parents=True,exist_ok=True)
     for index,duration in enumerate(DURATIONS, start=1):
         still=still_dir/f"scene{index:02d}.png"
-        make_scene(index,locale).save(still,optimize=True)
-        frames=duration*FPS
+        make_scene(index,locale,0.0).save(still,optimize=True)
         clip=out_dir/f"scene{index:02d}.mp4"
-        zoom="min(zoom+0.00022,1.055)"
-        pan_x = "iw/2-(iw/zoom/2)+12*sin(on/90)"
-        pan_y = "ih/2-(ih/zoom/2)+9*sin(on/110)"
+        frame_dir=out_dir/f"scene{index:02d}-frames"
+        frame_dir.mkdir(parents=True,exist_ok=True)
+        frame_count=duration*ANIM_FPS
+        for frame in range(frame_count):
+            phase=frame/max(1,frame_count-1)
+            frame_image=make_scene(index,locale,phase)
+            frame_image.save(frame_dir/f"frame{frame:04d}.png",optimize=True)
+        # Frame-by-frame character acting, conformed to 24fps and finished
+        # with a subtle push-in; the chase shot receives a little more sway.
+        zoom="min(zoom+0.00018,1.045)"
+        pan_x = "iw/2-(iw/zoom/2)+9*sin(on/90)"
+        pan_y = "ih/2-(ih/zoom/2)+7*sin(on/110)"
         if index == 4:
-            # A restrained handheld-like sway for the hallway chase.
-            pan_x = "iw/2-(iw/zoom/2)+18*sin(on/38)"
-            pan_y = "ih/2-(ih/zoom/2)+13*sin(on/52)"
-        vf=(f"zoompan=z='{zoom}':x='max(0,min(iw-iw/zoom,{pan_x}))':"
-            f"y='max(0,min(ih-ih/zoom,{pan_y}))':d={frames}:s={W}x{H}:fps={FPS},"
-            "eq=contrast=1.04:saturation=0.94:brightness=-0.008,format=yuv420p")
-        run(["ffmpeg","-y","-hide_banner","-loglevel","error","-loop","1","-framerate",str(FPS),"-i",str(still),"-vf",vf,"-frames:v",str(frames),"-r",str(FPS),"-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p",str(clip)])
+            pan_x = "iw/2-(iw/zoom/2)+15*sin(on/38)"
+            pan_y = "ih/2-(ih/zoom/2)+11*sin(on/52)"
+        vf=(f"fps={FPS},zoompan=z='{zoom}':x='max(0,min(iw-iw/zoom,{pan_x}))':"
+            f"y='max(0,min(ih-ih/zoom,{pan_y}))':d=1:s={W}x{H}:fps={FPS},"
+            "eq=contrast=1.08:saturation=1.08:brightness=-0.006,format=yuv420p")
+        run(["ffmpeg","-y","-hide_banner","-loglevel","error",
+             "-framerate",str(ANIM_FPS),"-i",str(frame_dir/"frame%04d.png"),
+             "-vf",vf,"-frames:v",str(duration*FPS),"-r",str(FPS),
+             "-c:v","libx264","-preset","veryfast","-crf","20",
+             "-pix_fmt","yuv420p",str(clip)])
+        for frame_file in frame_dir.glob("*.png"):
+            frame_file.unlink()
+        frame_dir.rmdir()
 
 
 async def synthesize_line(text: str, voice: str, output_path: Path) -> None:
