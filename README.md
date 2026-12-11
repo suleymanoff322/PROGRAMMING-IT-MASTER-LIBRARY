@@ -22,12 +22,13 @@ Build a broad, reliable skill library without blindly importing untrusted reposi
 - Data engineering: data pipelines, governance, Apache Spark, Kafka stream processing
 - Hardware/embedded/robotics: Arduino, ESP32, Raspberry Pi, IoT, firmware, electronics circuit design, ROS 2, robotics systems
 - Game development: Unity, Unreal Engine, Roblox Studio, Godot
+- Media production: AI video generation, video/frame editing, sound design, audio mixing, English and German localization, subtitles, dubbing, lip-sync, color grading
 
 ## Structure
 `sources/` upstream registry · `skills/` skill packages · `quarantine/` unreviewed material · `audit/` reviews · `reports/` coverage reports · `scripts/` reviewed maintenance tools.
 
 ## Quality checks
-Run `python scripts/validate_skill_library.py` from the repository root to check package sidecars, metadata fields, category indexes, required root documents, and selected secret-like patterns. The checker reads skill files as data and does not execute them. It is a structural check, not a security certification.
+Run `python scripts/validate_skill_library.py` from the repository root to check Skill frontmatter, metadata consistency, package sidecars, category indexes and local index links, required root documents, and selected secret-like patterns. Add `--strict-metadata` to require every field in `METADATA_SCHEMA.md`. Preview legacy metadata migration with `python scripts/normalize_metadata.py`; pass `--write` only after reviewing the preview, checking that the working tree is clean, and making a backup. The migration utility preserves existing fields and creates local backups under `.metadata-backups/`. These are structural tools, not security certification.
 
 ## Skill lifecycle
 `DISCOVERED → QUARANTINED → REVIEWED → APPROVED → ACTIVE`
