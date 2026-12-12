@@ -30,6 +30,10 @@ Build a broad, reliable skill library without blindly importing untrusted reposi
 
 - Summer Cycle integration plan: optional illustrated/toon rendering, cinematic camera movement, painterly finishing, atmospheric lighting, and layered ambience. This is currently a quarantined external reference, not an activated Skill.
 
+## YouTube production workflow references
+
+- Stickman Video Director: director-led script/storyboard approval, preview gates, Model/Code/Hybrid production, shot continuity, independent sound timelines and publishing QA. Stored as a quarantined external reference under [sources/stickman-video-director](sources/stickman-video-director/README.md).
+
 ## Structure
 `sources/` upstream registry · `skills/` skill packages · `quarantine/` unreviewed material · `audit/` reviews · `reports/` coverage reports · `scripts/` reviewed maintenance tools.
 
