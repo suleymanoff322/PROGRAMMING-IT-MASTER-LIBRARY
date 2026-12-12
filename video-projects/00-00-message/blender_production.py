@@ -15,8 +15,19 @@ from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent
 DURATIONS = (5, 6, 8, 11, 9, 6)
-FPS = 15
-WIDTH, HEIGHT = 540, 960
+# Native production presets. The hosted GitHub runner uses "balanced" to keep
+# software rendering practical; use "youtube" on a capable local GPU/CPU for
+# native 1080x1920 output without upscaling.
+QUALITY_PRESETS = {
+    "youtube": {"width": 1080, "height": 1920, "fps": 30, "samples": 64, "crf": 17, "preset": "slow"},
+    "balanced": {"width": 720, "height": 1280, "fps": 24, "samples": 32, "crf": 18, "preset": "medium"},
+    "preview": {"width": 540, "height": 960, "fps": 15, "samples": 12, "crf": 22, "preset": "veryfast"},
+}
+FPS = QUALITY_PRESETS["youtube"]["fps"]
+WIDTH, HEIGHT = QUALITY_PRESETS["youtube"]["width"], QUALITY_PRESETS["youtube"]["height"]
+SAMPLES = QUALITY_PRESETS["youtube"]["samples"]
+CRF = QUALITY_PRESETS["youtube"]["crf"]
+ENCODE_PRESET = QUALITY_PRESETS["youtube"]["preset"]
 TEXT = {
     "en": {
         "warning": "DON'T LOOK\nBEHIND YOU!",
@@ -40,17 +51,84 @@ TEXT = {
 
 
 def mat(name, color, metallic=0.0, roughness=0.55, emission=None, strength=0.0):
+    """Create a stylized cel-shaded material with a restrained edge rim.
+
+    EEVEE's Shader to RGB converts diffuse lighting into a stepped three-band
+    ramp. Emissive accents (phone glass, screen lettering and UNKNOWN's eyes)
+    stay on a Principled shader so their glow remains controllable.
+    """
     m = bpy.data.materials.new(name)
     m.diffuse_color = (*color, 1.0)
     m.use_nodes = True
-    bsdf = m.node_tree.nodes.get("Principled BSDF")
-    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
-    bsdf.inputs["Metallic"].default_value = metallic
-    bsdf.inputs["Roughness"].default_value = roughness
+    nodes = m.node_tree.nodes
+    links = m.node_tree.links
+    nodes.clear()
+    output = nodes.new("ShaderNodeOutputMaterial")
+    output.location = (760, 80)
+
     if emission:
-        key = "Emission Color" if "Emission Color" in bsdf.inputs else "Emission"
-        bsdf.inputs[key].default_value = (*emission, 1.0)
-        bsdf.inputs["Emission Strength"].default_value = strength
+        shader = nodes.new("ShaderNodeBsdfPrincipled")
+        shader.location = (470, 80)
+        shader.inputs["Base Color"].default_value = (*color, 1.0)
+        shader.inputs["Metallic"].default_value = metallic
+        shader.inputs["Roughness"].default_value = roughness
+        emission_key = "Emission Color" if "Emission Color" in shader.inputs else "Emission"
+        if emission_key in shader.inputs:
+            shader.inputs[emission_key].default_value = (*emission, 1.0)
+        if "Emission Strength" in shader.inputs:
+            shader.inputs["Emission Strength"].default_value = strength
+        links.new(shader.outputs["BSDF"], output.inputs["Surface"])
+        return m
+
+    diffuse = nodes.new("ShaderNodeBsdfDiffuse")
+    diffuse.location = (-700, 100)
+    diffuse.inputs["Color"].default_value = (*color, 1.0)
+    diffuse.inputs["Roughness"].default_value = 1.0
+
+    shader_to_rgb = nodes.new("ShaderNodeShaderToRGB")
+    shader_to_rgb.location = (-470, 100)
+    links.new(diffuse.outputs["BSDF"], shader_to_rgb.inputs["Shader"])
+
+    bands = nodes.new("ShaderNodeValToRGB")
+    bands.location = (-230, 100)
+    bands.color_ramp.interpolation = "CONSTANT"
+    elements = bands.color_ramp.elements
+    elements[0].position = 0.0
+    elements[0].color = (color[0] * 0.27, color[1] * 0.27, color[2] * 0.27, 1.0)
+    elements[1].position = 0.72
+    elements[1].color = (*color, 1.0)
+    mid = elements.new(0.38)
+    mid.color = (color[0] * 0.62, color[1] * 0.62, color[2] * 0.62, 1.0)
+    links.new(shader_to_rgb.outputs["Color"], bands.inputs["Fac"])
+
+    # Facing-based rim light creates a readable silhouette without flattening
+    # the entire scene or making every object glow.
+    layer = nodes.new("ShaderNodeLayerWeight")
+    layer.location = (-450, -210)
+    rim_ramp = nodes.new("ShaderNodeValToRGB")
+    rim_ramp.location = (-220, -210)
+    rim_ramp.color_ramp.elements[0].position = 0.06
+    rim_ramp.color_ramp.elements[0].color = (1, 1, 1, 1)
+    rim_ramp.color_ramp.elements[1].position = 0.24
+    rim_ramp.color_ramp.elements[1].color = (0, 0, 0, 1)
+    links.new(layer.outputs["Facing"], rim_ramp.inputs["Fac"])
+
+    rim_mix = nodes.new("ShaderNodeMixRGB")
+    rim_mix.location = (30, 90)
+    rim_mix.blend_type = "MIX"
+    rim_mix.inputs["Color2"].default_value = (
+        min(1.0, color[0] * 1.45 + 0.10),
+        min(1.0, color[1] * 1.45 + 0.15),
+        min(1.0, color[2] * 1.45 + 0.22),
+        1.0,
+    )
+    links.new(rim_ramp.outputs["Color"], rim_mix.inputs["Fac"])
+    links.new(bands.outputs["Color"], rim_mix.inputs["Color1"])
+
+    emission_shader = nodes.new("ShaderNodeEmission")
+    emission_shader.location = (470, 80)
+    links.new(rim_mix.outputs["Color"], emission_shader.inputs["Color"])
+    links.new(emission_shader.outputs["Emission"], output.inputs["Surface"])
     return m
 
 
@@ -162,7 +240,19 @@ def setup_scene():
     except TypeError:
         scene.render.engine = "BLENDER_EEVEE"
     if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
-        scene.eevee.taa_render_samples = 16
+        scene.eevee.taa_render_samples = SAMPLES
+    # Keep soft contact and ambient shading when supported by the installed
+    # Blender EEVEE version; property names differ between major releases.
+    if hasattr(scene, "eevee"):
+        for prop, value in (("use_gtao", True), ("gtao_distance", 3.0), ("gtao_factor", 1.25)):
+            if hasattr(scene.eevee, prop):
+                try:
+                    setattr(scene.eevee, prop, value)
+                except (TypeError, ValueError):
+                    pass
+    scene.render.use_motion_blur = True
+    if hasattr(scene, "render") and hasattr(scene.render, "motion_blur_shutter"):
+        scene.render.motion_blur_shutter = 0.28
     scene.render.resolution_x = WIDTH
     scene.render.resolution_y = HEIGHT
     scene.render.resolution_percentage = 100
@@ -278,7 +368,8 @@ def character(m, name, loc, hoodie, hair, unknown=False):
     cube(name+" hoodie hem", (0, -0.005, 0.88), (0.90, 0.54, 0.15), clothing, 0.045, root)
     cube(name+" hood collar", (0, -0.02, 1.78), (0.50, 0.48, 0.22), clothing, 0.08, root)
     head_pivot = empty(name+" head pivot", (0, 0, 1.88), root)
-    sphere(name+" head", (0, 0, 0.34), (0.38, 0.34, 0.40), skin, head_pivot)
+    # A gently bevelled cube keeps the character unmistakably Roblox-shaped.
+    cube(name+" square head", (0, 0, 0.34), (0.76, 0.68, 0.80), skin, 0.075, head_pivot)
     # Layered angular hair silhouette.
     cube(name+" hair cap", (0, 0.005, 0.66), (0.79, 0.69, 0.22), hairmat, 0.09, head_pivot)
     cube(name+" fringe", (-0.17, -0.25, 0.56), (0.34, 0.19, 0.23), hairmat, 0.07, head_pivot)
@@ -457,9 +548,12 @@ def build_one_scene(locale, index, duration, out_dir):
     cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-framerate", str(FPS), "-i", str(frames_dir / "frame_%04d.png"),
-        "-vf", "scale=720:1280:flags=lanczos,format=yuv420p",
-        "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
-        "-r", "24", str(clip),
+        "-vf", "format=yuv420p",
+        "-an", "-c:v", "libx264", "-preset", ENCODE_PRESET, "-crf", str(CRF),
+        "-profile:v", "high", "-pix_fmt", "yuv420p",
+        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+        "-g", str(FPS * 2), "-keyint_min", str(FPS * 2), "-sc_threshold", "0", "-bf", "2",
+        "-r", str(FPS), "-movflags", "+faststart", str(clip),
     ]
     subprocess.run(cmd, check=True)
     for p in frames_dir.glob("*.png"):
@@ -469,9 +563,19 @@ def build_one_scene(locale, index, duration, out_dir):
 
 
 def main():
+    global FPS, WIDTH, HEIGHT, SAMPLES, CRF, ENCODE_PRESET
     parser = argparse.ArgumentParser()
     parser.add_argument("--locale", choices=("en", "de", "both"), default="both")
+    parser.add_argument("--quality", choices=tuple(QUALITY_PRESETS), default="youtube",
+                        help="youtube=1080p30, balanced=720p24, preview=540p15")
     args, _ = parser.parse_known_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
+    preset = QUALITY_PRESETS[args.quality]
+    WIDTH, HEIGHT = preset["width"], preset["height"]
+    FPS = preset["fps"]
+    SAMPLES = preset["samples"]
+    CRF = preset["crf"]
+    ENCODE_PRESET = preset["preset"]
+    print(f"Render preset: {args.quality} — {WIDTH}x{HEIGHT} @ {FPS} fps, {SAMPLES} samples", flush=True)
     locales = ("en", "de") if args.locale == "both" else (args.locale,)
     root_scenes = ROOT / "assets" / "scenes"
     for locale in locales:
