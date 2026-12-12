@@ -190,7 +190,7 @@ def main() -> int:
         minimum = int(float(scene.get("minimum_duration_seconds", 5)) * 1000)
         tail = int(float(scene.get("tail_seconds", 0.45)) * 1000)
         durations.append(max(minimum, speech + tail))
-    timeline = sum(durations) + 400
+    timeline = sum(durations)
 
     tracks = {speaker: AudioSegment.silent(duration=timeline).set_frame_rate(48_000).set_channels(2)
               for speaker in manifest["cast"]}
