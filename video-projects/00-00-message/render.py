@@ -119,6 +119,13 @@ def run_ffmpeg(
     if sfx.is_file():
         sfx_index = audio_index
         command += ["-i", str(sfx)]
+        audio_index += 1
+
+    ambience = audio_dir / "ambience.wav"
+    ambience_index = None
+    if ambience.is_file():
+        ambience_index = audio_index
+        command += ["-i", str(ambience)]
 
     filters = []
     for i, duration in enumerate(DURATIONS):
@@ -175,7 +182,17 @@ def run_ffmpeg(
             "asetpts=PTS-STARTPTS,volume=0.85[sfx]"
         )
 
-    filters.append("[dial]asplit=3[dial_music_sc][dial_sfx_sc][dial_mix]")
+    if ambience_index is None:
+        filters.append(
+            f"anullsrc=r=48000:cl=stereo,atrim=duration={RUNTIME}[ambience]"
+        )
+    else:
+        filters.append(
+            f"[{ambience_index}:a]aresample=48000,atrim=duration={RUNTIME},"
+            "asetpts=PTS-STARTPTS,volume=0.90[ambience]"
+        )
+
+    filters.append("[dial]asplit=4[dial_music_sc][dial_sfx_sc][dial_amb_sc][dial_mix]")
     filters.append(
         "[music][dial_music_sc]sidechaincompress=threshold=0.025:ratio=8:"
         "attack=20:release=280[musicduck]"
@@ -187,7 +204,11 @@ def run_ffmpeg(
         "attack=5:release=180[sfxduck]"
     )
     filters.append(
-        "[dial_mix][musicduck][sfxduck]amix=inputs=3:duration=longest:"
+        "[ambience][dial_amb_sc]sidechaincompress=threshold=0.06:ratio=3:"
+        "attack=80:release=520[ambduck]"
+    )
+    filters.append(
+        "[dial_mix][musicduck][ambduck][sfxduck]amix=inputs=4:duration=longest:"
         "dropout_transition=0:normalize=0,alimiter=limit=0.95,"
         "loudnorm=I=-14:TP=-1.0:LRA=11,aresample=48000,"
         f"atrim=duration={RUNTIME}[aout]"
