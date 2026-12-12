@@ -1,0 +1,117 @@
+{
+  "id": "api-explained",
+  "title": "API nədir? Proqramlar bir-biri ilə necə danışır?",
+  "language": "az",
+  "format": {
+    "platform": "YouTube Shorts / Instagram Reels / TikTok",
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "cast": {
+    "mentor": {"display_name": "Müəllim", "direction": "Sakit, inamlı, izah edən; aşağı tembr"},
+    "learner": {"display_name": "Şagird", "direction": "Maraqlı, enerjili, təbii sual verən; mentor səsindən aydın fərqli"}
+  },
+  "visual_style": "Premium cinematic 3D cartoon explainer, expressive recurring characters, warm key light with cool teal rim light, carefully composed vertical frames, shallow depth of field, clean technology props, realistic materials, consistent character designs. Use diagrams and code as post-production overlays, not generated text.",
+  "audio": {
+    "music_file": "assets/audio/music-bed.mp3",
+    "music_gain_db": -25,
+    "music_fade_seconds": 1.2,
+    "master_headroom_db": 1.5
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "minimum_duration_seconds": 5.5,
+      "visual_asset": "assets/scenes/01-hook.png",
+      "visual_type": "image",
+      "visual_prompt": "The recurring young learner in a modern home office, holding a smartphone with a food delivery app represented only by abstract unlabeled icons; curious expression, over-the-shoulder camera, cinematic 3D cartoon, vertical 9:16, clean screen with no words or logos.",
+      "on_screen_text": "TELEFON RESTORANLA NECƏ ƏLAQƏ SAXLAYIR?",
+      "dialogue": [
+        {"speaker": "learner", "text": "Müəllim, telefondan yemək sifariş edəndə proqram restoranla necə əlaqə qurur?", "caption": "Proqram restoranla necə danışır?"}
+      ],
+      "sfx": [{"asset": "assets/audio/soft-notification.wav", "offset_seconds": 0.2, "gain_db": -8}]
+    },
+    {
+      "id": "S02",
+      "minimum_duration_seconds": 7,
+      "visual_asset": "assets/scenes/02-two-hosts.png",
+      "visual_type": "image",
+      "visual_prompt": "Two recurring characters in a modern technology classroom: the calm middle-aged male mentor with dark hair, subtle grey at temples and a teal jacket; the curious young female learner with short dark hair and a mustard hoodie. Medium two-shot, mentor begins explaining, expressive faces, premium 3D cartoon, vertical 9:16.",
+      "on_screen_text": "API — APPLICATION PROGRAMMING INTERFACE",
+      "dialogue": [
+        {"speaker": "mentor", "text": "Bunun arxasında API dayanır. API iki proqramın bir-biri ilə danışması üçün qaydalar və vasitəçi rolunu oynayır.", "caption": "API iki proqramı əlaqələndirir."}
+      ]
+    },
+    {
+      "id": "S03",
+      "minimum_duration_seconds": 5,
+      "visual_asset": "assets/scenes/03-waiter-metaphor.png",
+      "visual_type": "image",
+      "visual_prompt": "A cinematic visual metaphor: a friendly waiter carries an order from a customer at a restaurant table to a chef behind the counter, warm restaurant lighting, clear visual storytelling, premium 3D cartoon, vertical 9:16, no readable writing.",
+      "on_screen_text": "MÜŞTƏRİ → OFİSİANT → MƏTBƏX",
+      "dialogue": [
+        {"speaker": "learner", "text": "Deməli, API restoranın ofisiantı kimidir?", "caption": "API ofisiant kimidir?"},
+        {"speaker": "mentor", "text": "Düz tapdın. Sən sifarişi verirsən, ofisiant onu mətbəxə çatdırır və cavabı sənə gətirir.", "caption": "Sorğunu aparır, cavabı qaytarır."}
+      ]
+    },
+    {
+      "id": "S04",
+      "minimum_duration_seconds": 7,
+      "visual_asset": "assets/scenes/04-api-flow.png",
+      "visual_type": "image",
+      "visual_prompt": "A polished clean technical infographic in a dark glassmorphism studio: four luminous connected blocks representing Mobile App, API Gateway, Server and Database, directional arrows flowing left to right then back, crisp visual hierarchy, no labels or words, vertical 9:16.",
+      "on_screen_text": "APP → API → SERVER → DATABASE",
+      "dialogue": [
+        {"speaker": "mentor", "text": "Texniki tərəfdə proqram sorğunu API-yə göndərir. Server onu emal edir, lazım olsa bazadan məlumat alır və cavab geri qayıdır.", "caption": "Sorğu gedir. Cavab geri qayıdır."}
+      ]
+    },
+    {
+      "id": "S05",
+      "minimum_duration_seconds": 7,
+      "visual_asset": "assets/scenes/05-http-request.png",
+      "visual_type": "image",
+      "visual_prompt": "Cinematic macro close-up of a developer workstation with a floating clean code editor window, abstract request and response panels, green success indicator and data packets moving between panels, legible code will be added in post, premium 3D technology explainer, vertical 9:16.",
+      "on_screen_text": "GET — MƏLUMATI OXU  |  POST — MƏLUMAT GÖNDƏR",
+      "dialogue": [
+        {"speaker": "learner", "text": "Bəs proqram serverə nə cür sorğu göndərir?", "caption": "Sorğu hansı formada göndərilir?"},
+        {"speaker": "mentor", "text": "Ən çox rast gəlinənlər GET və POST-dur. GET məlumatı oxumaq, POST isə yeni məlumat göndərmək üçün istifadə olunur.", "caption": "GET oxuyur. POST göndərir."}
+      ]
+    },
+    {
+      "id": "S06",
+      "minimum_duration_seconds": 7,
+      "visual_asset": "assets/scenes/06-code-example.png",
+      "visual_type": "image",
+      "visual_prompt": "Developer desk, close-up monitor with a clean dark Python code editor, terminal beside it, subtle reflections, cinematic 3D cartoon look, shallow depth of field, leave a clear rectangular blank area for code overlay, no generated words, vertical 9:16.",
+      "on_screen_text": "import requests\nresponse = requests.get(url)\nprint(response.json())",
+      "dialogue": [
+        {"speaker": "mentor", "text": "Məsələn, Python-da requests kitabxanası ilə GET sorğusu göndərib serverdən cavab ala bilərsən.", "caption": "Python ilə API-yə sorğu göndər."}
+      ]
+    },
+    {
+      "id": "S07",
+      "minimum_duration_seconds": 6.5,
+      "visual_asset": "assets/scenes/07-security.png",
+      "visual_type": "image",
+      "visual_prompt": "A cinematic cybersecurity visual: a glowing API gateway protected by a transparent shield, secure token represented as an abstract key, data packets pass only after validation, premium 3D cartoon infographic, teal and amber highlights, no words, vertical 9:16.",
+      "on_screen_text": "API KEY / TOKEN — GİRİŞ NƏZARƏTİ",
+      "dialogue": [
+        {"speaker": "learner", "text": "Bəs hər kəs bu məlumatlara daxil ola bilər?", "caption": "API-ni hər kəs istifadə edə bilər?"},
+        {"speaker": "mentor", "text": "Xeyr. Təhlükəsiz API-lər token və icazə yoxlaması ilə qorunur. Gizli açarları kodun içində paylaşmaq olmaz.", "caption": "Token yoxlayır. Gizli açarı paylaşma."}
+      ]
+    },
+    {
+      "id": "S08",
+      "minimum_duration_seconds": 7,
+      "visual_asset": "assets/scenes/08-recap.png",
+      "visual_type": "image",
+      "visual_prompt": "Return to the same mentor and learner in the original technology classroom, friendly confident closing moment, both characters visible, the learner now understands, cinematic slow push-in, premium 3D cartoon, vertical 9:16, uncluttered negative space for closing text.",
+      "on_screen_text": "API = PROQRAMLAR ARASINDA KÖRPÜ",
+      "dialogue": [
+        {"speaker": "mentor", "text": "Yadda saxla: API proqramlar arasında körpüdür. Növbəti videoda real API-ni birlikdə yaradacağıq.", "caption": "API proqramlar arasında körpüdür."}
+      ]
+    }
+  ]
+}
