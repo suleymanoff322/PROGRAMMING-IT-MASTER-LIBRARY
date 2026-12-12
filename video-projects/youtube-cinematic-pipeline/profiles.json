@@ -139,7 +139,11 @@
       "audio_sample_rate": 48000,
       "audio_channels": 2,
       "recommended_audio_bitrate_kbps": 192,
-      "fast_start": true
+      "fast_start": true,
+      "standard_fps": [
+        15
+      ],
+      "high_fps": []
     }
   }
 }
