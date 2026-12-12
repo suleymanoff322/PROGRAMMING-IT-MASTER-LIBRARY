@@ -2,7 +2,7 @@
 
 ## Visual direction
 - Roblox blocky 3D look is mandatory: square heads, blocky limbs, recognizable Roblox proportions.
-- Cinematic polish: controlled depth of field, dramatic practical lights, soft volumetric haze, crisp silhouettes.
+- Cinematic polish: controlled depth of field, dramatic practical lights, restrained glow and crisp silhouettes.
 - Vertical 9:16 framing. Keep faces, phone screens and message text in the central safe area.
 - Night palette: cool blue-gray shadows with restrained red accents only on UNKNOWN's eyes.
 - Avoid photorealistic human anatomy; characters must clearly look like Roblox avatars.
