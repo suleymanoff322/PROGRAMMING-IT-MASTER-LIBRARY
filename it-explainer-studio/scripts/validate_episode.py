@@ -14,7 +14,7 @@ VIDEO_EXTENSIONS = {".mp4", ".mov", ".m4v"}
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--episode-dir", required=True)
-    parser.add_argument("--voice-config", default="config/voices.json")
+    parser.add_argument("--voice-config", default="it-explainer-studio/config/voices.json")
     parser.add_argument("--config-only", action="store_true", help="Do not require the visual assets yet.")
     args = parser.parse_args()
 
