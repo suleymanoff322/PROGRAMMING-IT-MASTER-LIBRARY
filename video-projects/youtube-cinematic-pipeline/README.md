@@ -95,3 +95,7 @@ The local `youtube` preset uses substantially more render time and memory than `
 ## How the Summer Cycle reference is used
 
 Only reusable production ideas are adapted: stepped toon shading, silhouette rim light, atmospheric lighting, controlled camera motion and layered ambience. Its interactive bicycle game, controls and deployment code are not copied into the video pipeline. The source intake record remains under `sources/summer-cycle/` pending deeper static review.
+
+## Director-led workflow
+
+Follow [DIRECTOR_WORKFLOW.md](DIRECTOR_WORKFLOW.md) for the full pre-production approval gate, Model/Code/Hybrid Engine routing, representative preview, source-to-edited-shot ledger, independent sound timeline, actual-MP4 review, targeted repair and YouTube publishing kit. It is adapted from the Stickman Video Director project's process; its stickman art style and bundled assets are not imported into the Roblox 3D project.
