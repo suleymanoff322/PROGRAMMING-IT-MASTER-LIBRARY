@@ -239,7 +239,10 @@ def make_scene(index: int, locale: str, phase: float = 0.0) -> Image.Image:
         d.rounded_rectangle((40,1080,680,1160),radius=20,fill=(3,7,16,170))
         centered(d,(360,1120),"YOU ARE NOT ALONE.",font(21,True),(163,187,218,220))
     else:
-        avatar(im,70+int(7*math.sin(phase*math.tau)),550,0.95,"red","blond",motion=phase)
+        # Noah remains off-screen in Part 1; only his red jacket sleeve and
+        # hand enter the phone close-up, matching the storyboard reference.
+        d.rounded_rectangle((20, 850, 330, 1010), radius=48, fill=(155, 30, 43, 255), outline=(4, 8, 17, 255), width=4)
+        d.rounded_rectangle((285, 825, 390, 900), radius=24, fill=(195, 150, 116, 255), outline=(4, 8, 17, 255), width=3)
         phone(im,390,420+int(6*math.sin(phase*math.tau)),260,600,msg["friend"])
         glow(im,(365,360,680,1010),(185,28,40),75,95)
         d.rectangle((0,1120,W,H),fill=(3,6,14,150))
