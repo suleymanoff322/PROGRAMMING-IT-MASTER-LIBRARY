@@ -1,0 +1,89 @@
+name: Preview 00:00 Message — Review Before Full Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      locale:
+        description: "Choose which language preview to render."
+        required: true
+        type: choice
+        options:
+          - en
+          - de
+        default: en
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 00-00-message-preview-${{ github.ref }}-${{ inputs.locale }}
+  cancel-in-progress: true
+
+jobs:
+  render-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Blender, FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core blender libegl1 libegl-mesa0 libgl1 libglx-mesa0 libgl1-mesa-dri libgbm1
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "Pillow>=10,<13" "edge-tts>=7,<8"
+
+      - name: Validate project and localization
+        run: |
+          python -m py_compile \
+            video-projects/00-00-message/build_production.py \
+            video-projects/00-00-message/render.py \
+            video-projects/00-00-message/blender_production.py \
+            video-projects/00-00-message/validate_localization.py \
+            video-projects/youtube-cinematic-pipeline/quality_gate.py
+          python video-projects/00-00-message/validate_localization.py
+
+      - name: Render low-resolution 3D preview
+        env:
+          LOCALE: ${{ inputs.locale }}
+        run: |
+          LIBGL_ALWAYS_SOFTWARE=1 blender --background --factory-startup --python-exit-code 1 \
+            --python video-projects/00-00-message/blender_production.py \
+            -- --locale "$LOCALE" --quality preview
+
+      - name: Generate matching voice, score and SFX
+        env:
+          LOCALE: ${{ inputs.locale }}
+        run: python video-projects/00-00-message/build_production.py --locale "$LOCALE" --skip-scenes
+
+      - name: Render review MP4 and run preview QC
+        env:
+          LOCALE: ${{ inputs.locale }}
+        run: |
+          python video-projects/00-00-message/render.py \
+            --locale "$LOCALE" \
+            --scene-dir "video-projects/00-00-message/assets/scenes/$LOCALE" \
+            --output "output/00-00-message-$LOCALE-preview.mp4"
+          mkdir -p output
+          cp "video-projects/00-00-message/locales/$LOCALE/captions.srt" "output/00-00-message-$LOCALE-preview.srt"
+          cp "video-projects/00-00-message/assets/audio/dialogue-$LOCALE.wav" "output/00-00-message-$LOCALE-dialogue.wav"
+          cp video-projects/00-00-message/assets/audio/music.wav output/00-00-message-preview-score.wav
+          cp video-projects/00-00-message/assets/audio/sfx.wav output/00-00-message-preview-sfx.wav
+          cp video-projects/00-00-message/assets/scenes/"$LOCALE"/*-poster.png output/
+
+      - name: Upload preview and editable audio stems
+        uses: actions/upload-artifact@v4
+        with:
+          name: 00-00-message-review-preview-${{ inputs.locale }}
+          path: output/*
+          if-no-files-found: error
+          retention-days: 14
