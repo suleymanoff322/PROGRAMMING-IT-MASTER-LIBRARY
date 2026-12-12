@@ -136,8 +136,8 @@ def inspect(path: Path, profile_name: str, expected_duration: float | None) -> i
         if video.get("sample_aspect_ratio") not in {None, "1:1"}:
             errors.append(f"non-square pixels detected: {video.get('sample_aspect_ratio')}")
         video_bitrate = int(video.get("bit_rate") or 0)
-        standard = profile["standard_fps"]
-        high = profile["high_fps"]
+        standard = profile.get("standard_fps", allowed_fps or [])
+        high = profile.get("high_fps", [])
         recommended = (
             profile["recommended_video_bitrate_mbps"]["high_fps"]
             if fps and any(abs(fps - target) < 0.2 for target in high)
