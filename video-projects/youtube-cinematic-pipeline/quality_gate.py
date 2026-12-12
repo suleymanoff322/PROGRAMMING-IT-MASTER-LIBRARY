@@ -122,8 +122,14 @@ def inspect(path: Path, profile_name: str, expected_duration: float | None) -> i
         if video.get("profile", "").lower() != profile["video_profile"].lower():
             warnings.append(f"video profile is {video.get('profile')}, expected {profile['video_profile']}")
         fps = parse_rate(video.get("avg_frame_rate")) or parse_rate(video.get("r_frame_rate"))
-        if fps is None or not (23.0 <= fps <= 60.1):
+        allowed_fps = profile.get("allowed_frame_rates")
+        if fps is None:
             errors.append(f"unsupported or unknown frame rate: {video.get('avg_frame_rate')}")
+        elif allowed_fps:
+            if not any(abs(fps - float(target)) <= 0.15 for target in allowed_fps):
+                errors.append(f"frame rate {fps:.3f} fps is not allowed for profile {profile_name}: {allowed_fps}")
+        elif not (23.0 <= fps <= 60.1):
+            errors.append(f"unsupported frame rate: {fps:.3f} fps")
         field_order = video.get("field_order", "unknown")
         if field_order not in {"progressive", "unknown", None}:
             errors.append(f"video is not progressive: field_order={field_order}")
@@ -195,7 +201,8 @@ def inspect(path: Path, profile_name: str, expected_duration: float | None) -> i
     else:
         warnings.append("loudness measurement unavailable; perform a full audio listen/QC")
 
-    print(f"\nYouTube QC — {path.name} [{profile_name}]")
+    report_label = "Preview QC" if profile_name == "preview" else "YouTube QC"
+    print(f"\n{report_label} — {path.name} [{profile_name}]")
     video_size = f"{video.get('width')}x{video.get('height')}" if video else "none"
     print(f"Duration: {duration:.2f}s | Video: {video_size} | Audio: {audio.get('codec_name') if audio else 'none'}")
     if video:
