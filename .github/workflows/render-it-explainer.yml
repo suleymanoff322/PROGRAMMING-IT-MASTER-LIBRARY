@@ -61,13 +61,39 @@ jobs:
           echo "dir=$EPISODE_DIR" >> "$GITHUB_OUTPUT"
           echo "name=$EPISODE" >> "$GITHUB_OUTPUT"
 
-      - name: Validate episode and visual assets
+      - name: Validate episode configuration
         run: |
           python it-explainer-studio/scripts/validate_episode.py \
             --episode-dir "${{ steps.episode.outputs.dir }}" \
-            --voice-config it-explainer-studio/config/voices.json
+            --voice-config it-explainer-studio/config/voices.json \
+            --config-only
+
+      - name: Check whether all scene visuals are present
+        id: visuals
+        shell: bash
+        env:
+          EPISODE_DIR: ${{ steps.episode.outputs.dir }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          folder = Path(os.environ["EPISODE_DIR"])
+          manifest = json.loads((folder / "episode.json").read_text(encoding="utf-8"))
+          missing = [str(folder / scene["visual_asset"]) for scene in manifest["scenes"]
+                     if not (folder / scene["visual_asset"]).is_file()]
+          ready = not missing
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"ready={str(ready).lower()}\\n")
+          if missing:
+              print("Configuration is valid. Add these scene visuals before rendering:")
+              for item in missing:
+                  print(f" - {item}")
+          else:
+              print("All scene visuals found. The episode is ready to render.")
 
       - name: Render dialogue, subtitles, shots and final MP4
+        if: steps.visuals.outputs.ready == 'true'
         run: |
           python it-explainer-studio/scripts/render_episode.py \
             --episode-dir "${{ steps.episode.outputs.dir }}" \
@@ -75,6 +101,7 @@ jobs:
             --output-dir output
 
       - name: Upload video and editable delivery stems
+        if: steps.visuals.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: it-explainer-${{ steps.episode.outputs.name }}
