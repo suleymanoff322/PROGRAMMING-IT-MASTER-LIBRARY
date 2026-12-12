@@ -78,8 +78,25 @@ def run_ffmpeg(
                 f"Mixed source resolutions: {scenes[0]} is {source_width}x{source_height}, "
                 f"but {scene} is {width}x{height}"
             )
+    if source_width * 16 != source_height * 9:
+        raise SystemExit(
+            f"Expected vertical 9:16 source scenes, got {source_width}x{source_height}"
+        )
+
     fps_text = f"{source_fps.numerator}/{source_fps.denominator}"
     gop = max(1, round(float(source_fps) * 2))
+    if (source_width, source_height) == (540, 960):
+        output_width, output_height = 540, 960
+        quality_profile = "preview"
+        subtitle_font_size, margin_lr, margin_bottom = 26, 65, 140
+        video_preset, video_crf, video_maxrate = "veryfast", "20", "6M"
+        audio_bitrate = "192k"
+    else:
+        output_width, output_height = 1080, 1920
+        quality_profile = "shorts"
+        subtitle_font_size, margin_lr, margin_bottom = 46, 130, 280
+        video_preset, video_crf, video_maxrate = "slow", "17", "18M"
+        audio_bitrate = "384k"
 
     output.parent.mkdir(parents=True, exist_ok=True)
     command = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning"]
@@ -108,8 +125,8 @@ def run_ffmpeg(
         label = f"v{i}"
         filters.append(
             f"[{i}:v]"
-            f"scale=1080:1920:force_original_aspect_ratio=increase,"
-            f"crop=1080:1920,setsar=1,"
+            f"scale={output_width}:{output_height}:force_original_aspect_ratio=increase,"
+            f"crop={output_width}:{output_height},setsar=1,"
             f"tpad=stop_mode=clone:stop_duration=1.0,"
             f"trim=duration={duration},setpts=PTS-STARTPTS,fps={fps_text},settb=AVTB,"
             f"format=yuv420p[{label}]"
@@ -176,10 +193,10 @@ def run_ffmpeg(
     if caption_file and caption_file.is_file():
         sub_path = filter_path(caption_file)
         subtitle_style = (
-            "FontName=DejaVu Sans,FontSize=46,Bold=1,"
+            f"FontName=DejaVu Sans,FontSize={subtitle_font_size},Bold=1,"
             "PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
             "BorderStyle=1,Outline=3,Shadow=1,Alignment=2,"
-            "MarginL=130,MarginR=220,MarginV=280,WrapStyle=2"
+            f"MarginL={margin_lr},MarginR={margin_lr},MarginV={margin_bottom},WrapStyle=2"
         )
         filters.append(
             f"[{video_current}]subtitles='{sub_path}':force_style='{subtitle_style}'[vsub]"
@@ -191,12 +208,13 @@ def run_ffmpeg(
         "-filter_complex", ";".join(filters),
         "-map", "[vout]", "-map", "[aout]",
         "-t", str(RUNTIME),
-        "-c:v", "libx264", "-preset", "slow", "-tune", "animation",
-        "-crf", "17", "-maxrate", "18M", "-bufsize", "36M",
+        "-c:v", "libx264", "-preset", video_preset, "-tune", "animation",
+        "-crf", video_crf, "-maxrate", video_maxrate,
+        "-bufsize", "12M" if quality_profile == "preview" else "36M",
         "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", fps_text,
         "-g", str(gop), "-keyint_min", str(gop), "-sc_threshold", "0", "-bf", "2",
         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
-        "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "384k",
+        "-c:a", "aac", "-profile:a", "aac_low", "-b:a", audio_bitrate,
         "-ar", "48000", "-ac", "2",
         "-map_metadata", "-1", "-movflags", "+faststart",
         str(output),
@@ -205,7 +223,7 @@ def run_ffmpeg(
     print(
         f"Rendering {locale.upper()} version to {output} "
         f"({source_width}x{source_height} source @ {fps_text} fps; "
-        "1080x1920 master)",
+        f"{output_width}x{output_height} {quality_profile} output)",
         flush=True,
     )
     subprocess.run(command, check=True)
@@ -214,7 +232,7 @@ def run_ffmpeg(
     if quality_gate.is_file():
         subprocess.run(
             [
-                sys.executable, str(quality_gate), "--profile", "shorts",
+                sys.executable, str(quality_gate), "--profile", quality_profile,
                 "--expected-duration", f"{RUNTIME:.3f}", str(output),
             ],
             check=True,
