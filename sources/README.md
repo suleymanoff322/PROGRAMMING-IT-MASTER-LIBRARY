@@ -12,3 +12,12 @@ Use the root `SOURCE_CATALOG.md` as the index. Detailed records must include exa
 - [Initial static intake audit](summer-cycle/audit.md)
 
 Reference-only, quarantined pending deeper static review. No upstream executable code or assets are copied.
+
+
+## Stickman Video Director — directing workflow reference
+
+- [Source intake record](stickman-video-director/README.md)
+- [Integration plan](stickman-video-director/INTEGRATION_PLAN.md)
+- [Initial static intake audit](stickman-video-director/audit.md)
+
+Reference-only, quarantined. No upstream code or media assets have been copied.
