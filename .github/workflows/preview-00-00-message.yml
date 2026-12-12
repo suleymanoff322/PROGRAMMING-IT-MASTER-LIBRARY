@@ -1,6 +1,12 @@
 name: Preview 00:00 Message — Review Before Full Render
 
 on:
+  push:
+    branches:
+      - "feat/**"
+    paths:
+      - "video-projects/00-00-message/**"
+      - ".github/workflows/preview-00-00-message.yml"
   workflow_dispatch:
     inputs:
       locale:
@@ -16,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: 00-00-message-preview-${{ github.ref }}-${{ inputs.locale }}
+  group: 00-00-message-preview-${{ github.ref }}-${{ inputs.locale || 'en' }}
   cancel-in-progress: true
 
 jobs:
@@ -54,7 +60,7 @@ jobs:
 
       - name: Render low-resolution 3D preview
         env:
-          LOCALE: ${{ inputs.locale }}
+          LOCALE: ${{ inputs.locale || 'en' }}
         run: |
           LIBGL_ALWAYS_SOFTWARE=1 blender --background --factory-startup --python-exit-code 1 \
             --python video-projects/00-00-message/blender_production.py \
