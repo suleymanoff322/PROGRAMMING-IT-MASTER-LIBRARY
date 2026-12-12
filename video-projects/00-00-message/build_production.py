@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build a bilingual Roblox-inspired 2.5D short with neural dialogue and cinematic motion.
+"""Build dialogue and audio stems for the bilingual Roblox cinematic short.
 
-Creates six gently moving scene clips per language, natural neural EN/DE dialogue,
-a layered suspense bed, and notification SFX for the FFmpeg renderer.
+Creates separate EN/DE neural voices plus procedural score, ambience and SFX.
+The Pillow scene builder is retained only as a legacy fallback; Blender EEVEE
+is the primary visual renderer for the project.
 """
 from __future__ import annotations
 
