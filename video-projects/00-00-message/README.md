@@ -31,23 +31,24 @@ Never mix English and German dialogue or subtitles in one export. Do not bake te
 - locales/de/ — German captions and voice direction.
 - production-notes.md — shared visual rules and separate audio/export settings.
 - visual-prompts.md — locked Roblox character, location and six-scene prompts.
-- build_production.py — builds the six Roblox-inspired 2.5D scene clips per locale, English/German eSpeak dialogue stems, a suspense drone and soft notification effects without paid AI generation credits.
+- blender_production.py — renders six shared cinematic Roblox-style 3D scenes in Blender EEVEE, with matching camera moves and stylized cel/toon materials.
+- build_production.py — generates separate English/German neural dialogue WAVs, a procedural suspense score, a location ambience stem and timed procedural SFX. The Pillow scene builder remains a legacy fallback.
 - render.py — FFmpeg renderer that outputs one selected language version; burns dialogue-only captions while phone messages are rendered inside the phone UI.
 - assets/scenes/README.md — six shared clean video inputs required by the renderer.
-- assets/audio/README.md — separate English/German dialogue stems and optional shared music/SFX.
+- assets/audio/README.md — separate English/German dialogue stems plus shared score, ambience and SFX stems.
 - validate_localization.py — checks scene timing and EN/DE subtitle alignment.
-- GitHub Actions validates localization and Python syntax on project changes; a separate build workflow creates all visual/audio inputs and renders both MP4 versions automatically, then publishes them as a downloadable Actions artifact.
+- GitHub Actions validates localization and Skill packages on project changes. A separate feature-branch workflow creates a low-resolution review preview; the full bilingual 3D render is manual-only and requires `approve_full_render=true`, then publishes the MP4s and editable audio stems as a downloadable Actions artifact.
 
 ## Important production rule
 Keep Alex, Noah and UNKNOWN visually identical in both language versions. The only differences between EN and DE exports are spoken dialogue, localized phone messages, subtitles and language metadata.
 
 ## GitHub-only production path
 
-The build does not require Buzzy/OpenArt quota or external AI API keys. It uses Pillow for frame-by-frame illustrated character acting, FFmpeg for camera movement, dissolves and final editing, and Edge TTS neural voices for separately exported EN/DE character stems. This is a stylized procedural animated cartoon with Roblox-inspired block characters, not a claim of AI-generated full 3D animation. The `00:00 Message` story, character designs, scene order, localized messages and separate language masters remain unchanged.
+The primary visual path uses Blender EEVEE to render six stylized, low-poly Roblox-inspired 3D scenes; Pillow remains only as a legacy fallback scene builder. FFmpeg assembles shots, dissolves, localized dialogue captions and audio stems into the final MP4. Edge TTS provides separate EN/DE neural dialogue voices. This is procedural stylized 3D with simple pose animation, not photorealistic animation or a professional phoneme-synced character rig. The `00:00 Message` story, character designs, scene order, localized messages and separate language masters remain unchanged.
 
 ## Independent audio deliverables
 
-Each language export includes separate dialogue WAV files for Alex, UNKNOWN and Noah, plus standalone suspense-score and SFX WAV files. The MP4 uses a balanced mix of those tracks; the source WAV stems remain individually editable for later voice, timing and volume changes.
+Each language export includes separate dialogue WAV files for Alex, UNKNOWN and Noah, plus shared suspense-score, location-ambience and SFX WAV files. The MP4 uses a balanced mix with music, ambience and effects ducked under speech; the source WAV stems remain individually editable for later voice, timing and volume changes.
 
 ## YouTube quality presets and final QC
 
@@ -68,6 +69,6 @@ This project's existing six-shot Roblox 3D visual identity remains the source of
 
 ## Preview-first GitHub Actions workflow
 
-Use **Actions → Preview 00:00 Message — Review Before Full Render** to create a 540×960 / 15 fps language-specific MP4 and editable dialogue/score/SFX stems. Watch and listen to the preview before authorizing a full export. The full bilingual workflow is now manual-only and asks for `approve_full_render=true`; pushes no longer launch a full Blender render automatically.
+Use **Actions → Preview 00:00 Message — Review Before Full Render** to create a 540×960 / 15 fps language-specific MP4 and editable dialogue/score/ambience/SFX stems. Watch and listen to the preview before authorizing a full export. The full bilingual workflow is now manual-only and asks for `approve_full_render=true`; pushes no longer launch a full Blender render automatically.
 
 The hosted full export uses the balanced 720p24 render preset and upscales the final delivery to 1080×1920 while preserving 24 fps. A native 1080p30 final is available through the local `--quality youtube` Blender preset on a capable system.
