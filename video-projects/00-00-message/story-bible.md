@@ -35,7 +35,7 @@ A late-night message appears to know Alex's every move, and the final message pr
 - Sender name is always UNKNOWN.
 - Messages arrive exactly at midnight and appear before Alex types anything.
 - The figure is visible only through the phone camera in Part 1.
-- The figure does not speak aloud.
+- UNKNOWN never speaks face-to-face. One quiet, processed whisper is heard through the phone as the matching message appears; do not animate visible mouth movement.
 - The final message reaches Noah, establishing that Alex is not the only target.
 
 ## Episode 1 facts
