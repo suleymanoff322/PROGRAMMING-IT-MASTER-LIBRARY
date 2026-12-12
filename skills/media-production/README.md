@@ -30,3 +30,8 @@ All packages are original repository-authored drafts. Confirm rights for footage
 ## External visual reference
 
 - [Summer Cycle cinematic rendering integration plan](../../sources/summer-cycle/INTEGRATION_PLAN.md) — optional toon/painterly rendering, cinematic camera movement, lighting transitions, and layered ambience. Reference only; not yet an approved Skill.
+
+
+## External production workflow references
+
+- [Stickman Video Director production workflow](../../sources/stickman-video-director/INTEGRATION_PLAN.md) — staged director proposal, approval/preview gates, Model/Code/Hybrid routing, source-to-edited-shot mapping, separate audio timeline and actual-output review. Reference only; not an approved Skill import.
