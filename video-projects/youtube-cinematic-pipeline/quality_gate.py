@@ -223,7 +223,7 @@ def inspect(path: Path, profile_name: str, expected_duration: float | None) -> i
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video", type=Path)
-    parser.add_argument("--profile", choices=("shorts", "standard", "4k"), default="shorts")
+    parser.add_argument("--profile", choices=("preview", "shorts", "standard", "4k"), default="shorts")
     parser.add_argument("--expected-duration", type=float)
     args = parser.parse_args()
     try:
