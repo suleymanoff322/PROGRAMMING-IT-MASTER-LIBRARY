@@ -10,10 +10,13 @@ from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DURATIONS = (5, 6, 8, 11, 9, 6.9)
+DURATIONS = (5, 6, 8, 11, 9, 6)
 SCENE_NAMES = tuple(f"scene{i:02d}.mp4" for i in range(1, 7))
 TRANSITION_DURATION = 0.18
-RUNTIME = sum(DURATIONS) - TRANSITION_DURATION * (len(DURATIONS) - 1)
+# Match the storyboard: short dissolves for the opening/continuity beats,
+# hard cuts for the empty-room reveal (S03→S04) and final cliffhanger (S05→S06).
+HARD_CUT_BEFORE_SCENE = {3, 5}
+RUNTIME = sum(DURATIONS)
 
 
 def filter_path(path: Path) -> str:
@@ -139,18 +142,29 @@ def run_ffmpeg(
             f"format=yuv420p[{label}]"
         )
 
-    # Short dissolves keep the six story beats connected and remove the abrupt
-    # black/flash gaps. The climax cuts remain readable because the blend is brief.
+    # Keep the edit aligned to the storyboard's exact start times. For a
+    # dissolve, clone the outgoing final frame for the transition handle and
+    # start the incoming scene at its authored time. Reveal/cliffhanger joins
+    # use a true hard cut instead of blending away the story beat.
     current = "v0"
     elapsed = DURATIONS[0]
     for i in range(1, len(DURATIONS)):
-        offset = elapsed - i * TRANSITION_DURATION
         next_label = f"vx{i}"
-        filters.append(
-            f"[{current}][v{i}]xfade=transition=fade:"
-            f"duration={TRANSITION_DURATION}:offset={offset:.3f},"
-            f"format=yuv420p[{next_label}]"
-        )
+        if i in HARD_CUT_BEFORE_SCENE:
+            filters.append(
+                f"[{current}][v{i}]concat=n=2:v=1:a=0,format=yuv420p[{next_label}]"
+            )
+        else:
+            padded = f"vp{i}"
+            filters.append(
+                f"[{current}]tpad=stop_mode=clone:stop_duration={TRANSITION_DURATION},"
+                f"setpts=PTS-STARTPTS,settb=AVTB[{padded}]"
+            )
+            filters.append(
+                f"[{padded}][v{i}]xfade=transition=fade:"
+                f"duration={TRANSITION_DURATION}:offset={elapsed:.3f},"
+                f"format=yuv420p[{next_label}]"
+            )
         current = next_label
         elapsed += DURATIONS[i]
 
