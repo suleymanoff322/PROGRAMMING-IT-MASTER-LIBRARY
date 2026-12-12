@@ -213,10 +213,12 @@ def run_ffmpeg(
         "-bufsize", "12M" if quality_profile == "preview" else "36M",
         "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", fps_text,
         "-g", str(gop), "-keyint_min", str(gop), "-sc_threshold", "0", "-bf", "2",
+        "-flags", "+cgop",
+        "-x264-params", "cabac=1:open-gop=0:scenecut=0",
         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
         "-c:a", "aac", "-profile:a", "aac_low", "-b:a", audio_bitrate,
         "-ar", "48000", "-ac", "2",
-        "-map_metadata", "-1", "-movflags", "+faststart",
+        "-map_metadata", "-1", "-use_editlist", "0", "-movflags", "+faststart",
         str(output),
     ]
 
