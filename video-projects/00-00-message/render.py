@@ -175,15 +175,15 @@ def run_ffmpeg(
             "asetpts=PTS-STARTPTS,volume=0.85[sfx]"
         )
 
-    filters.append("[dial]asplit=2[dial_sc][dial_mix]")
+    filters.append("[dial]asplit=3[dial_music_sc][dial_sfx_sc][dial_mix]")
     filters.append(
-        "[music][dial_sc]sidechaincompress=threshold=0.025:ratio=8:"
+        "[music][dial_music_sc]sidechaincompress=threshold=0.025:ratio=8:"
         "attack=20:release=280[musicduck]"
     )
-    # Duck transient effects as well as music while dialogue is active. This
-    # prevents the notification hits near 00:05 and 00:40 from masking words.
+    # Duck transient effects as well as music while dialogue is active. Each
+    # sidechain compressor receives its own split of the same dialogue stem.
     filters.append(
-        "[sfx][dial_sc]sidechaincompress=threshold=0.035:ratio=6:"
+        "[sfx][dial_sfx_sc]sidechaincompress=threshold=0.035:ratio=6:"
         "attack=5:release=180[sfxduck]"
     )
     filters.append(
