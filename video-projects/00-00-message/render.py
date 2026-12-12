@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import shutil
 import subprocess
+import sys
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -20,7 +22,36 @@ def filter_path(path: Path) -> str:
     return value.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
 
 
-def run_ffmpeg(locale: str, output: Path, scene_dir: Path, audio_dir: Path) -> None:
+def probe_video(path: Path) -> tuple[Fraction, int, int]:
+    """Return source frame rate and dimensions without forcing frame-rate conversion."""
+    result = subprocess.run(
+        [
+            "ffprobe", "-v", "error", "-select_streams", "v:0",
+            "-show_entries", "stream=avg_frame_rate,r_frame_rate,width,height",
+            "-of", "json", str(path),
+        ],
+        check=True, capture_output=True, text=True,
+    )
+    import json
+    data = json.loads(result.stdout)
+    streams = data.get("streams", [])
+    if not streams:
+        raise RuntimeError(f"No video stream found in {path}")
+    stream = streams[0]
+    rate = stream.get("avg_frame_rate") or stream.get("r_frame_rate") or "0/0"
+    fps = Fraction(rate)
+    if fps <= 0:
+        raise RuntimeError(f"Could not determine frame rate for {path}")
+    return fps, int(stream["width"]), int(stream["height"])
+
+
+def run_ffmpeg(
+    locale: str,
+    output: Path,
+    scene_dir: Path,
+    audio_dir: Path,
+    caption_file: Path | None,
+) -> None:
     if not shutil.which("ffmpeg"):
         raise SystemExit("FFmpeg was not found. Install FFmpeg before rendering.")
 
@@ -32,6 +63,21 @@ def run_ffmpeg(locale: str, output: Path, scene_dir: Path, audio_dir: Path) -> N
     if missing:
         joined = "\n  - ".join(missing)
         raise SystemExit("Required render inputs are missing:\n  - " + joined)
+
+    if not shutil.which("ffprobe"):
+        raise SystemExit("ffprobe was not found. Install FFmpeg before rendering.")
+    source_fps, source_width, source_height = probe_video(scenes[0])
+    for scene in scenes[1:]:
+        fps, width, height = probe_video(scene)
+        if fps != source_fps:
+            raise SystemExit(f"Mixed frame rates: {scenes[0]} is {source_fps}, but {scene} is {fps}")
+        if (width, height) != (source_width, source_height):
+            raise SystemExit(
+                f"Mixed source resolutions: {scenes[0]} is {source_width}x{source_height}, "
+                f"but {scene} is {width}x{height}"
+            )
+    fps_text = f"{source_fps.numerator}/{source_fps.denominator}"
+    gop = max(1, round(float(source_fps) * 2))
 
     output.parent.mkdir(parents=True, exist_ok=True)
     command = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning"]
@@ -63,7 +109,7 @@ def run_ffmpeg(locale: str, output: Path, scene_dir: Path, audio_dir: Path) -> N
             f"scale=1080:1920:force_original_aspect_ratio=increase,"
             f"crop=1080:1920,setsar=1,"
             f"tpad=stop_mode=clone:stop_duration=1.0,"
-            f"trim=duration={duration},setpts=PTS-STARTPTS,fps=30,settb=AVTB,"
+            f"trim=duration={duration},setpts=PTS-STARTPTS,fps={fps_text},settb=AVTB,"
             f"format=yuv420p[{label}]"
         )
 
@@ -119,22 +165,59 @@ def run_ffmpeg(locale: str, output: Path, scene_dir: Path, audio_dir: Path) -> N
     filters.append(
         "[dial_mix][musicduck][sfx]amix=inputs=3:duration=longest:"
         "dropout_transition=0:normalize=0,alimiter=limit=0.95,"
+        "loudnorm=I=-14:TP=-1.0:LRA=11,aresample=48000,"
         f"atrim=duration={RUNTIME}[aout]"
     )
+
+    # Dialogue captions are burned into a consistent lower safe area. The
+    # localized phone messages remain separately rendered in the 3D scene.
+    video_current = current
+    if caption_file and caption_file.is_file():
+        sub_path = filter_path(caption_file)
+        subtitle_style = (
+            "FontName=DejaVu Sans,FontSize=46,Bold=1,"
+            "PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
+            "BorderStyle=1,Outline=3,Shadow=1,Alignment=2,"
+            "MarginL=130,MarginR=220,MarginV=280,WrapStyle=2"
+        )
+        filters.append(
+            f"[{video_current}]subtitles='{sub_path}':force_style='{subtitle_style}'[vsub]"
+        )
+        video_current = "vsub"
+    filters.append(f"[{video_current}]format=yuv420p[vout]")
 
     command += [
         "-filter_complex", ";".join(filters),
         "-map", "[vout]", "-map", "[aout]",
         "-t", str(RUNTIME),
-        "-c:v", "libx264", "-preset", "medium", "-crf", "19",
-        "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30",
-        "-c:a", "aac", "-b:a", "192k",
-        "-movflags", "+faststart",
+        "-c:v", "libx264", "-preset", "slow", "-tune", "animation",
+        "-crf", "17", "-maxrate", "18M", "-bufsize", "36M",
+        "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", fps_text,
+        "-g", str(gop), "-keyint_min", str(gop), "-sc_threshold", "0", "-bf", "2",
+        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+        "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "384k",
+        "-ar", "48000", "-ac", "2",
+        "-map_metadata", "-1", "-movflags", "+faststart",
         str(output),
     ]
 
-    print(f"Rendering {locale.upper()} version to {output}", flush=True)
+    print(
+        f"Rendering {locale.upper()} version to {output} "
+        f"({source_width}x{source_height} source @ {fps_text} fps; "
+        "1080x1920 master)",
+        flush=True,
+    )
     subprocess.run(command, check=True)
+
+    quality_gate = ROOT.parent / "youtube-cinematic-pipeline" / "quality_gate.py"
+    if quality_gate.is_file():
+        subprocess.run(
+            [
+                sys.executable, str(quality_gate), "--profile", "shorts",
+                "--expected-duration", f"{RUNTIME:.3f}", str(output),
+            ],
+            check=True,
+        )
     print(f"Done: {output}", flush=True)
 
 
@@ -152,8 +235,22 @@ def main() -> None:
         type=Path,
         default=ROOT / "assets" / "audio",
     )
+    parser.add_argument(
+        "--caption-file",
+        type=Path,
+        help="Optional localized dialogue-only SRT. Defaults to the project's locale SRT.",
+    )
+    parser.add_argument(
+        "--no-burn-captions",
+        action="store_true",
+        help="Keep captions as separate sidecar files instead of burning them into the video.",
+    )
     args = parser.parse_args()
-    run_ffmpeg(args.locale, args.output, args.scene_dir, args.audio_dir)
+    caption_file = args.caption_file
+    if not args.no_burn_captions and caption_file is None:
+        candidate = ROOT / "locales" / args.locale / "dialogue-only.srt"
+        caption_file = candidate if candidate.is_file() else None
+    run_ffmpeg(args.locale, args.output, args.scene_dir, args.audio_dir, caption_file)
 
 
 if __name__ == "__main__":
