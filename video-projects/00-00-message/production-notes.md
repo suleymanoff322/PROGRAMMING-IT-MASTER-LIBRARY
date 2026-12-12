@@ -53,3 +53,20 @@
 - 1080×1920, 30 fps preferred (24 fps acceptable if all shots match).
 - Target 45 seconds per version.
 - Check captions, safe margins, audio clipping, language purity and character continuity independently.
+
+## YouTube cinematic visual finish — updated
+
+- Primary local render target: native 1080×1920, 30 fps, Blender Eevee, 64 samples, H.264 High Profile scene clips.
+- Hosted GitHub Actions uses the documented balanced preset (720×1280 at 24 fps) because its software-rendered runner has limited GPU acceleration. The final export is 1080×1920 and preserves the source 24 fps; it must not be described as a native 1080p render.
+- Apply a stylized three-band cel/toon lighting ramp to non-emissive materials, with a subtle facing-based rim light for character silhouettes. Keep phone displays and UNKNOWN's red eyes emissive and controlled.
+- Keep the Roblox block-avatar silhouette: square bevelled head, block limbs, consistent hoodie colours and recognizable proportions. Do not replace characters with photoreal humans or round anime figures.
+- Use one intentional camera move per shot: slow push-in for the phone hook, restrained push for dialogue, over-shoulder phone reveal, tracking move for the hallway run, and a tight insert for the final message.
+- Use depth of field to separate the focal object from the room, not to blur the phone text or character eyes. Keep glow subtle so screen text remains readable.
+- Preserve the midnight blue/cyan palette and warm practical lamp contrast throughout. Lighting can change with the story beat, but the scene remains at night.
+- Dialogue-only captions are burned into a consistent lower safe area by default. Phone messages remain part of the scene artwork and are not duplicated in the caption track.
+- Master audio is normalized after dialogue/music/SFX mixing; speech stays forward, music ducks under dialogue, and notification impacts are kept below jump-scare levels.
+- Output: MP4, H.264 High, 4:2:0, BT.709 SDR, AAC-LC stereo 48 kHz, fast-start enabled. The export is automatically checked by the YouTube QC script.
+
+## Local high-quality build
+
+For native 1080p30 Blender rendering on a capable machine, use `--quality youtube`. For hosted/software rendering use `--quality balanced`. Do not convert the balanced 24 fps source to 30 fps in the final edit.
