@@ -65,3 +65,9 @@ See [YouTube Cinematic Production Pipeline](../youtube-cinematic-pipeline/README
 For future episodes, follow [DIRECTOR_WORKFLOW.md](../youtube-cinematic-pipeline/DIRECTOR_WORKFLOW.md): approve the story/script, storyboard, character references and audio plan before full generation; inspect a representative preview with picture and sound; then render the full cut, inspect the exact MP4 at normal speed and repair only failed shots/joins. Keep English and German dialogue, message text and subtitles as independent masters.
 
 This project's existing six-shot Roblox 3D visual identity remains the source of truth. The Stickman Video Director source contributes a production workflow, not a replacement character style or an imported renderer.
+
+## Preview-first GitHub Actions workflow
+
+Use **Actions → Preview 00:00 Message — Review Before Full Render** to create a 540×960 / 15 fps language-specific MP4 and editable dialogue/score/SFX stems. Watch and listen to the preview before authorizing a full export. The full bilingual workflow is now manual-only and asks for `approve_full_render=true`; pushes no longer launch a full Blender render automatically.
+
+The hosted full export uses the balanced 720p24 render preset and upscales the final delivery to 1080×1920 while preserving 24 fps. A native 1080p30 final is available through the local `--quality youtube` Blender preset on a capable system.
