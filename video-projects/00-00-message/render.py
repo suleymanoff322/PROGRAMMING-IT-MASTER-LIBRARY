@@ -12,11 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DURATIONS = (5, 6, 8, 11, 9, 6)
 SCENE_NAMES = tuple(f"scene{i:02d}.mp4" for i in range(1, 7))
-TRANSITION_DURATION = 0.18
-# Match the storyboard: short dissolves for the opening/continuity beats,
-# hard cuts for the empty-room reveal (S03→S04) and final cliffhanger (S05→S06).
-HARD_CUT_BEFORE_SCENE = {3, 5}
-RUNTIME = sum(DURATIONS)
+TRANSITION_FRAMES = 4
+SOFT_TRANSITION_COUNT = 3
+RUNTIME = float(sum(DURATIONS))
 
 
 def filter_path(path: Path) -> str:
@@ -87,6 +85,11 @@ def run_ffmpeg(
         )
 
     fps_text = f"{source_fps.numerator}/{source_fps.denominator}"
+    transition_duration = TRANSITION_FRAMES / float(source_fps)
+    render_durations = list(DURATIONS)
+    # Keep the final master exactly 45 seconds after the three overlap fades.
+    render_durations[-1] += SOFT_TRANSITION_COUNT * transition_duration
+    runtime = sum(render_durations) - SOFT_TRANSITION_COUNT * transition_duration
     gop = max(1, round(float(source_fps) * 2))
     if (source_width, source_height) == (540, 960):
         output_width, output_height = 540, 960
@@ -138,32 +141,26 @@ def run_ffmpeg(
             f"scale={output_width}:{output_height}:force_original_aspect_ratio=increase,"
             f"crop={output_width}:{output_height},setsar=1,"
             f"tpad=stop_mode=clone:stop_duration=1.0,"
-            f"trim=duration={duration},setpts=PTS-STARTPTS,fps={fps_text},settb=AVTB,"
+            f"trim=duration={render_durations[i]},setpts=PTS-STARTPTS,fps={fps_text},settb=AVTB,"
             f"format=yuv420p[{label}]"
         )
 
-    # Build dissolves within each continuous story section, then concatenate
-    # sections. The cut at S03→S04 is the empty-room reveal; the cut at
-    # S05→S06 is the final cliffhanger. Grouping avoids feeding concat's
-    # variable-frame-rate output into another xfade filter.
+    # Keep dissolves inside two independently CFR sections. The sections
+    # are joined with hard cuts at the empty-room reveal and final cliffhanger.
+    # Four-frame transitions preserve exact runtime at 15/24/30 fps.
     def dissolve_group(indices, prefix):
         current_label = f"v{indices[0]}"
         elapsed = DURATIONS[indices[0]]
         for step, scene_index in enumerate(indices[1:], start=1):
-            padded = f"{prefix}_pad{step}"
             next_label = f"{prefix}_fade{step}"
+            offset = elapsed - transition_duration
             filters.append(
-                f"[{current_label}]tpad=stop_mode=clone:"
-                f"stop_duration={TRANSITION_DURATION},"
-                f"setpts=PTS-STARTPTS,settb=AVTB[{padded}]"
-            )
-            filters.append(
-                f"[{padded}][v{scene_index}]xfade=transition=fade:"
-                f"duration={TRANSITION_DURATION}:offset={elapsed:.3f},"
-                f"fps={fps_text},settb=AVTB,format=yuv420p[{next_label}]"
+                f"[{current_label}][v{scene_index}]xfade=transition=fade:"
+                f"duration={transition_duration:.9f}:offset={offset:.9f},"
+                f"format=yuv420p[{next_label}]"
             )
             current_label = next_label
-            elapsed += DURATIONS[scene_index]
+            elapsed += DURATIONS[scene_index] - transition_duration
         return current_label
 
     opening_section = dissolve_group([0, 1, 2], "opening")
@@ -173,43 +170,42 @@ def run_ffmpeg(
         f"concat=n=3:v=1:a=0,fps={fps_text},settb=AVTB,"
         "format=yuv420p[vout]"
     )
-    current = "vout"
 
     # Localized phone messages are rendered into the 3D scene; dialogue captions
     # are optionally burned in below from the matching dialogue-only SRT.
 
     filters.append(
-        f"[{dialogue_index}:a]aresample=48000,atrim=duration={RUNTIME},"
+        f"[{dialogue_index}:a]aresample=48000,atrim=duration={runtime},"
         "asetpts=PTS-STARTPTS,volume=1.0[dial]"
     )
 
     if music_index is None:
         filters.append(
-            f"anullsrc=r=48000:cl=stereo,atrim=duration={RUNTIME}[music]"
+            f"anullsrc=r=48000:cl=stereo,atrim=duration={runtime}[music]"
         )
     else:
         filters.append(
-            f"[{music_index}:a]aresample=48000,atrim=duration={RUNTIME},"
+            f"[{music_index}:a]aresample=48000,atrim=duration={runtime},"
             "asetpts=PTS-STARTPTS,volume=0.24[music]"
         )
 
     if sfx_index is None:
         filters.append(
-            f"anullsrc=r=48000:cl=stereo,atrim=duration={RUNTIME}[sfx]"
+            f"anullsrc=r=48000:cl=stereo,atrim=duration={runtime}[sfx]"
         )
     else:
         filters.append(
-            f"[{sfx_index}:a]aresample=48000,atrim=duration={RUNTIME},"
+            f"[{sfx_index}:a]aresample=48000,atrim=duration={runtime},"
             "asetpts=PTS-STARTPTS,volume=0.85[sfx]"
         )
 
     if ambience_index is None:
         filters.append(
-            f"anullsrc=r=48000:cl=stereo,atrim=duration={RUNTIME}[ambience]"
+            f"anullsrc=r=48000:cl=stereo,atrim=duration={runtime}[ambience]"
         )
     else:
         filters.append(
-            f"[{ambience_index}:a]aresample=48000,atrim=duration={RUNTIME},"
+            f"[{ambience_index}:a]aresample=48000,atrim=duration={runtime},"
             "asetpts=PTS-STARTPTS,volume=0.90[ambience]"
         )
 
@@ -232,7 +228,7 @@ def run_ffmpeg(
         "[dial_mix][musicduck][ambduck][sfxduck]amix=inputs=4:duration=longest:"
         "dropout_transition=0:normalize=0,alimiter=limit=0.95,"
         "loudnorm=I=-14:TP=-1.0:LRA=11,aresample=48000,"
-        f"atrim=duration={RUNTIME}[aout]"
+        f"atrim=duration={runtime}[aout]"
     )
 
     # Dialogue captions are burned into a consistent lower safe area. The
@@ -255,7 +251,7 @@ def run_ffmpeg(
     command += [
         "-filter_complex", ";".join(filters),
         "-map", "[vfinal]", "-map", "[aout]",
-        "-t", str(RUNTIME),
+        "-t", str(runtime),
         "-c:v", "libx264", "-preset", video_preset, "-tune", "animation",
         "-b:v", video_bitrate, "-maxrate", video_maxrate,
         "-bufsize", video_bufsize,
@@ -283,7 +279,7 @@ def run_ffmpeg(
         subprocess.run(
             [
                 sys.executable, str(quality_gate), "--profile", quality_profile,
-                "--expected-duration", f"{RUNTIME:.3f}", str(output),
+                "--expected-duration", f"{runtime:.3f}", str(output),
             ],
             check=True,
         )
