@@ -83,6 +83,7 @@ jobs:
           cp "video-projects/00-00-message/locales/$LOCALE/captions.srt" "output/00-00-message-$LOCALE-preview.srt"
           cp "video-projects/00-00-message/assets/audio/dialogue-$LOCALE.wav" "output/00-00-message-$LOCALE-dialogue.wav"
           cp video-projects/00-00-message/assets/audio/music.wav output/00-00-message-preview-score.wav
+          cp video-projects/00-00-message/assets/audio/ambience.wav output/00-00-message-preview-ambience.wav
           cp video-projects/00-00-message/assets/audio/sfx.wav output/00-00-message-preview-sfx.wav
           cp video-projects/00-00-message/assets/scenes/"$LOCALE"/*-poster.png output/
 
