@@ -46,8 +46,8 @@ jobs:
             video-projects/00-00-message/validate_localization.py
           python video-projects/00-00-message/validate_localization.py
 
-      - name: Render true 3D cinematic scenes with Blender Eevee
-        run: LIBGL_ALWAYS_SOFTWARE=1 blender --background --factory-startup --python-exit-code 1 --python video-projects/00-00-message/blender_production.py -- --locale both
+      - name: Render stylized 3D scenes with Blender Eevee (balanced hosted-runner preset)
+        run: LIBGL_ALWAYS_SOFTWARE=1 blender --background --factory-startup --python-exit-code 1 --python video-projects/00-00-message/blender_production.py -- --locale both --quality balanced
 
       - name: Generate natural neural dialogue, score and SFX
         run: python video-projects/00-00-message/build_production.py --locale both --skip-scenes
@@ -66,31 +66,10 @@ jobs:
             --scene-dir video-projects/00-00-message/assets/scenes/de \
             --output output/Die-Nachricht-um-Mitternacht-DE.mp4
 
-      - name: Verify final video duration and vertical resolution
+      - name: Verify both masters with the YouTube QC gate
         run: |
-          python - <<'PY'
-          import json
-          import subprocess
-          from pathlib import Path
-
-          files = [
-              Path("output/The-00-00-Message-EN.mp4"),
-              Path("output/Die-Nachricht-um-Mitternacht-DE.mp4"),
-          ]
-          for path in files:
-              data = json.loads(subprocess.check_output([
-                  "ffprobe", "-v", "error", "-show_entries",
-                  "format=duration:stream=codec_type,width,height",
-                  "-of", "json", str(path)
-              ], text=True))
-              duration = float(data["format"]["duration"])
-              video = next(s for s in data["streams"] if s["codec_type"] == "video")
-              assert abs(duration - 45) <= 0.15, f"{path}: duration={duration}"
-              assert (video["width"], video["height"]) == (1080, 1920), (
-                  f"{path}: unexpected dimensions {video['width']}x{video['height']}"
-              )
-              print(f"{path}: {duration:.2f}s, {video['width']}x{video['height']} — OK")
-          PY
+          python video-projects/youtube-cinematic-pipeline/quality_gate.py --profile shorts --expected-duration 45 output/The-00-00-Message-EN.mp4
+          python video-projects/youtube-cinematic-pipeline/quality_gate.py --profile shorts --expected-duration 45 output/Die-Nachricht-um-Mitternacht-DE.mp4
 
       - name: Include matching subtitle files
         run: |
