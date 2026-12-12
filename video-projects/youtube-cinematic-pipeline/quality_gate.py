@@ -196,7 +196,8 @@ def inspect(path: Path, profile_name: str, expected_duration: float | None) -> i
         warnings.append("loudness measurement unavailable; perform a full audio listen/QC")
 
     print(f"\nYouTube QC — {path.name} [{profile_name}]")
-    print(f"Duration: {duration:.2f}s | Video: {video.get('width')}x{video.get('height') if video else 'n/a'} | Audio: {audio.get('codec_name') if audio else 'none'}")
+    video_size = f"{video.get('width')}x{video.get('height')}" if video else "none"
+    print(f"Duration: {duration:.2f}s | Video: {video_size} | Audio: {audio.get('codec_name') if audio else 'none'}")
     if video:
         print(f"Frame rate: {video.get('avg_frame_rate')} | Video bitrate: {int(video.get('bit_rate') or 0) / 1_000_000:.2f} Mbps")
     if audio:
