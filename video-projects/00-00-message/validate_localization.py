@@ -107,7 +107,7 @@ def main() -> None:
     blender_durations = load_assignment(ROOT / "blender_production.py", "DURATIONS")
     pillow_durations = load_assignment(build_script, "DURATIONS")
     expected_scene_durations = [scene["duration"] for scene in scenes]
-    if blender_durations != expected_scene_durations:
+    if list(blender_durations) != expected_scene_durations:
         raise SystemExit("Blender scene durations do not match storyboard")
     if list(pillow_durations) != expected_scene_durations:
         raise SystemExit("Fallback scene durations do not match storyboard")
