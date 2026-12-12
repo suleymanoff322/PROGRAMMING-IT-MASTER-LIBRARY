@@ -224,7 +224,7 @@ def run_ffmpeg(
         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
         "-c:a", "aac", "-profile:a", "aac_low", "-b:a", audio_bitrate,
         "-ar", "48000", "-ac", "2",
-        "-map_metadata", "-1", "-use_editlist", "0", "-movflags", "+faststart",
+        "-map_metadata", "-1", "-movflags", "+faststart",
         str(output),
     ]
 
