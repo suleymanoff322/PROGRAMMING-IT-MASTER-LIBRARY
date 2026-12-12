@@ -475,6 +475,30 @@ def build_music_and_sfx() -> None:
     ]
     run(sfx_args)
 
+    # Build an independent 45-second ambience stem. Bedroom room tone is
+    # crossfaded into a low hallway air/hum bed, then back into a quiet room
+    # tone for Noah's final phone shot. It is mixed and ducked separately.
+    ambience_args = [
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-f", "lavfi", "-i", "anoisesrc=color=pink:sample_rate=48000:duration=45",
+        "-f", "lavfi", "-i", "sine=frequency=58:sample_rate=48000:duration=45",
+    ]
+    ambience_filter = [
+        "[0:a]highpass=f=110,lowpass=f=900,volume=0.012,"
+        "volume='if(lt(t,18),1,if(lt(t,20),(20-t)/2,if(lt(t,38),0,if(lt(t,40),(t-38)/2,1))))':eval=frame[room]",
+        "[1:a]lowpass=f=90,volume=0.006,"
+        "volume='if(lt(t,18),0,if(lt(t,20),(t-18)/2,if(lt(t,38),1,if(lt(t,40),(40-t)/2,0))))':eval=frame[hall]",
+        "[room][hall]amix=inputs=2:duration=longest:normalize=0,"
+        "afade=t=in:st=0:d=1.5,afade=t=out:st=43:d=2,"
+        "alimiter=limit=0.80[out]",
+    ]
+    ambience_args += [
+        "-filter_complex", ";".join(ambience_filter),
+        "-map", "[out]", "-t", "45", "-ar", "48000", "-ac", "2",
+        "-c:a", "pcm_s16le", str(audio_dir / "ambience.wav")
+    ]
+    run(ambience_args)
+
 
 def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
@@ -490,7 +514,7 @@ def main() -> None:
         print(f"Building {locale.upper()} dialogue...",flush=True)
         build_dialogue(locale)
     build_music_and_sfx()
-    print("Dialogue, score and SFX assets are ready.",flush=True)
+    print("Dialogue, score, ambience and SFX assets are ready.",flush=True)
 
 
 if __name__=="__main__":
