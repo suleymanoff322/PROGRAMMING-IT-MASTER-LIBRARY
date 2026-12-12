@@ -21,3 +21,10 @@ A repository-level license may not cover every third-party file or linked resour
 |---|---|---|---|
 | StarKnightt/summer-cycle | https://github.com/StarKnightt/summer-cycle | Three.js toon rendering, cinematic camera, painterly finishing, atmospheric lighting and procedural ambience | Reference-only intake under `sources/summer-cycle/`; pinned commit and MIT license recorded; quarantined pending deeper static review |
 
+
+
+## Stickman Video Director — directing workflow reference
+
+| Source | URL | Scope | Initial handling |
+|---|---|---|---|
+| kaomei/stickman-video-director | https://github.com/kaomei/stickman-video-director | Model/Code production modes, storyboarding, style continuity, independent audio timelines, final-output review and YouTube publishing kit | Reference-only intake under `sources/stickman-video-director/`; pinned commit and MIT license recorded; individual third-party media rights not assumed |
