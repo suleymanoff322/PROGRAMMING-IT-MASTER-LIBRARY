@@ -1,11 +1,13 @@
 name: Build 00:00 Message — Animated Cartoon Cinematic EN and DE
 
 on:
-  push:
-    paths:
-      - 'video-projects/00-00-message/**'
-      - '.github/workflows/build-00-00-message.yml'
   workflow_dispatch:
+    inputs:
+      approve_full_render:
+        description: "Confirm the script, storyboard, style and preview have been reviewed and approved for full rendering."
+        required: true
+        type: boolean
+        default: false
 
 concurrency:
   group: 00-00-message-${{ github.ref }}
@@ -16,11 +18,19 @@ permissions:
 
 jobs:
   build-bilingual-shorts:
+    if: ${{ inputs.approve_full_render }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Confirm full-render approval flag
+        run: |
+          test "${{ inputs.approve_full_render }}" = "true" || {
+            echo "Full render not approved. Run the preview workflow and review it first."
+            exit 1
+          }
 
       - name: Set up Python
         uses: actions/setup-python@v5
