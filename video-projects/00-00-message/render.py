@@ -152,7 +152,8 @@ def run_ffmpeg(
         next_label = f"vx{i}"
         if i in HARD_CUT_BEFORE_SCENE:
             filters.append(
-                f"[{current}][v{i}]concat=n=2:v=1:a=0,format=yuv420p[{next_label}]"
+                f"[{current}][v{i}]concat=n=2:v=1:a=0,"
+                f"fps={fps_text},settb=AVTB,format=yuv420p[{next_label}]"
             )
         else:
             padded = f"vp{i}"
