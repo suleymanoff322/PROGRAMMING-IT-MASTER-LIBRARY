@@ -380,12 +380,12 @@ def build_music_and_sfx() -> None:
     for source in music_sources:
         music_args += ["-f", "lavfi", "-i", source]
     music_filter = [
-        "[0:a]lowpass=f=95,volume=0.26,tremolo=f=0.07:d=0.42[bass]",
-        "[1:a]lowpass=f=180,volume=0.13,tremolo=f=0.09:d=0.36[sub]",
+        "[0:a]lowpass=f=95,volume=0.26,tremolo=f=0.10:d=0.42[bass]",
+        "[1:a]lowpass=f=180,volume=0.13,tremolo=f=0.12:d=0.36[sub]",
         "[2:a]lowpass=f=330,volume=0.075,tremolo=f=0.11:d=0.32[lowpad]",
-        "[3:a]lowpass=f=620,volume=0.045,tremolo=f=0.08:d=0.44[midpad]",
+        "[3:a]lowpass=f=620,volume=0.045,tremolo=f=0.10:d=0.44[midpad]",
         "[4:a]lowpass=f=1000,volume=0.026,tremolo=f=0.13:d=0.28[upperpad]",
-        "[5:a]lowpass=f=1700,volume=0.012,tremolo=f=0.06:d=0.50[shimmer]",
+        "[5:a]lowpass=f=1700,volume=0.012,tremolo=f=0.10:d=0.50[shimmer]",
         "[6:a]highpass=f=420,lowpass=f=2600,volume=0.003,tremolo=f=0.10:d=0.55[air]",
         "[bass][sub][lowpad][midpad][upperpad][shimmer][air]"
         "amix=inputs=7:duration=longest:normalize=0,"
