@@ -48,3 +48,14 @@ The build does not require Buzzy/OpenArt quota or external AI API keys. It uses 
 ## Independent audio deliverables
 
 Each language export includes separate dialogue WAV files for Alex, UNKNOWN and Noah, plus standalone suspense-score and SFX WAV files. The MP4 uses a balanced mix of those tracks; the source WAV stems remain individually editable for later voice, timing and volume changes.
+
+## YouTube quality presets and final QC
+
+The Blender generator now supports:
+- `--quality youtube`: native 1080×1920 at 30 fps, 64 render samples.
+- `--quality balanced`: 720×1280 at 24 fps, 32 samples; used by hosted GitHub Actions.
+- `--quality preview`: 540×960 at 15 fps, for blocking/timing checks only.
+
+Use the `youtube` preset locally on a capable machine for the highest-quality scene renders. The hosted workflow deliberately uses `balanced` to keep software rendering feasible. The final FFmpeg stage preserves the source frame rate, exports a 1080×1920 H.264/AAC master, burns dialogue-only captions into a mobile-safe lower area by default, applies loudness finishing, and invokes the shared YouTube QC gate.
+
+See [YouTube Cinematic Production Pipeline](../youtube-cinematic-pipeline/README.md) for local commands, export profiles and quality-gate details. A 1080p final file made from balanced 720p source clips is an upscaled 1080p delivery, not a native 1080p render.
