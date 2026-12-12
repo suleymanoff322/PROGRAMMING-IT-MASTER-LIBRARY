@@ -1,0 +1,85 @@
+name: Render IT Explainer Video
+
+on:
+  push:
+    paths:
+      - 'IT-Explainer-Video-Studio.zip'
+      - '.github/workflows/render-it-explainer.yml'
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode folder name under it-explainer-studio/episodes
+        required: true
+        default: api-explained
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: it-explainer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Unpack project bundle
+        run: unzip -o IT-Explainer-Video-Studio.zip -d .
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: it-explainer-studio/requirements.txt
+
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r it-explainer-studio/requirements.txt
+
+      - name: Choose episode
+        id: episode
+        shell: bash
+        env:
+          REQUESTED_EPISODE: ${{ inputs.episode }}
+        run: |
+          EPISODE="${REQUESTED_EPISODE:-api-explained}"
+          if [[ "$EPISODE" == *".."* || "$EPISODE" == /* || ! "$EPISODE" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+            echo "Invalid episode folder name: $EPISODE" >&2
+            exit 1
+          fi
+          EPISODE_DIR="it-explainer-studio/episodes/$EPISODE"
+          test -f "$EPISODE_DIR/episode.json"
+          echo "dir=$EPISODE_DIR" >> "$GITHUB_OUTPUT"
+          echo "name=$EPISODE" >> "$GITHUB_OUTPUT"
+
+      - name: Validate episode and visual assets
+        run: |
+          python it-explainer-studio/scripts/validate_episode.py \
+            --episode-dir "${{ steps.episode.outputs.dir }}"
+
+      - name: Render dialogue, subtitles, shots and final MP4
+        run: |
+          python it-explainer-studio/scripts/render_episode.py \
+            --episode-dir "${{ steps.episode.outputs.dir }}" \
+            --voice-config it-explainer-studio/config/voices.json \
+            --output-dir output
+
+      - name: Upload video and editable delivery stems
+        uses: actions/upload-artifact@v4
+        with:
+          name: it-explainer-${{ steps.episode.outputs.name }}
+          path: output/${{ steps.episode.outputs.name }}-*/*
+          if-no-files-found: error
+          retention-days: 30
