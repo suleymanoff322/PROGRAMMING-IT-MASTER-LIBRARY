@@ -38,7 +38,9 @@ def probe_video(path: Path) -> tuple[Fraction, int, int]:
     if not streams:
         raise RuntimeError(f"No video stream found in {path}")
     stream = streams[0]
-    rate = stream.get("avg_frame_rate") or stream.get("r_frame_rate") or "0/0"
+    rate = stream.get("avg_frame_rate")
+    if not rate or rate == "0/0":
+        rate = stream.get("r_frame_rate") or "0/0"
     fps = Fraction(rate)
     if fps <= 0:
         raise RuntimeError(f"Could not determine frame rate for {path}")
@@ -128,9 +130,8 @@ def run_ffmpeg(
         current = next_label
         elapsed += DURATIONS[i]
 
-    # Keep dialogue captions in the matching .srt sidecar; the localized phone
-    # messages remain part of the artwork and stay visible in the image itself.
-    filters.append(f"[{current}]format=yuv420p[vout]")
+    # Localized phone messages are rendered into the 3D scene; dialogue captions
+    # are optionally burned in below from the matching dialogue-only SRT.
 
     filters.append(
         f"[{dialogue_index}:a]aresample=48000,atrim=duration={RUNTIME},"
