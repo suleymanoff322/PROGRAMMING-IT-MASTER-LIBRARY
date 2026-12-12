@@ -70,3 +70,12 @@
 ## Local high-quality build
 
 For native 1080p30 Blender rendering on a capable machine, use `--quality youtube`. For hosted/software rendering use `--quality balanced`. Do not convert the balanced 24 fps source to 30 fps in the final edit.
+
+## Director approval and preview gate
+
+- Freeze the approved story, German/English script, six-shot storyboard, character references and audio plan before full production.
+- Preview the opening sequence with the actual visual style, character animation, dialogue, score, ambience and SFX. Review at normal speed and mobile size.
+- A preview approval applies only to the exact script/style/reference/audio settings shown. Significant changes reopen review for the affected scope.
+- Keep a timeline mapping each source clip to its retained range and final shot; a generated clip is not automatically one edited shot.
+- Inspect the encoded MP4 from beginning to end with sound. Repair the defective shot/join/audio cue and its neighboring handles without rerendering accepted scenes unnecessarily.
+- Do not mark the film accepted based only on successful render or ffprobe output. Technical QC and human picture/sound review are separate gates.
