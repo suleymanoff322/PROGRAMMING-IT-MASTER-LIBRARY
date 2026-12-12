@@ -142,32 +142,38 @@ def run_ffmpeg(
             f"format=yuv420p[{label}]"
         )
 
-    # Keep the edit aligned to the storyboard's exact start times. For a
-    # dissolve, clone the outgoing final frame for the transition handle and
-    # start the incoming scene at its authored time. Reveal/cliffhanger joins
-    # use a true hard cut instead of blending away the story beat.
-    current = "v0"
-    elapsed = DURATIONS[0]
-    for i in range(1, len(DURATIONS)):
-        next_label = f"vx{i}"
-        if i in HARD_CUT_BEFORE_SCENE:
+    # Build dissolves within each continuous story section, then concatenate
+    # sections. The cut at S03→S04 is the empty-room reveal; the cut at
+    # S05→S06 is the final cliffhanger. Grouping avoids feeding concat's
+    # variable-frame-rate output into another xfade filter.
+    def dissolve_group(indices, prefix):
+        current_label = f"v{indices[0]}"
+        elapsed = DURATIONS[indices[0]]
+        for step, scene_index in enumerate(indices[1:], start=1):
+            padded = f"{prefix}_pad{step}"
+            next_label = f"{prefix}_fade{step}"
             filters.append(
-                f"[{current}][v{i}]concat=n=2:v=1:a=0,"
-                f"fps={fps_text},settb=AVTB,format=yuv420p[{next_label}]"
-            )
-        else:
-            padded = f"vp{i}"
-            filters.append(
-                f"[{current}]tpad=stop_mode=clone:stop_duration={TRANSITION_DURATION},"
+                f"[{current_label}]tpad=stop_mode=clone:"
+                f"stop_duration={TRANSITION_DURATION},"
                 f"setpts=PTS-STARTPTS,settb=AVTB[{padded}]"
             )
             filters.append(
-                f"[{padded}][v{i}]xfade=transition=fade:"
+                f"[{padded}][v{scene_index}]xfade=transition=fade:"
                 f"duration={TRANSITION_DURATION}:offset={elapsed:.3f},"
-                f"format=yuv420p[{next_label}]"
+                f"fps={fps_text},settb=AVTB,format=yuv420p[{next_label}]"
             )
-        current = next_label
-        elapsed += DURATIONS[i]
+            current_label = next_label
+            elapsed += DURATIONS[scene_index]
+        return current_label
+
+    opening_section = dissolve_group([0, 1, 2], "opening")
+    hallway_section = dissolve_group([3, 4], "hallway")
+    filters.append(
+        f"[{opening_section}][{hallway_section}][v5]"
+        f"concat=n=3:v=1:a=0,fps={fps_text},settb=AVTB,"
+        "format=yuv420p[vout]"
+    )
+    current = "vout"
 
     # Localized phone messages are rendered into the 3D scene; dialogue captions
     # are optionally burned in below from the matching dialogue-only SRT.
@@ -244,11 +250,11 @@ def run_ffmpeg(
             f"[{video_current}]subtitles='{sub_path}':force_style='{subtitle_style}'[vsub]"
         )
         video_current = "vsub"
-    filters.append(f"[{video_current}]format=yuv420p[vout]")
+    filters.append(f"[{video_current}]format=yuv420p[vfinal]")
 
     command += [
         "-filter_complex", ";".join(filters),
-        "-map", "[vout]", "-map", "[aout]",
+        "-map", "[vfinal]", "-map", "[aout]",
         "-t", str(RUNTIME),
         "-c:v", "libx264", "-preset", video_preset, "-tune", "animation",
         "-b:v", video_bitrate, "-maxrate", video_maxrate,
