@@ -384,7 +384,8 @@ def character(m, name, loc, hoodie, hair, unknown=False):
         sphere(name+" pupil", (ex, -0.352, 0.37), (0.036, 0.022, 0.053), pupil_mat, head_pivot)
         brow = cube(name+" eyebrow", (ex, -0.323, 0.50), (0.17, 0.045, 0.045), hairmat, 0.018, head_pivot)
         brow.rotation_euler[1] = -0.12 if ex < 0 else 0.12
-    mouth = cube(name+" mouth", (0, -0.342, 0.16), (0.17, 0.035, 0.045), m["red"] if unknown else m["mouth"], 0.015, head_pivot)
+    # UNKNOWN has exactly two red eye lights and no visible mouth.
+    mouth = cube(name+" mouth", (0, -0.342, 0.16), (0.17, 0.035, 0.045), m["unknown"] if unknown else m["mouth"], 0.015, head_pivot)
     # Drawstrings and pocket details for a more finished animated-film model.
     for sx in (-0.12, 0.12):
         sphere(name+" drawstring tip", (sx, -0.275, 1.49), (0.025, 0.025, 0.16), m["text"] if not unknown else clothing, root)
