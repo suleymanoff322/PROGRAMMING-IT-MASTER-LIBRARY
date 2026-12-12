@@ -59,3 +59,9 @@ The Blender generator now supports:
 Use the `youtube` preset locally on a capable machine for the highest-quality scene renders. The hosted workflow deliberately uses `balanced` to keep software rendering feasible. The final FFmpeg stage preserves the source frame rate, exports a 1080×1920 H.264/AAC master, burns dialogue-only captions into a mobile-safe lower area by default, applies loudness finishing, and invokes the shared YouTube QC gate.
 
 See [YouTube Cinematic Production Pipeline](../youtube-cinematic-pipeline/README.md) for local commands, export profiles and quality-gate details. A 1080p final file made from balanced 720p source clips is an upscaled 1080p delivery, not a native 1080p render.
+
+## Director-led production and quality gates
+
+For future episodes, follow [DIRECTOR_WORKFLOW.md](../youtube-cinematic-pipeline/DIRECTOR_WORKFLOW.md): approve the story/script, storyboard, character references and audio plan before full generation; inspect a representative preview with picture and sound; then render the full cut, inspect the exact MP4 at normal speed and repair only failed shots/joins. Keep English and German dialogue, message text and subtitles as independent masters.
+
+This project's existing six-shot Roblox 3D visual identity remains the source of truth. The Stickman Video Director source contributes a production workflow, not a replacement character style or an imported renderer.
