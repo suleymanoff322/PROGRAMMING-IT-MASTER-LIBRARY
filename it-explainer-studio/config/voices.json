@@ -1,0 +1,30 @@
+{
+  "az": {
+    "label": "Azerbaijani",
+    "speakers": {
+      "mentor": {"voice": "az-AZ-BabekNeural", "rate": "-4%", "pitch": "-2Hz", "volume": "+0%"},
+      "learner": {"voice": "az-AZ-BanuNeural", "rate": "+3%", "pitch": "+2Hz", "volume": "+0%"}
+    }
+  },
+  "en": {
+    "label": "English",
+    "speakers": {
+      "mentor": {"voice": "en-US-GuyNeural", "rate": "-3%", "pitch": "-2Hz", "volume": "+0%"},
+      "learner": {"voice": "en-US-AriaNeural", "rate": "+3%", "pitch": "+2Hz", "volume": "+0%"}
+    }
+  },
+  "de": {
+    "label": "German",
+    "speakers": {
+      "mentor": {"voice": "de-DE-ConradNeural", "rate": "-3%", "pitch": "-2Hz", "volume": "+0%"},
+      "learner": {"voice": "de-DE-KatjaNeural", "rate": "+3%", "pitch": "+2Hz", "volume": "+0%"}
+    }
+  },
+  "ru": {
+    "label": "Russian",
+    "speakers": {
+      "mentor": {"voice": "ru-RU-DmitryNeural", "rate": "-3%", "pitch": "-2Hz", "volume": "+0%"},
+      "learner": {"voice": "ru-RU-SvetlanaNeural", "rate": "+3%", "pitch": "+2Hz", "volume": "+0%"}
+    }
+  }
+}
