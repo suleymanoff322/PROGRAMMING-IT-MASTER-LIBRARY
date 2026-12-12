@@ -120,7 +120,7 @@ def inspect(path: Path, profile_name: str, expected_duration: float | None) -> i
         if video.get("pix_fmt") != profile["pixel_format"]:
             errors.append(f"pixel format should be {profile['pixel_format']}, got {video.get('pix_fmt')}")
         if video.get("profile", "").lower() != profile["video_profile"].lower():
-            warnings.append(f"video profile is {video.get('profile')}, expected {profile['video_profile']}")
+            errors.append(f"video profile is {video.get('profile')}, expected {profile['video_profile']}")
         fps = parse_rate(video.get("avg_frame_rate")) or parse_rate(video.get("r_frame_rate"))
         allowed_fps = profile.get("allowed_frame_rates")
         if fps is None:
@@ -148,18 +148,25 @@ def inspect(path: Path, profile_name: str, expected_duration: float | None) -> i
                 f"video bitrate {video_bitrate / 1_000_000:.1f} Mbps is below "
                 f"YouTube's {recommended} Mbps reference for this resolution/frame-rate tier"
             )
-        if video.get("color_space") not in {None, "bt709"}:
-            warnings.append(f"color space tag is {video.get('color_space')}, expected BT.709")
-        if video.get("color_transfer") not in {None, "bt709"}:
-            warnings.append(f"color transfer tag is {video.get('color_transfer')}, expected BT.709")
-        if video.get("color_primaries") not in {None, "bt709"}:
-            warnings.append(f"color primaries tag is {video.get('color_primaries')}, expected BT.709")
+        expected_color = profile.get("color_space", "bt709")
+        for field, label in (
+            ("color_space", "matrix"),
+            ("color_transfer", "transfer"),
+            ("color_primaries", "primaries"),
+        ):
+            actual = video.get(field)
+            if actual != expected_color:
+                errors.append(
+                    f"color {label} tag is {actual!r}, expected {expected_color!r}"
+                )
 
     if not audio:
         errors.append("no audio stream")
     else:
         if audio.get("codec_name") != profile["audio_codec"]:
             errors.append(f"audio codec should be {profile['audio_codec']}, got {audio.get('codec_name')}")
+        if audio.get("profile", "").lower() != profile["audio_profile"].lower():
+            errors.append(f"audio profile should be {profile['audio_profile']}, got {audio.get('profile')}")
         if int(audio.get("sample_rate") or 0) != profile["audio_sample_rate"]:
             errors.append(f"audio sample rate should be {profile['audio_sample_rate']} Hz")
         if int(audio.get("channels") or 0) != profile["audio_channels"]:
