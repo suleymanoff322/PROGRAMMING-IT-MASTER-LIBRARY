@@ -273,7 +273,7 @@ def main() -> None:
         help="Keep captions as separate sidecar files instead of burning them into the video.",
     )
     args = parser.parse_args()
-    caption_file = args.caption_file
+    caption_file = None if args.no_burn_captions else args.caption_file
     if not args.no_burn_captions and caption_file is None:
         candidate = ROOT / "locales" / args.locale / "dialogue-only.srt"
         caption_file = candidate if candidate.is_file() else None
