@@ -42,8 +42,9 @@
 
 ## Shared sound design
 - Use original or properly licensed suspense music; do not assume copyrighted music is cleared.
-- Keep dialogue above music; duck music under spoken lines.
-- Use subtle notification, phone vibration, footsteps, electrical buzz and digital glitch effects.
+- Keep dialogue above music, ambience and effects; independently duck all three under spoken lines.
+- Use a continuous low bedroom room-tone bed, smoothly crossfaded into a quiet hallway air/hum bed, then back to bedroom ambience for Noah's closing shot.
+- Use subtle notification, phone vibration, footsteps/impacts, electrical clicks and digital-glitch effects; retain separate editable WAV stems.
 - No excessive jump-scare volume spikes.
 
 ## Export targets
@@ -64,7 +65,8 @@
 - Use depth of field to separate the focal object from the room, not to blur the phone text or character eyes. Keep glow subtle so screen text remains readable.
 - Preserve the midnight blue/cyan palette and warm practical lamp contrast throughout. Lighting can change with the story beat, but the scene remains at night.
 - Dialogue-only captions are burned into a consistent lower safe area by default. Phone messages remain part of the scene artwork and are not duplicated in the caption track.
-- Master audio is normalized after dialogue/music/SFX mixing; speech stays forward, music ducks under dialogue, and notification impacts are kept below jump-scare levels.
+- Master audio is normalized after dialogue/music/ambience/SFX mixing; speech stays forward, all beds duck under dialogue, and notification impacts are kept below jump-scare levels.
+- Keep dialogue, score, ambience and SFX as four distinct source stems. The score, ambience and effects are procedural FFmpeg-generated audio, not a professionally recorded Foley pack or composed soundtrack.
 - Output: MP4, H.264 High, 4:2:0, BT.709 SDR, AAC-LC stereo 48 kHz, fast-start enabled. The export is automatically checked by the YouTube QC script.
 
 ## Local high-quality build
