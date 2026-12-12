@@ -42,7 +42,7 @@ TEXT = {
         "warning": "SIEH NICHT\nHINTER DICH!",
         "room": "ICH BIN IN DEINEM ZIMMER.",
         "never": "ICH HABE DICH\nNIE VERLASSEN.",
-        "friend": "SCHAU AUF DAS HANDY\nDEINES FREUNDES.",
+        "friend": "SCHAU JETZT AUF DAS HANDY\nDEINES FREUNDES.",
         "unknown": "UNBEKANNT",
         "preview": "KAMERAVORSCHAU",
         "time": "00:00",
