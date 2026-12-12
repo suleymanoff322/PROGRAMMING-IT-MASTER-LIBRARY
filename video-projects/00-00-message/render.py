@@ -180,8 +180,14 @@ def run_ffmpeg(
         "[music][dial_sc]sidechaincompress=threshold=0.025:ratio=8:"
         "attack=20:release=280[musicduck]"
     )
+    # Duck transient effects as well as music while dialogue is active. This
+    # prevents the notification hits near 00:05 and 00:40 from masking words.
     filters.append(
-        "[dial_mix][musicduck][sfx]amix=inputs=3:duration=longest:"
+        "[sfx][dial_sc]sidechaincompress=threshold=0.035:ratio=6:"
+        "attack=5:release=180[sfxduck]"
+    )
+    filters.append(
+        "[dial_mix][musicduck][sfxduck]amix=inputs=3:duration=longest:"
         "dropout_transition=0:normalize=0,alimiter=limit=0.95,"
         "loudnorm=I=-14:TP=-1.0:LRA=11,aresample=48000,"
         f"atrim=duration={RUNTIME}[aout]"
