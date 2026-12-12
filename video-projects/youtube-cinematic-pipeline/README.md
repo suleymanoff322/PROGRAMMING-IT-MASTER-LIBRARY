@@ -99,3 +99,14 @@ Only reusable production ideas are adapted: stepped toon shading, silhouette rim
 ## Director-led workflow
 
 Follow [DIRECTOR_WORKFLOW.md](DIRECTOR_WORKFLOW.md) for the full pre-production approval gate, Model/Code/Hybrid Engine routing, representative preview, source-to-edited-shot ledger, independent sound timeline, actual-MP4 review, targeted repair and YouTube publishing kit. It is adapted from the Stickman Video Director project's process; its stickman art style and bundled assets are not imported into the Roblox 3D project.
+
+
+## Preview-first release gate for the Roblox short
+
+The 00:00 Message project has separate manual workflows:
+
+1. Run **Actions → Preview 00:00 Message — Review Before Full Render** and choose EN or DE. It creates a 540×960 / 15 fps review MP4 with the matching language voice, score, SFX and captions. This is an internal preview, not a YouTube master.
+2. Watch/listen to that artifact at normal speed on a phone-sized display. Check acting, scene joins, voice naturalness, captions and audio balance. Revise the affected shot if needed.
+3. Only after the preview, script, storyboard and audio plan are approved, run **Actions → Build 00:00 Message — Animated Cartoon Cinematic EN and DE** and set `approve_full_render=true`. If the flag is false, the full-render job is skipped.
+
+The hosted full render uses the balanced 720×1280 / 24 fps Blender preset and conforms it to a 1080×1920 / 24 fps export. It is an upscaled 1080p delivery, not a native 1080p render. For native 1080×1920 / 30 fps, 64-sample scene rendering, run the local `youtube` preset on a capable machine using the commands above.
