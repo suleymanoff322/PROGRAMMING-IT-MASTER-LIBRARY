@@ -94,6 +94,7 @@ jobs:
           cp video-projects/00-00-message/assets/audio/dialogue-de-unknown.wav output/Voice-DE-UNKNOWN.wav
           cp video-projects/00-00-message/assets/audio/dialogue-de-noah.wav output/Voice-DE-Noah.wav
           cp video-projects/00-00-message/assets/audio/music.wav output/Cinematic-Suspense-Score.wav
+          cp video-projects/00-00-message/assets/audio/ambience.wav output/Scene-Ambience.wav
           cp video-projects/00-00-message/assets/audio/sfx.wav output/Notification-and-SFX.wav
 
       - name: Upload cinematic MP4, subtitles and separate audio stems
