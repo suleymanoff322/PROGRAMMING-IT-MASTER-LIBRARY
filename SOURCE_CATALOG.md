@@ -13,3 +13,18 @@ This catalog is for discovery only. Listing a repository does not mean its skill
 Record repository URL, owner, default branch, exact commit SHA/tag, UTC access date, license evidence, skill paths, executable components, audit findings, risk level, and import decision.
 
 A repository-level license may not cover every third-party file or linked resource. Verify licensing before copying. When permission is unclear, keep a source link and metadata-only record.
+
+
+## Summer Cycle — visual rendering reference
+
+| Source | URL | Scope | Initial handling |
+|---|---|---|---|
+| StarKnightt/summer-cycle | https://github.com/StarKnightt/summer-cycle | Three.js toon rendering, cinematic camera, painterly finishing, atmospheric lighting and procedural ambience | Reference-only intake under `sources/summer-cycle/`; pinned commit and MIT license recorded; quarantined pending deeper static review |
+
+
+
+## Stickman Video Director — directing workflow reference
+
+| Source | URL | Scope | Initial handling |
+|---|---|---|---|
+| kaomei/stickman-video-director | https://github.com/kaomei/stickman-video-director | Model/Code production modes, storyboarding, style continuity, independent audio timelines, final-output review and YouTube publishing kit | Reference-only intake under `sources/stickman-video-director/`; pinned commit and MIT license recorded; individual third-party media rights not assumed |

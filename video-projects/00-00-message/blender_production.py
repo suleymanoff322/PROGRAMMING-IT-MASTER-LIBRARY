@@ -15,14 +15,25 @@ from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent
 DURATIONS = (5, 6, 8, 11, 9, 6)
-FPS = 15
-WIDTH, HEIGHT = 540, 960
+# Native production presets. The hosted GitHub runner uses "balanced" to keep
+# software rendering practical; use "youtube" on a capable local GPU/CPU for
+# native 1080x1920 output without upscaling.
+QUALITY_PRESETS = {
+    "youtube": {"width": 1080, "height": 1920, "fps": 30, "samples": 64, "crf": 17, "preset": "slow"},
+    "balanced": {"width": 720, "height": 1280, "fps": 24, "samples": 32, "crf": 18, "preset": "medium"},
+    "preview": {"width": 540, "height": 960, "fps": 15, "samples": 12, "crf": 22, "preset": "veryfast"},
+}
+FPS = QUALITY_PRESETS["youtube"]["fps"]
+WIDTH, HEIGHT = QUALITY_PRESETS["youtube"]["width"], QUALITY_PRESETS["youtube"]["height"]
+SAMPLES = QUALITY_PRESETS["youtube"]["samples"]
+CRF = QUALITY_PRESETS["youtube"]["crf"]
+ENCODE_PRESET = QUALITY_PRESETS["youtube"]["preset"]
 TEXT = {
     "en": {
         "warning": "DON'T LOOK\nBEHIND YOU!",
         "room": "I'M IN YOUR ROOM.",
         "never": "I'VE NEVER\nLEFT YOU.",
-        "friend": "CHECK YOUR\nFRIEND'S PHONE.",
+        "friend": "NOW CHECK YOUR\nFRIEND'S PHONE.",
         "unknown": "UNKNOWN",
         "preview": "CAMERA PREVIEW",
         "time": "00:00",
@@ -31,7 +42,7 @@ TEXT = {
         "warning": "SIEH NICHT\nHINTER DICH!",
         "room": "ICH BIN IN DEINEM ZIMMER.",
         "never": "ICH HABE DICH\nNIE VERLASSEN.",
-        "friend": "SCHAU AUF DAS HANDY\nDEINES FREUNDES.",
+        "friend": "SCHAU JETZT AUF DAS HANDY\nDEINES FREUNDES.",
         "unknown": "UNBEKANNT",
         "preview": "KAMERAVORSCHAU",
         "time": "00:00",
@@ -40,17 +51,84 @@ TEXT = {
 
 
 def mat(name, color, metallic=0.0, roughness=0.55, emission=None, strength=0.0):
+    """Create a stylized cel-shaded material with a restrained edge rim.
+
+    EEVEE's Shader to RGB converts diffuse lighting into a stepped three-band
+    ramp. Emissive accents (phone glass, screen lettering and UNKNOWN's eyes)
+    stay on a Principled shader so their glow remains controllable.
+    """
     m = bpy.data.materials.new(name)
     m.diffuse_color = (*color, 1.0)
     m.use_nodes = True
-    bsdf = m.node_tree.nodes.get("Principled BSDF")
-    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
-    bsdf.inputs["Metallic"].default_value = metallic
-    bsdf.inputs["Roughness"].default_value = roughness
+    nodes = m.node_tree.nodes
+    links = m.node_tree.links
+    nodes.clear()
+    output = nodes.new("ShaderNodeOutputMaterial")
+    output.location = (760, 80)
+
     if emission:
-        key = "Emission Color" if "Emission Color" in bsdf.inputs else "Emission"
-        bsdf.inputs[key].default_value = (*emission, 1.0)
-        bsdf.inputs["Emission Strength"].default_value = strength
+        shader = nodes.new("ShaderNodeBsdfPrincipled")
+        shader.location = (470, 80)
+        shader.inputs["Base Color"].default_value = (*color, 1.0)
+        shader.inputs["Metallic"].default_value = metallic
+        shader.inputs["Roughness"].default_value = roughness
+        emission_key = "Emission Color" if "Emission Color" in shader.inputs else "Emission"
+        if emission_key in shader.inputs:
+            shader.inputs[emission_key].default_value = (*emission, 1.0)
+        if "Emission Strength" in shader.inputs:
+            shader.inputs["Emission Strength"].default_value = strength
+        links.new(shader.outputs["BSDF"], output.inputs["Surface"])
+        return m
+
+    diffuse = nodes.new("ShaderNodeBsdfDiffuse")
+    diffuse.location = (-700, 100)
+    diffuse.inputs["Color"].default_value = (*color, 1.0)
+    diffuse.inputs["Roughness"].default_value = 1.0
+
+    shader_to_rgb = nodes.new("ShaderNodeShaderToRGB")
+    shader_to_rgb.location = (-470, 100)
+    links.new(diffuse.outputs["BSDF"], shader_to_rgb.inputs["Shader"])
+
+    bands = nodes.new("ShaderNodeValToRGB")
+    bands.location = (-230, 100)
+    bands.color_ramp.interpolation = "CONSTANT"
+    elements = bands.color_ramp.elements
+    elements[0].position = 0.0
+    elements[0].color = (color[0] * 0.27, color[1] * 0.27, color[2] * 0.27, 1.0)
+    elements[1].position = 0.72
+    elements[1].color = (*color, 1.0)
+    mid = elements.new(0.38)
+    mid.color = (color[0] * 0.62, color[1] * 0.62, color[2] * 0.62, 1.0)
+    links.new(shader_to_rgb.outputs["Color"], bands.inputs["Fac"])
+
+    # Facing-based rim light creates a readable silhouette without flattening
+    # the entire scene or making every object glow.
+    layer = nodes.new("ShaderNodeLayerWeight")
+    layer.location = (-450, -210)
+    rim_ramp = nodes.new("ShaderNodeValToRGB")
+    rim_ramp.location = (-220, -210)
+    rim_ramp.color_ramp.elements[0].position = 0.06
+    rim_ramp.color_ramp.elements[0].color = (1, 1, 1, 1)
+    rim_ramp.color_ramp.elements[1].position = 0.24
+    rim_ramp.color_ramp.elements[1].color = (0, 0, 0, 1)
+    links.new(layer.outputs["Facing"], rim_ramp.inputs["Fac"])
+
+    rim_mix = nodes.new("ShaderNodeMixRGB")
+    rim_mix.location = (30, 90)
+    rim_mix.blend_type = "MIX"
+    rim_mix.inputs["Color2"].default_value = (
+        min(1.0, color[0] * 1.45 + 0.10),
+        min(1.0, color[1] * 1.45 + 0.15),
+        min(1.0, color[2] * 1.45 + 0.22),
+        1.0,
+    )
+    links.new(rim_ramp.outputs["Color"], rim_mix.inputs["Fac"])
+    links.new(bands.outputs["Color"], rim_mix.inputs["Color1"])
+
+    emission_shader = nodes.new("ShaderNodeEmission")
+    emission_shader.location = (470, 80)
+    links.new(rim_mix.outputs["Color"], emission_shader.inputs["Color"])
+    links.new(emission_shader.outputs["Emission"], output.inputs["Surface"])
     return m
 
 
@@ -162,7 +240,19 @@ def setup_scene():
     except TypeError:
         scene.render.engine = "BLENDER_EEVEE"
     if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
-        scene.eevee.taa_render_samples = 16
+        scene.eevee.taa_render_samples = SAMPLES
+    # Keep soft contact and ambient shading when supported by the installed
+    # Blender EEVEE version; property names differ between major releases.
+    if hasattr(scene, "eevee"):
+        for prop, value in (("use_gtao", True), ("gtao_distance", 3.0), ("gtao_factor", 1.25)):
+            if hasattr(scene.eevee, prop):
+                try:
+                    setattr(scene.eevee, prop, value)
+                except (TypeError, ValueError):
+                    pass
+    scene.render.use_motion_blur = True
+    if hasattr(scene, "render") and hasattr(scene.render, "motion_blur_shutter"):
+        scene.render.motion_blur_shutter = 0.28
     scene.render.resolution_x = WIDTH
     scene.render.resolution_y = HEIGHT
     scene.render.resolution_percentage = 100
@@ -214,10 +304,12 @@ def make_materials():
         "text": mat("Screen text", (0.75, 0.88, 1.0), 0, 0.35, (0.7, 0.86, 1.0), 1.8),
         "skin": mat("Warm skin", (0.62, 0.38, 0.25), 0, 0.78),
         "hair": mat("Alex dark hair", (0.018, 0.024, 0.04), 0, 0.52),
-        "alex": mat("Alex midnight blue hoodie", (0.025, 0.095, 0.22), 0.05, 0.72),
+        "alex": mat("Alex plain white hoodie", (0.78, 0.83, 0.90), 0.0, 0.72),
         "pants": mat("Deep denim", (0.025, 0.045, 0.10), 0.02, 0.8),
         "shoe": mat("White trainers", (0.78, 0.84, 0.91), 0.08, 0.3),
-        "noah": mat("Noah amber hoodie", (0.72, 0.19, 0.045), 0, 0.7),
+        "noah": mat("Noah red jacket", (0.62, 0.035, 0.06), 0.0, 0.68),
+        "noah_pants": mat("Noah dark trousers", (0.035, 0.042, 0.065), 0.02, 0.78),
+        "noah_shoe": mat("Noah black sneakers", (0.008, 0.010, 0.016), 0.02, 0.32),
         "blond": mat("Noah golden hair", (0.70, 0.42, 0.09), 0.05, 0.45),
         "unknown": mat("Unknown matte shadow", (0.004, 0.006, 0.012), 0, 0.95),
         "eye": mat("Eye whites", (0.82, 0.88, 0.96), 0, 0.25),
@@ -278,7 +370,8 @@ def character(m, name, loc, hoodie, hair, unknown=False):
     cube(name+" hoodie hem", (0, -0.005, 0.88), (0.90, 0.54, 0.15), clothing, 0.045, root)
     cube(name+" hood collar", (0, -0.02, 1.78), (0.50, 0.48, 0.22), clothing, 0.08, root)
     head_pivot = empty(name+" head pivot", (0, 0, 1.88), root)
-    sphere(name+" head", (0, 0, 0.34), (0.38, 0.34, 0.40), skin, head_pivot)
+    # A gently bevelled cube keeps the character unmistakably Roblox-shaped.
+    cube(name+" square head", (0, 0, 0.34), (0.76, 0.68, 0.80), skin, 0.075, head_pivot)
     # Layered angular hair silhouette.
     cube(name+" hair cap", (0, 0.005, 0.66), (0.79, 0.69, 0.22), hairmat, 0.09, head_pivot)
     cube(name+" fringe", (-0.17, -0.25, 0.56), (0.34, 0.19, 0.23), hairmat, 0.07, head_pivot)
@@ -291,7 +384,8 @@ def character(m, name, loc, hoodie, hair, unknown=False):
         sphere(name+" pupil", (ex, -0.352, 0.37), (0.036, 0.022, 0.053), pupil_mat, head_pivot)
         brow = cube(name+" eyebrow", (ex, -0.323, 0.50), (0.17, 0.045, 0.045), hairmat, 0.018, head_pivot)
         brow.rotation_euler[1] = -0.12 if ex < 0 else 0.12
-    mouth = cube(name+" mouth", (0, -0.342, 0.16), (0.17, 0.035, 0.045), m["red"] if unknown else m["mouth"], 0.015, head_pivot)
+    # UNKNOWN has exactly two red eye lights and no visible mouth.
+    mouth = cube(name+" mouth", (0, -0.342, 0.16), (0.17, 0.035, 0.045), m["unknown"] if unknown else m["mouth"], 0.015, head_pivot)
     # Drawstrings and pocket details for a more finished animated-film model.
     for sx in (-0.12, 0.12):
         sphere(name+" drawstring tip", (sx, -0.275, 1.49), (0.025, 0.025, 0.16), m["text"] if not unknown else clothing, root)
@@ -303,8 +397,10 @@ def character(m, name, loc, hoodie, hair, unknown=False):
         sphere(name+" hand", (0, -0.015, -0.75), (0.14, 0.15, 0.15), skin, ap)
         arm_pivots.append(ap)
         lp = empty(name+" leg pivot", (side*0.23, 0, 0.86), root)
-        cube(name+" trouser leg", (0, 0, -0.34), (0.31, 0.39, 0.72), m["unknown"] if unknown else m["pants"], 0.065, lp)
-        cube(name+" trainer", (0, -0.11, -0.76), (0.35, 0.58, 0.22), m["unknown"] if unknown else m["shoe"], 0.055, lp)
+        pants_material = m["unknown"] if unknown else (m["noah_pants"] if name.lower() == "noah" else m["pants"])
+        shoe_material = m["unknown"] if unknown else (m["noah_shoe"] if name.lower() == "noah" else m["shoe"])
+        cube(name+" trouser leg", (0, 0, -0.34), (0.31, 0.39, 0.72), pants_material, 0.065, lp)
+        cube(name+" trainer", (0, -0.11, -0.76), (0.35, 0.58, 0.22), shoe_material, 0.055, lp)
         leg_pivots.append(lp)
     return {"root": root, "head": head_pivot, "mouth": mouth, "arms": arm_pivots, "legs": leg_pivots}
 
@@ -400,7 +496,8 @@ def build_one_scene(locale, index, duration, out_dir):
         alex = character(m, "Alex", (-0.85, -0.35, 0), "alex", "hair")
         unknown = character(m, "Unknown", (0.9, 2.35, 0), "unknown", "unknown", True)
         phone(m, words["preview"], (1.1, -0.95, 1.45), 1.0)
-        animate_person(alex, start, end, talk=False)
+        # Alex speaks during the phone-camera reveal; preserve a visible mouth beat.
+        animate_person(alex, start, end, talk=True)
         animate_person(unknown, start, end, talk=False)
         unknown["root"].location.x = 1.55
         key(unknown["root"], start)
@@ -410,7 +507,8 @@ def build_one_scene(locale, index, duration, out_dir):
                      (0.25, -4.8, 2.0), (0.0, 0.3, 1.3), start, end, 50)
     elif index == 4:
         alex = character(m, "Alex", (0, 2.4, 0), "alex", "hair")
-        animate_person(alex, start, end, walk=True)
+        # Alex is running while shouting; keep the mouth animation active.
+        animate_person(alex, start, end, walk=True, talk=True)
         alex["root"].location.y = 2.7
         key(alex["root"], start)
         alex["root"].location.y = -1.8
@@ -420,7 +518,8 @@ def build_one_scene(locale, index, duration, out_dir):
     elif index == 5:
         unknown = character(m, "Unknown", (0, 2.45, 0), "unknown", "unknown", True)
         phone(m, words["never"], (0.0, -0.95, 0.58), 0.92)
-        animate_person(unknown, start, end, talk=True)
+        # UNKNOWN's line is a phone-transmitted whisper, not visible lip-sync.
+        animate_person(unknown, start, end, talk=False)
         unknown["root"].location.y = 3.1
         key(unknown["root"], start)
         unknown["root"].location.y = 2.05
@@ -428,11 +527,13 @@ def build_one_scene(locale, index, duration, out_dir):
         camera_setup((3.0, -7.2, 2.05), (0, 1.45, 1.25),
                      (1.15, -5.4, 1.9), (0, 1.55, 1.35), start, end, 48)
     else:
-        noah = character(m, "Noah", (-0.65, 0.05, 0), "noah", "blond")
+        # Part 1 keeps Noah physically off-screen. Only his canonical red
+        # jacket sleeve and hand enter the close-up beside the phone.
+        cube("Noah red jacket sleeve", (2.15, -0.28, 1.10), (1.05, 0.42, 0.40), m["noah"], 0.12)
+        sphere("Noah hand beside phone", (1.62, -0.43, 1.18), (0.22, 0.16, 0.13), m["skin"])
         phone(m, words["friend"], (1.45, -0.3, 1.38), 0.9)
-        animate_person(noah, start, end, talk=True)
-        camera_setup((3.4, -6.8, 2.5), (0.0, 0.0, 1.35),
-                     (2.4, -5.5, 2.2), (0.05, 0.0, 1.35), start, end, 43)
+        camera_setup((3.4, -6.8, 2.5), (1.15, -0.05, 1.30),
+                     (2.4, -5.5, 2.2), (1.35, -0.05, 1.30), start, end, 58)
 
     light_scene(m, index)
     if index in (1, 2, 6):
@@ -457,9 +558,12 @@ def build_one_scene(locale, index, duration, out_dir):
     cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-framerate", str(FPS), "-i", str(frames_dir / "frame_%04d.png"),
-        "-vf", "scale=720:1280:flags=lanczos,format=yuv420p",
-        "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
-        "-r", "24", str(clip),
+        "-vf", "format=yuv420p",
+        "-an", "-c:v", "libx264", "-preset", ENCODE_PRESET, "-crf", str(CRF),
+        "-profile:v", "high", "-pix_fmt", "yuv420p",
+        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+        "-g", str(FPS * 2), "-keyint_min", str(FPS * 2), "-sc_threshold", "0", "-bf", "2",
+        "-r", str(FPS), "-movflags", "+faststart", str(clip),
     ]
     subprocess.run(cmd, check=True)
     for p in frames_dir.glob("*.png"):
@@ -469,9 +573,19 @@ def build_one_scene(locale, index, duration, out_dir):
 
 
 def main():
+    global FPS, WIDTH, HEIGHT, SAMPLES, CRF, ENCODE_PRESET
     parser = argparse.ArgumentParser()
     parser.add_argument("--locale", choices=("en", "de", "both"), default="both")
+    parser.add_argument("--quality", choices=tuple(QUALITY_PRESETS), default="youtube",
+                        help="youtube=1080p30, balanced=720p24, preview=540p15")
     args, _ = parser.parse_known_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
+    preset = QUALITY_PRESETS[args.quality]
+    WIDTH, HEIGHT = preset["width"], preset["height"]
+    FPS = preset["fps"]
+    SAMPLES = preset["samples"]
+    CRF = preset["crf"]
+    ENCODE_PRESET = preset["preset"]
+    print(f"Render preset: {args.quality} — {WIDTH}x{HEIGHT} @ {FPS} fps, {SAMPLES} samples", flush=True)
     locales = ("en", "de") if args.locale == "both" else (args.locale,)
     root_scenes = ROOT / "assets" / "scenes"
     for locale in locales:

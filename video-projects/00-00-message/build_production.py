@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build a bilingual Roblox-inspired 2.5D short with neural dialogue and cinematic motion.
+"""Build dialogue and audio stems for the bilingual Roblox cinematic short.
 
-Creates six gently moving scene clips per language, natural neural EN/DE dialogue,
-a layered suspense bed, and notification SFX for the FFmpeg renderer.
+Creates separate EN/DE neural voices plus procedural score, ambience and SFX.
+The Pillow scene builder is retained only as a legacy fallback; Blender EEVEE
+is the primary visual renderer for the project.
 """
 from __future__ import annotations
 
@@ -32,7 +33,7 @@ MESSAGES = {
         "warning": "SIEH NICHT\nHINTER DICH!",
         "room": "ICH BIN IN DEINEM ZIMMER.",
         "never": "ICH HABE DICH\nNIE VERLASSEN.",
-        "friend": "SCHAU AUF DAS HANDY\nDEINES FREUNDES.",
+        "friend": "SCHAU JETZT AUF DAS HANDY\nDEINES FREUNDES.",
     },
 }
 DIALOGUE = {
@@ -239,7 +240,10 @@ def make_scene(index: int, locale: str, phase: float = 0.0) -> Image.Image:
         d.rounded_rectangle((40,1080,680,1160),radius=20,fill=(3,7,16,170))
         centered(d,(360,1120),"YOU ARE NOT ALONE.",font(21,True),(163,187,218,220))
     else:
-        avatar(im,70+int(7*math.sin(phase*math.tau)),550,0.95,"red","blond",motion=phase)
+        # Noah remains off-screen in Part 1; only his red jacket sleeve and
+        # hand enter the phone close-up, matching the storyboard reference.
+        d.rounded_rectangle((20, 850, 330, 1010), radius=48, fill=(155, 30, 43, 255), outline=(4, 8, 17, 255), width=4)
+        d.rounded_rectangle((285, 825, 390, 900), radius=24, fill=(195, 150, 116, 255), outline=(4, 8, 17, 255), width=3)
         phone(im,390,420+int(6*math.sin(phase*math.tau)),260,600,msg["friend"])
         glow(im,(365,360,680,1010),(185,28,40),75,95)
         d.rectangle((0,1120,W,H),fill=(3,6,14,150))
@@ -358,38 +362,143 @@ def build_dialogue(locale: str) -> None:
 
 
 def build_music_and_sfx() -> None:
-    audio_dir=ROOT/"assets"/"audio"
-    audio_dir.mkdir(parents=True,exist_ok=True)
-    music=audio_dir/"music.wav"
-    run([
-        "ffmpeg","-y","-hide_banner","-loglevel","error",
-        "-f","lavfi","-i","sine=frequency=42:sample_rate=48000:duration=45",
-        "-f","lavfi","-i","sine=frequency=57:sample_rate=48000:duration=45",
-        "-f","lavfi","-i","sine=frequency=86:sample_rate=48000:duration=45",
-        "-f","lavfi","-i","anoisesrc=color=pink:sample_rate=48000:duration=45",
-        "-filter_complex",
-        "[0:a]volume=0.20,tremolo=f=0.10:d=0.30[a];"
-        "[1:a]volume=0.11,tremolo=f=0.12:d=0.22[b];"
-        "[2:a]volume=0.045,tremolo=f=0.10:d=0.38[c];"
-        "[3:a]highpass=f=350,lowpass=f=1800,volume=0.004,tremolo=f=0.10:d=0.60[d];"
-        "[a][b][c][d]amix=inputs=4:duration=longest,lowpass=f=420,"
-        "afade=t=in:st=0:d=2,afade=t=out:st=41:d=4,volume=0.48[out]",
-        "-map","[out]","-t","45","-c:a","pcm_s16le",str(music)
-    ])
-    # Short, soft notification pings at story beats; not loud jump-scares.
-    ping_times=(350,5100,30500,39800,40700)
-    args=["ffmpeg","-y","-hide_banner","-loglevel","error","-f","lavfi","-t","45","-i","anullsrc=r=48000:cl=stereo"]
-    for frequency in (880,1040,880,1040,880):
-        args += ["-f","lavfi","-i",f"sine=frequency={frequency}:sample_rate=48000:duration=0.16"]
-    filters=[]
-    labels=[]
-    for i,delay in enumerate(ping_times,start=1):
-        label=f"p{i}"
-        filters.append(f"[{i}:a]afade=t=out:st=0.08:d=0.08,volume=0.18,aresample=48000,aformat=channel_layouts=stereo,adelay={delay}|{delay}[{label}]")
+    """Create an original layered suspense bed and timed procedural SFX stems."""
+    audio_dir = ROOT / "assets" / "audio"
+    audio_dir.mkdir(parents=True, exist_ok=True)
+
+    # A restrained D-minor-inspired pad made entirely from generated tones:
+    # low drone, harmonic layers, slow modulation and filtered air texture.
+    music_sources = [
+        "sine=frequency=55:sample_rate=48000:duration=45",
+        "sine=frequency=73.42:sample_rate=48000:duration=45",
+        "sine=frequency=110:sample_rate=48000:duration=45",
+        "sine=frequency=146.83:sample_rate=48000:duration=45",
+        "sine=frequency=174.61:sample_rate=48000:duration=45",
+        "sine=frequency=220:sample_rate=48000:duration=45",
+        "anoisesrc=color=pink:sample_rate=48000:duration=45",
+    ]
+    music_args = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+    for source in music_sources:
+        music_args += ["-f", "lavfi", "-i", source]
+    music_filter = [
+        "[0:a]lowpass=f=95,volume=0.26,tremolo=f=0.10:d=0.42[bass]",
+        "[1:a]lowpass=f=180,volume=0.13,tremolo=f=0.12:d=0.36[sub]",
+        "[2:a]lowpass=f=330,volume=0.075,tremolo=f=0.11:d=0.32[lowpad]",
+        "[3:a]lowpass=f=620,volume=0.045,tremolo=f=0.10:d=0.44[midpad]",
+        "[4:a]lowpass=f=1000,volume=0.026,tremolo=f=0.13:d=0.28[upperpad]",
+        "[5:a]lowpass=f=1700,volume=0.012,tremolo=f=0.10:d=0.50[shimmer]",
+        "[6:a]highpass=f=420,lowpass=f=2600,volume=0.003,tremolo=f=0.10:d=0.55[air]",
+        "[bass][sub][lowpad][midpad][upperpad][shimmer][air]"
+        "amix=inputs=7:duration=longest:normalize=0,"
+        "lowpass=f=2400,aecho=0.8:0.12:85:0.06,"
+        "afade=t=in:st=0:d=2,afade=t=out:st=41:d=4,volume=0.68,"
+        "alimiter=limit=0.80[out]"
+    ]
+    music_args += [
+        "-filter_complex", ";".join(music_filter),
+        "-map", "[out]", "-t", "45", "-ar", "48000", "-ac", "2",
+        "-c:a", "pcm_s16le", str(audio_dir / "music.wav")
+    ]
+    run(music_args)
+
+    # Every effect is synthesized locally; there are no bundled third-party
+    # recordings. The final renderer ducks this SFX stem below active dialogue.
+    events = [
+        # Notification pings at the authored message beats.
+        (350, "sine=frequency=880:sample_rate=48000:duration=0.16",
+         "afade=t=out:st=0.08:d=0.08,volume=0.18"),
+        (5100, "sine=frequency=1040:sample_rate=48000:duration=0.16",
+         "afade=t=out:st=0.08:d=0.08,volume=0.16"),
+        (30500, "sine=frequency=880:sample_rate=48000:duration=0.16",
+         "afade=t=out:st=0.08:d=0.08,volume=0.14"),
+        (39800, "sine=frequency=1040:sample_rate=48000:duration=0.16",
+         "afade=t=out:st=0.08:d=0.08,volume=0.16"),
+        (40700, "sine=frequency=880:sample_rate=48000:duration=0.16",
+         "afade=t=out:st=0.08:d=0.08,volume=0.14"),
+
+        # Eight soft impacts create a readable hallway running rhythm.
+        (21000, "sine=frequency=72:sample_rate=48000:duration=0.13",
+         "lowpass=f=150,afade=t=out:st=0.025:d=0.105,volume=0.28"),
+        (21600, "sine=frequency=78:sample_rate=48000:duration=0.13",
+         "lowpass=f=160,afade=t=out:st=0.025:d=0.105,volume=0.25"),
+        (22200, "sine=frequency=72:sample_rate=48000:duration=0.13",
+         "lowpass=f=150,afade=t=out:st=0.025:d=0.105,volume=0.28"),
+        (22800, "sine=frequency=78:sample_rate=48000:duration=0.13",
+         "lowpass=f=160,afade=t=out:st=0.025:d=0.105,volume=0.25"),
+        (23400, "sine=frequency=72:sample_rate=48000:duration=0.13",
+         "lowpass=f=150,afade=t=out:st=0.025:d=0.105,volume=0.28"),
+        (24000, "sine=frequency=78:sample_rate=48000:duration=0.13",
+         "lowpass=f=160,afade=t=out:st=0.025:d=0.105,volume=0.25"),
+        (24600, "sine=frequency=72:sample_rate=48000:duration=0.13",
+         "lowpass=f=150,afade=t=out:st=0.025:d=0.105,volume=0.28"),
+        (25200, "sine=frequency=78:sample_rate=48000:duration=0.13",
+         "lowpass=f=160,afade=t=out:st=0.025:d=0.105,volume=0.25"),
+
+        # Lighting clicks, phone vibration, a low reveal impact and a short
+        # digital-glitch burst. Their levels are intentionally restrained.
+        (19000, "sine=frequency=1800:sample_rate=48000:duration=0.055",
+         "highpass=f=900,afade=t=out:st=0.008:d=0.047,volume=0.12"),
+        (22000, "sine=frequency=1550:sample_rate=48000:duration=0.055",
+         "highpass=f=800,afade=t=out:st=0.008:d=0.047,volume=0.11"),
+        (26000, "sine=frequency=1350:sample_rate=48000:duration=0.055",
+         "highpass=f=750,afade=t=out:st=0.008:d=0.047,volume=0.10"),
+        (30000, "sine=frequency=82:sample_rate=48000:duration=0.65",
+         "bandpass=f=90:w=55,tremolo=f=18:d=0.72,afade=t=out:st=0.30:d=0.35,volume=0.20"),
+        (30000, "sine=frequency=48:sample_rate=48000:duration=0.9",
+         "lowpass=f=85,afade=t=out:st=0.18:d=0.72,volume=0.24"),
+        (11200, "anoisesrc=color=white:sample_rate=48000:duration=0.32",
+         "highpass=f=700,lowpass=f=5200,afade=t=in:st=0:d=0.04,afade=t=out:st=0.10:d=0.22,volume=0.055"),
+    ]
+
+    sfx_args = [
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-f", "lavfi", "-t", "45", "-i", "anullsrc=r=48000:cl=stereo",
+    ]
+    filters = []
+    labels = []
+    for index, (delay_ms, source, effect_filter) in enumerate(events, start=1):
+        sfx_args += ["-f", "lavfi", "-i", source]
+        label = f"s{index}"
+        filters.append(
+            f"[{index}:a]{effect_filter},aresample=48000,"
+            f"aformat=channel_layouts=stereo,adelay={delay_ms}|{delay_ms}[{label}]"
+        )
         labels.append(f"[{label}]")
-    filters.append("[0:a]"+"".join(labels)+"amix=inputs=6:duration=first:normalize=0[out]")
-    args += ["-filter_complex",";".join(filters),"-map","[out]","-t","45","-c:a","pcm_s16le",str(audio_dir/"sfx.wav")]
-    run(args)
+    filters.append(
+        "[0:a]" + "".join(labels)
+        + f"amix=inputs={len(events) + 1}:duration=first:normalize=0,"
+        "alimiter=limit=0.80[out]"
+    )
+    sfx_args += [
+        "-filter_complex", ";".join(filters),
+        "-map", "[out]", "-t", "45", "-ar", "48000", "-ac", "2",
+        "-c:a", "pcm_s16le", str(audio_dir / "sfx.wav")
+    ]
+    run(sfx_args)
+
+    # Build an independent 45-second ambience stem. Bedroom room tone is
+    # crossfaded into a low hallway air/hum bed, then back into a quiet room
+    # tone for Noah's final phone shot. It is mixed and ducked separately.
+    ambience_args = [
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-f", "lavfi", "-i", "anoisesrc=color=pink:sample_rate=48000:duration=45",
+        "-f", "lavfi", "-i", "sine=frequency=58:sample_rate=48000:duration=45",
+    ]
+    ambience_filter = [
+        "[0:a]highpass=f=110,lowpass=f=900,volume=0.012,"
+        "volume='if(lt(t,18),1,if(lt(t,20),(20-t)/2,if(lt(t,38),0,if(lt(t,40),(t-38)/2,1))))':eval=frame[room]",
+        "[1:a]lowpass=f=90,volume=0.006,"
+        "volume='if(lt(t,18),0,if(lt(t,20),(t-18)/2,if(lt(t,38),1,if(lt(t,40),(40-t)/2,0))))':eval=frame[hall]",
+        "[room][hall]amix=inputs=2:duration=longest:normalize=0,"
+        "afade=t=in:st=0:d=1.5,afade=t=out:st=43:d=2,"
+        "alimiter=limit=0.80[out]",
+    ]
+    ambience_args += [
+        "-filter_complex", ";".join(ambience_filter),
+        "-map", "[out]", "-t", "45", "-ar", "48000", "-ac", "2",
+        "-c:a", "pcm_s16le", str(audio_dir / "ambience.wav")
+    ]
+    run(ambience_args)
 
 
 def main() -> None:
@@ -406,7 +515,7 @@ def main() -> None:
         print(f"Building {locale.upper()} dialogue...",flush=True)
         build_dialogue(locale)
     build_music_and_sfx()
-    print("Dialogue, score and SFX assets are ready.",flush=True)
+    print("Dialogue, score, ambience and SFX assets are ready.",flush=True)
 
 
 if __name__=="__main__":

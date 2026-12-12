@@ -8,11 +8,11 @@
 | Zeit | Bild / Kamera | Gesprochener Dialog | Nachricht auf dem Handy / Text | Ton |
 |---|---|---|---|---|
 | 00:00–00:05 | Extreme Nahaufnahme: Das Handy auf Alex' Schreibtisch leuchtet auf. Die Uhr zeigt 00:00. Langsame Kamerafahrt. | — | **SIEH NICHT HINTER DICH!** | Scharfer Nachrichtenton, tiefer Spannungseffekt. |
-| 00:05–00:11 | Halbnahe Einstellung. Alex liest die Nachricht und schaut zur dunklen Schlafzimmertür. | **Alex:** „Wer ist das? Noah, bist du das?“ | **Ich bin in deinem Zimmer.** | Leise Raumgeräusche, zweite Benachrichtigung. |
+| 00:05–00:11 | Halbnahe Einstellung. Alex liest die Nachricht und schaut zur dunklen Schlafzimmertür. | **Alex:** „Wer ist das? Noah... bist du das?“ | **Ich bin in deinem Zimmer.** | Leise Raumgeräusche, zweite Benachrichtigung. |
 | 00:11–00:19 | Über Alex' Schulter. In der Handykamera steht UNKNOWN direkt hinter ihm. | **Alex (flüsternd):** „Das ... kann nicht sein.“ | — | Ansteigender Klangteppich, dezenter digitaler Glitch. |
 | 00:19–00:30 | Alex dreht sich um: Das Zimmer ist leer. Er weicht in den Flur zurück und rennt los, während die Lichter hinter ihm ausgehen. | **Alex:** „Hier ist niemand!“ | — | Schnelle Schritte, elektrisches Summen, klickende Lichter, steigender Puls. |
-| 00:30–00:39 | Das Handy vibriert. Im dunklen Display spiegelt sich eine undeutliche Gestalt. | — | **Ich habe dich nie verlassen.** | Tiefer Akzent, Vibration, danach fast Stille. |
-| 00:39–00:45 | Harter Schnitt auf Noahs Handy in einem anderen dunklen Zimmer. Die Nachricht erscheint; dann Schnitt auf Schwarz. | — | **Schau jetzt auf das Handy deines Freundes.** | Zwei Benachrichtigungstöne, abrupte Stille. |
+| 00:30–00:39 | Das Handy vibriert. Im dunklen Display spiegelt sich eine undeutliche Gestalt. | **UNKNOWN (flüstert):** „Ich habe dich nie verlassen.“ | **Ich habe dich nie verlassen.** | Tiefer Akzent, Vibration, danach fast Stille. |
+| 00:39–00:45 | Harter Schnitt auf Noahs Handy in einem anderen dunklen Zimmer. Die Nachricht erscheint; dann Schnitt auf Schwarz. | **Noah:** „Alex...? Ich bekomme dieselbe Nachricht.“ | **Schau jetzt auf das Handy deines Freundes.** | Zwei Benachrichtigungstöne, abrupte Stille. |
 
 ## Spiel und Timing
 - Alle gesprochenen Zeilen kurz und natürlich halten; nach jeder Zeile eine kurze Pause lassen.
@@ -25,3 +25,5 @@
 1. Wer ist das? Noah, bist du das?
 2. Das ... kann nicht sein.
 3. Hier ist niemand!
+4. UNKNOWN (flüstert): Ich habe dich nie verlassen.
+5. Noah: Alex...? Ich bekomme dieselbe Nachricht.

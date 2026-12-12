@@ -1,0 +1,25 @@
+name: stickman-video-director
+title: Stickman Video Director production workflow reference
+category: sources/media-production
+description: External director-led video production reference covering Model Engine and Code Engine workflows, style-specific art direction, character and shot continuity, audio timelines, actual-output review, targeted repairs and publishing assets.
+source_type: external
+source_url: https://github.com/kaomei/stickman-video-director
+source_commit: 638c095e301c4836c9d498816b77746dee65510e
+source_path: skills/directing-stickman-videos/SKILL.md
+license: MIT
+reviewed_at: 2026-12-11
+review_status: quarantined
+risk_level: medium
+reviewed_by: repository intake
+execution_required_for_review: false
+tags:
+  - video-directing
+  - youtube
+  - shorts
+  - model-engine
+  - code-engine
+  - storyboard
+  - character-continuity
+  - audio-post-production
+  - quality-control
+  - publishing-kit

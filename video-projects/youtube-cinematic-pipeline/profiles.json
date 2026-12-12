@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "source": "YouTube Help — recommended upload encoding settings",
+  "source_url": "https://support.google.com/youtube/answer/1722171",
+  "frame_rate_policy": "preserve_source",
+  "profiles": {
+    "shorts": {
+      "description": "Vertical YouTube Shorts master",
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "video_codec": "h264",
+      "video_profile": "High",
+      "pixel_format": "yuv420p",
+      "color_space": "bt709",
+      "standard_fps": [
+        24,
+        25,
+        30
+      ],
+      "high_fps": [
+        48,
+        50,
+        60
+      ],
+      "recommended_video_bitrate_mbps": {
+        "standard_fps": 8,
+        "high_fps": 12
+      },
+      "audio_codec": "aac",
+      "audio_profile": "LC",
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "recommended_audio_bitrate_kbps": 384,
+      "fast_start": true,
+      "allowed_frame_rates": [
+        24,
+        25,
+        30,
+        48,
+        50,
+        60
+      ]
+    },
+    "standard": {
+      "description": "Landscape YouTube master",
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "16:9",
+      "video_codec": "h264",
+      "video_profile": "High",
+      "pixel_format": "yuv420p",
+      "color_space": "bt709",
+      "standard_fps": [
+        24,
+        25,
+        30
+      ],
+      "high_fps": [
+        48,
+        50,
+        60
+      ],
+      "recommended_video_bitrate_mbps": {
+        "standard_fps": 8,
+        "high_fps": 12
+      },
+      "audio_codec": "aac",
+      "audio_profile": "LC",
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "recommended_audio_bitrate_kbps": 384,
+      "fast_start": true,
+      "allowed_frame_rates": [
+        24,
+        25,
+        30,
+        48,
+        50,
+        60
+      ]
+    },
+    "4k": {
+      "description": "Landscape 4K YouTube master",
+      "width": 3840,
+      "height": 2160,
+      "aspect_ratio": "16:9",
+      "video_codec": "h264",
+      "video_profile": "High",
+      "pixel_format": "yuv420p",
+      "color_space": "bt709",
+      "standard_fps": [
+        24,
+        25,
+        30
+      ],
+      "high_fps": [
+        48,
+        50,
+        60
+      ],
+      "recommended_video_bitrate_mbps": {
+        "standard_fps": 35,
+        "high_fps": 53
+      },
+      "audio_codec": "aac",
+      "audio_profile": "LC",
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "recommended_audio_bitrate_kbps": 384,
+      "fast_start": true,
+      "allowed_frame_rates": [
+        24,
+        25,
+        30,
+        48,
+        50,
+        60
+      ]
+    },
+    "preview": {
+      "description": "Internal review proxy only; not a YouTube upload master",
+      "width": 540,
+      "height": 960,
+      "aspect_ratio": "9:16",
+      "video_codec": "h264",
+      "video_profile": "High",
+      "pixel_format": "yuv420p",
+      "color_space": "bt709",
+      "allowed_frame_rates": [
+        15
+      ],
+      "recommended_video_bitrate_mbps": {
+        "standard_fps": 3,
+        "high_fps": 3
+      },
+      "audio_codec": "aac",
+      "audio_profile": "LC",
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "recommended_audio_bitrate_kbps": 192,
+      "fast_start": true,
+      "standard_fps": [
+        15
+      ],
+      "high_fps": []
+    }
+  }
+}
