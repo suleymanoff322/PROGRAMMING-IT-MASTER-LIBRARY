@@ -517,7 +517,8 @@ def build_one_scene(locale, index, duration, out_dir):
     elif index == 5:
         unknown = character(m, "Unknown", (0, 2.45, 0), "unknown", "unknown", True)
         phone(m, words["never"], (0.0, -0.95, 0.58), 0.92)
-        animate_person(unknown, start, end, talk=True)
+        # UNKNOWN's line is a phone-transmitted whisper, not visible lip-sync.
+        animate_person(unknown, start, end, talk=False)
         unknown["root"].location.y = 3.1
         key(unknown["root"], start)
         unknown["root"].location.y = 2.05
