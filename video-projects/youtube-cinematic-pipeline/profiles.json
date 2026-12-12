@@ -13,8 +13,16 @@
       "video_profile": "High",
       "pixel_format": "yuv420p",
       "color_space": "bt709",
-      "standard_fps": [24, 25, 30],
-      "high_fps": [48, 50, 60],
+      "standard_fps": [
+        24,
+        25,
+        30
+      ],
+      "high_fps": [
+        48,
+        50,
+        60
+      ],
       "recommended_video_bitrate_mbps": {
         "standard_fps": 8,
         "high_fps": 12
@@ -35,8 +43,16 @@
       "video_profile": "High",
       "pixel_format": "yuv420p",
       "color_space": "bt709",
-      "standard_fps": [24, 25, 30],
-      "high_fps": [48, 50, 60],
+      "standard_fps": [
+        24,
+        25,
+        30
+      ],
+      "high_fps": [
+        48,
+        50,
+        60
+      ],
       "recommended_video_bitrate_mbps": {
         "standard_fps": 8,
         "high_fps": 12
@@ -57,8 +73,16 @@
       "video_profile": "High",
       "pixel_format": "yuv420p",
       "color_space": "bt709",
-      "standard_fps": [24, 25, 30],
-      "high_fps": [48, 50, 60],
+      "standard_fps": [
+        24,
+        25,
+        30
+      ],
+      "high_fps": [
+        48,
+        50,
+        60
+      ],
       "recommended_video_bitrate_mbps": {
         "standard_fps": 35,
         "high_fps": 53
@@ -68,6 +92,29 @@
       "audio_sample_rate": 48000,
       "audio_channels": 2,
       "recommended_audio_bitrate_kbps": 384,
+      "fast_start": true
+    },
+    "preview": {
+      "description": "Internal review proxy only; not a YouTube upload master",
+      "width": 540,
+      "height": 960,
+      "aspect_ratio": "9:16",
+      "video_codec": "h264",
+      "video_profile": "High",
+      "pixel_format": "yuv420p",
+      "color_space": "bt709",
+      "allowed_frame_rates": [
+        15
+      ],
+      "recommended_video_bitrate_mbps": {
+        "standard_fps": 3,
+        "high_fps": 3
+      },
+      "audio_codec": "aac",
+      "audio_profile": "LC",
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "recommended_audio_bitrate_kbps": 192,
       "fast_start": true
     }
   }
