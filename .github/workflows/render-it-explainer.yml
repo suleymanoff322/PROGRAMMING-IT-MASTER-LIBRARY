@@ -84,7 +84,7 @@ jobs:
                      if not (folder / scene["visual_asset"]).is_file()]
           ready = not missing
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"ready={str(ready).lower()}\\n")
+              output.write(f"ready={str(ready).lower()}\n")
           if missing:
               print("Configuration is valid. Add these scene visuals before rendering:")
               for item in missing:
