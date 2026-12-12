@@ -32,7 +32,15 @@
       "audio_sample_rate": 48000,
       "audio_channels": 2,
       "recommended_audio_bitrate_kbps": 384,
-      "fast_start": true
+      "fast_start": true,
+      "allowed_frame_rates": [
+        24,
+        25,
+        30,
+        48,
+        50,
+        60
+      ]
     },
     "standard": {
       "description": "Landscape YouTube master",
@@ -62,7 +70,15 @@
       "audio_sample_rate": 48000,
       "audio_channels": 2,
       "recommended_audio_bitrate_kbps": 384,
-      "fast_start": true
+      "fast_start": true,
+      "allowed_frame_rates": [
+        24,
+        25,
+        30,
+        48,
+        50,
+        60
+      ]
     },
     "4k": {
       "description": "Landscape 4K YouTube master",
@@ -92,7 +108,15 @@
       "audio_sample_rate": 48000,
       "audio_channels": 2,
       "recommended_audio_bitrate_kbps": 384,
-      "fast_start": true
+      "fast_start": true,
+      "allowed_frame_rates": [
+        24,
+        25,
+        30,
+        48,
+        50,
+        60
+      ]
     },
     "preview": {
       "description": "Internal review proxy only; not a YouTube upload master",
