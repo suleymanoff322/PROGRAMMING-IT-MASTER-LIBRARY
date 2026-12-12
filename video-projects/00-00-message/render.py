@@ -89,13 +89,13 @@ def run_ffmpeg(
         output_width, output_height = 540, 960
         quality_profile = "preview"
         subtitle_font_size, margin_lr, margin_bottom = 26, 65, 140
-        video_preset, video_crf, video_maxrate = "veryfast", "20", "6M"
+        video_preset, video_bitrate, video_maxrate, video_bufsize = "veryfast", "3M", "6M", "12M"
         audio_bitrate = "192k"
     else:
         output_width, output_height = 1080, 1920
         quality_profile = "shorts"
         subtitle_font_size, margin_lr, margin_bottom = 46, 130, 280
-        video_preset, video_crf, video_maxrate = "slow", "17", "18M"
+        video_preset, video_bitrate, video_maxrate, video_bufsize = "slow", "8M", "12M", "24M"
         audio_bitrate = "384k"
 
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -215,8 +215,8 @@ def run_ffmpeg(
         "-map", "[vout]", "-map", "[aout]",
         "-t", str(RUNTIME),
         "-c:v", "libx264", "-preset", video_preset, "-tune", "animation",
-        "-crf", video_crf, "-maxrate", video_maxrate,
-        "-bufsize", "12M" if quality_profile == "preview" else "36M",
+        "-b:v", video_bitrate, "-maxrate", video_maxrate,
+        "-bufsize", video_bufsize,
         "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", fps_text,
         "-g", str(gop), "-keyint_min", str(gop), "-sc_threshold", "0", "-bf", "2",
         "-flags", "+cgop",
