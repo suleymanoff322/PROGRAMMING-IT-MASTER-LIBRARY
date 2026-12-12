@@ -107,6 +107,14 @@ def main() -> None:
     build_script = ROOT / "build_production.py"
     dialogue = load_assignment(build_script, "DIALOGUE")
     voices = load_assignment(build_script, "VOICES")
+    phone_messages = load_assignment(build_script, "MESSAGES")
+    blender_text = load_assignment(ROOT / "blender_production.py", "TEXT")
+    message_keys = {
+        "warning": "warning",
+        "second_message": "room",
+        "never_left": "never",
+        "friend_phone": "friend",
+    }
     blender_durations = load_assignment(ROOT / "blender_production.py", "DURATIONS")
     pillow_durations = load_assignment(build_script, "DURATIONS")
     expected_scene_durations = [scene["duration"] for scene in scenes]
@@ -165,6 +173,23 @@ def main() -> None:
                 f"do not match dialogue captions {locale_dialogue_ids}"
             )
 
+        # Check every visible phone message against both the Pillow fallback
+        # and the primary Blender renderer. Case is ignored; punctuation and
+        # wording must still match the localized captions.
+        for cue in cues:
+            if cue["type"] != "phone_message":
+                continue
+            key = message_keys.get(cue["id"])
+            if key is None:
+                raise SystemExit(f"{locale}: unknown phone-message cue {cue['id']}")
+            expected_text = normalize_text(phone_messages[locale][key].replace("\\n", " "))
+            blender_value = normalize_text(blender_text[locale][key].replace("\\n", " "))
+            caption_value = normalize_text(cue["text"])
+            if expected_text.casefold() != caption_value.casefold():
+                raise SystemExit(f"{locale}: phone message {cue['id']} differs from caption text")
+            if blender_value.casefold() != caption_value.casefold():
+                raise SystemExit(f"{locale}: Blender phone message {cue['id']} differs from caption text")
+
         # Check exact words, speaker assignment and planned dialogue start times
         # against the neural voice generator's source data.
         expected_dialogue = []
@@ -199,6 +224,8 @@ def main() -> None:
         for cue in dialogue_cues:
             if cue["speaker"] not in script_text:
                 raise SystemExit(f"{locale}: script does not mention speaker {cue['speaker']}")
+            if cue["text"] not in script_text:
+                raise SystemExit(f"{locale}: script dialogue for {cue['id']} differs from actual TTS text")
         voice_direction = folder / "voice-direction.md"
         if not voice_direction.exists() or not voice_direction.read_text(encoding="utf-8").strip():
             raise SystemExit(f"Missing or empty voice direction: {voice_direction}")
