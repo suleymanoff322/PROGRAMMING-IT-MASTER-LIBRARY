@@ -3,7 +3,7 @@ name: Render IT Explainer Video
 on:
   push:
     paths:
-      - 'IT-Explainer-Video-Studio.zip'
+      - 'it-explainer-studio/**'
       - '.github/workflows/render-it-explainer.yml'
   workflow_dispatch:
     inputs:
@@ -27,9 +27,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Unpack project bundle
-        run: unzip -o IT-Explainer-Video-Studio.zip -d .
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -67,7 +64,8 @@ jobs:
       - name: Validate episode and visual assets
         run: |
           python it-explainer-studio/scripts/validate_episode.py \
-            --episode-dir "${{ steps.episode.outputs.dir }}"
+            --episode-dir "${{ steps.episode.outputs.dir }}" \
+            --voice-config it-explainer-studio/config/voices.json
 
       - name: Render dialogue, subtitles, shots and final MP4
         run: |
