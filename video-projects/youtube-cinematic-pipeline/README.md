@@ -110,3 +110,8 @@ The 00:00 Message project has separate manual workflows:
 3. Only after the preview, script, storyboard and audio plan are approved, run **Actions → Build 00:00 Message — Animated Cartoon Cinematic EN and DE** and set `approve_full_render=true`. If the flag is false, the full-render job is skipped.
 
 The hosted full render uses the balanced 720×1280 / 24 fps Blender preset and conforms it to a 1080×1920 / 24 fps export. It is an upscaled 1080p delivery, not a native 1080p render. For native 1080×1920 / 30 fps, 64-sample scene rendering, run the local `youtube` preset on a capable machine using the commands above.
+
+
+## Implementation scope
+
+The reusable profiles and QC tool cover Shorts, 16:9 and 4K delivery checks, but the current Blender/FFmpeg example renderer in `video-projects/00-00-message/` is a **9:16 Shorts renderer only**. The 16:9 and 4K profiles are upload/QC references; this PR does not claim to implement full landscape or 4K scene rendering. Those exporters require separate framing, composition and render tests.
