@@ -33,7 +33,7 @@ TEXT = {
         "warning": "DON'T LOOK\nBEHIND YOU!",
         "room": "I'M IN YOUR ROOM.",
         "never": "I'VE NEVER\nLEFT YOU.",
-        "friend": "CHECK YOUR\nFRIEND'S PHONE.",
+        "friend": "NOW CHECK YOUR\nFRIEND'S PHONE.",
         "unknown": "UNKNOWN",
         "preview": "CAMERA PREVIEW",
         "time": "00:00",
@@ -304,10 +304,12 @@ def make_materials():
         "text": mat("Screen text", (0.75, 0.88, 1.0), 0, 0.35, (0.7, 0.86, 1.0), 1.8),
         "skin": mat("Warm skin", (0.62, 0.38, 0.25), 0, 0.78),
         "hair": mat("Alex dark hair", (0.018, 0.024, 0.04), 0, 0.52),
-        "alex": mat("Alex midnight blue hoodie", (0.025, 0.095, 0.22), 0.05, 0.72),
+        "alex": mat("Alex plain white hoodie", (0.78, 0.83, 0.90), 0.0, 0.72),
         "pants": mat("Deep denim", (0.025, 0.045, 0.10), 0.02, 0.8),
         "shoe": mat("White trainers", (0.78, 0.84, 0.91), 0.08, 0.3),
-        "noah": mat("Noah amber hoodie", (0.72, 0.19, 0.045), 0, 0.7),
+        "noah": mat("Noah red jacket", (0.62, 0.035, 0.06), 0.0, 0.68),
+        "noah_pants": mat("Noah dark trousers", (0.035, 0.042, 0.065), 0.02, 0.78),
+        "noah_shoe": mat("Noah black sneakers", (0.008, 0.010, 0.016), 0.02, 0.32),
         "blond": mat("Noah golden hair", (0.70, 0.42, 0.09), 0.05, 0.45),
         "unknown": mat("Unknown matte shadow", (0.004, 0.006, 0.012), 0, 0.95),
         "eye": mat("Eye whites", (0.82, 0.88, 0.96), 0, 0.25),
@@ -394,8 +396,10 @@ def character(m, name, loc, hoodie, hair, unknown=False):
         sphere(name+" hand", (0, -0.015, -0.75), (0.14, 0.15, 0.15), skin, ap)
         arm_pivots.append(ap)
         lp = empty(name+" leg pivot", (side*0.23, 0, 0.86), root)
-        cube(name+" trouser leg", (0, 0, -0.34), (0.31, 0.39, 0.72), m["unknown"] if unknown else m["pants"], 0.065, lp)
-        cube(name+" trainer", (0, -0.11, -0.76), (0.35, 0.58, 0.22), m["unknown"] if unknown else m["shoe"], 0.055, lp)
+        pants_material = m["unknown"] if unknown else (m["noah_pants"] if name.lower() == "noah" else m["pants"])
+        shoe_material = m["unknown"] if unknown else (m["noah_shoe"] if name.lower() == "noah" else m["shoe"])
+        cube(name+" trouser leg", (0, 0, -0.34), (0.31, 0.39, 0.72), pants_material, 0.065, lp)
+        cube(name+" trainer", (0, -0.11, -0.76), (0.35, 0.58, 0.22), shoe_material, 0.055, lp)
         leg_pivots.append(lp)
     return {"root": root, "head": head_pivot, "mouth": mouth, "arms": arm_pivots, "legs": leg_pivots}
 
@@ -491,7 +495,8 @@ def build_one_scene(locale, index, duration, out_dir):
         alex = character(m, "Alex", (-0.85, -0.35, 0), "alex", "hair")
         unknown = character(m, "Unknown", (0.9, 2.35, 0), "unknown", "unknown", True)
         phone(m, words["preview"], (1.1, -0.95, 1.45), 1.0)
-        animate_person(alex, start, end, talk=False)
+        # Alex speaks during the phone-camera reveal; preserve a visible mouth beat.
+        animate_person(alex, start, end, talk=True)
         animate_person(unknown, start, end, talk=False)
         unknown["root"].location.x = 1.55
         key(unknown["root"], start)
@@ -501,7 +506,8 @@ def build_one_scene(locale, index, duration, out_dir):
                      (0.25, -4.8, 2.0), (0.0, 0.3, 1.3), start, end, 50)
     elif index == 4:
         alex = character(m, "Alex", (0, 2.4, 0), "alex", "hair")
-        animate_person(alex, start, end, walk=True)
+        # Alex is running while shouting; keep the mouth animation active.
+        animate_person(alex, start, end, walk=True, talk=True)
         alex["root"].location.y = 2.7
         key(alex["root"], start)
         alex["root"].location.y = -1.8
@@ -519,11 +525,13 @@ def build_one_scene(locale, index, duration, out_dir):
         camera_setup((3.0, -7.2, 2.05), (0, 1.45, 1.25),
                      (1.15, -5.4, 1.9), (0, 1.55, 1.35), start, end, 48)
     else:
-        noah = character(m, "Noah", (-0.65, 0.05, 0), "noah", "blond")
+        # Part 1 keeps Noah physically off-screen. Only his canonical red
+        # jacket sleeve and hand enter the close-up beside the phone.
+        cube("Noah red jacket sleeve", (2.15, -0.28, 1.10), (1.05, 0.42, 0.40), m["noah"], 0.12)
+        sphere("Noah hand beside phone", (1.62, -0.43, 1.18), (0.22, 0.16, 0.13), m["skin"])
         phone(m, words["friend"], (1.45, -0.3, 1.38), 0.9)
-        animate_person(noah, start, end, talk=True)
-        camera_setup((3.4, -6.8, 2.5), (0.0, 0.0, 1.35),
-                     (2.4, -5.5, 2.2), (0.05, 0.0, 1.35), start, end, 43)
+        camera_setup((3.4, -6.8, 2.5), (1.15, -0.05, 1.30),
+                     (2.4, -5.5, 2.2), (1.35, -0.05, 1.30), start, end, 58)
 
     light_scene(m, index)
     if index in (1, 2, 6):
