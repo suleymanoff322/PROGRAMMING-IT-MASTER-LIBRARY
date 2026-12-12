@@ -73,6 +73,9 @@ def normalize_text(value: str) -> str:
 
 
 def compare_srt(path: Path, expected: list[dict]) -> None:
+    # SRT cues are chronological even if an authoring file was originally
+    # assembled by content category (phone messages vs dialogue).
+    expected = sorted(expected, key=lambda cue: (cue["start"], cue["end"]))
     actual = parse_srt(path)
     if len(actual) != len(expected):
         raise ValueError(f"{path}: {len(actual)} cues; expected {len(expected)}")
