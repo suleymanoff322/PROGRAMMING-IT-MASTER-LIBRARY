@@ -52,20 +52,20 @@
       "text": "Ich habe dich nie verlassen."
     },
     {
-      "id": "friend_phone",
-      "start": 40,
-      "end": 44.5,
-      "type": "phone_message",
-      "speaker": null,
-      "text": "Schau jetzt auf das Handy deines Freundes."
-    },
-    {
       "id": "unknown_whisper",
       "start": 33.2,
       "end": 36.4,
       "type": "dialogue",
       "speaker": "UNKNOWN",
       "text": "Ich habe dich nie verlassen."
+    },
+    {
+      "id": "friend_phone",
+      "start": 40,
+      "end": 44.5,
+      "type": "phone_message",
+      "speaker": null,
+      "text": "Schau jetzt auf das Handy deines Freundes."
     },
     {
       "id": "noah_reply",
