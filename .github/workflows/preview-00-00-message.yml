@@ -68,12 +68,12 @@ jobs:
 
       - name: Generate matching voice, score and SFX
         env:
-          LOCALE: ${{ inputs.locale }}
+          LOCALE: ${{ inputs.locale || 'en' }}
         run: python video-projects/00-00-message/build_production.py --locale "$LOCALE" --skip-scenes
 
       - name: Render review MP4 and run preview QC
         env:
-          LOCALE: ${{ inputs.locale }}
+          LOCALE: ${{ inputs.locale || 'en' }}
         run: |
           python video-projects/00-00-message/render.py \
             --locale "$LOCALE" \
@@ -89,7 +89,7 @@ jobs:
       - name: Upload preview and editable audio stems
         uses: actions/upload-artifact@v4
         with:
-          name: 00-00-message-review-preview-${{ inputs.locale }}
+          name: 00-00-message-review-preview-${{ inputs.locale || 'en' }}
           path: output/*
           if-no-files-found: error
           retention-days: 14
