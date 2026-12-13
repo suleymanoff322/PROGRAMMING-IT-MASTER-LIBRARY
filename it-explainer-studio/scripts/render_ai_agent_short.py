@@ -194,11 +194,25 @@ def create_visuals(hero_path: Path, visual_dir: Path) -> dict[str, Path]:
     # Three core components.
     modules = backdrop(hero_dir)
     modules = add_top_label(modules, "AGENTİN 3 ƏSAS HİSSƏSİ")
-    orb = hero_dir.crop((62, 125, 166, 280))
-    orb = ImageOps.fit(orb, (430, 500), method=Image.Resampling.LANCZOS)
-    orb = orb.filter(ImageFilter.UnsharpMask(radius=2, percent=125, threshold=2))
-    modules.paste(orb.convert("RGBA"), (325, 350))
+    # Draw a clean, legible AI core instead of a partial character crop.
     d = ImageDraw.Draw(modules)
+    d.ellipse((325, 340, 755, 770), fill=(8, 34, 74, 235),
+              outline=(70, 216, 255, 245), width=8)
+    d.ellipse((400, 415, 680, 695), fill=(12, 67, 111, 245),
+              outline=(117, 230, 255, 235), width=5)
+    d.ellipse((455, 470, 625, 640), fill=(15, 102, 158, 245),
+              outline=(172, 242, 255, 240), width=4)
+    ai_font = font(96, True)
+    ai_box = d.textbbox((0, 0), "AI", font=ai_font)
+    d.text(((W - (ai_box[2] - ai_box[0])) // 2, 505), "AI",
+           font=ai_font, fill=(248, 253, 255, 255))
+    for x1, y1, x2, y2 in [
+        (280, 555, 405, 555), (675, 555, 800, 555),
+        (540, 285, 540, 345), (540, 765, 540, 835)
+    ]:
+        d.line((x1, y1, x2, y2), fill=(77, 211, 255, 230), width=7)
+    for cx, cy in [(280,555),(800,555),(540,285),(540,835)]:
+        d.ellipse((cx-15,cy-15,cx+15,cy+15),fill=(125,230,255,255))
     cards = [
         (95, 990, 985, 1180, "MODEL", "Növbəti addımı seçir"),
         (95, 1235, 985, 1425, "ALƏTLƏR", "Kod və əməliyyatları icra edir"),
@@ -303,7 +317,7 @@ def synthesize_music(ffmpeg: str, target: Path) -> None:
         "-f", "lavfi", "-i", f"sine=frequency=110:sample_rate=48000:duration=35",
         "-f", "lavfi", "-i", f"sine=frequency=164.81:sample_rate=48000:duration=35",
         "-filter_complex",
-        "[0:a]volume=0.018,lowpass=f=240[a0];[1:a]volume=0.012,lowpass=f=260[a1];"
+        "[0:a]volume=0.12,lowpass=f=240[a0];[1:a]volume=0.08,lowpass=f=260[a1];"
         "[a0][a1]amix=inputs=2:normalize=0,afade=t=in:st=0:d=1.5,afade=t=out:st=31:d=4[out]",
         "-map", "[out]", "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", str(target)
     ])
