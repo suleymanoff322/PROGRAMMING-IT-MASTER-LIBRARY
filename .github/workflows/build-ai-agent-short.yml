@@ -1,0 +1,80 @@
+name: Build AI Agent 35s Short
+
+on:
+  push:
+    branches:
+      - it-explainer-studio
+    paths:
+      - 'it-explainer-studio/episodes/ai-agent-explained/**'
+      - 'it-explainer-studio/scripts/render_ai_agent_short.py'
+      - 'it-explainer-studio/requirements.txt'
+      - '.github/workflows/build-ai-agent-short.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-agent-short-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: it-explainer-studio/requirements.txt
+
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install render dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r it-explainer-studio/requirements.txt
+
+      - name: Render 35-second Azerbaijani short
+        run: |
+          python it-explainer-studio/scripts/render_ai_agent_short.py \
+            --episode-dir it-explainer-studio/episodes/ai-agent-explained \
+            --output-dir output
+
+      - name: Verify final MP4 streams and exact format
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          mp4 = Path("output/ai-agent-explained-az/AI-Agent-Explained-35s-AZ.mp4")
+          data = json.loads(subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_entries",
+              "format=duration:stream=codec_type,width,height",
+              "-of", "json", str(mp4)
+          ], text=True))
+          streams = data["streams"]
+          video = next((x for x in streams if x["codec_type"] == "video"), None)
+          audio = next((x for x in streams if x["codec_type"] == "audio"), None)
+          duration = float(data["format"]["duration"])
+          assert video and audio, "MP4 must contain both video and audio streams"
+          assert (video["width"], video["height"]) == (1080, 1920), "Expected 1080x1920"
+          assert 34.7 <= duration <= 35.2, f"Expected 35 seconds, got {duration}"
+          subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-f", "null", "-"], check=True)
+          print(f"PASS: {duration:.2f}s, 1080x1920, video={video['codec_type']}, audio={audio['codec_type']}")
+          PY
+
+      - name: Upload MP4, captions and separate audio stems
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-Agent-Explained-35s-AZ
+          path: output/ai-agent-explained-az/*
+          if-no-files-found: error
+          retention-days: 30
