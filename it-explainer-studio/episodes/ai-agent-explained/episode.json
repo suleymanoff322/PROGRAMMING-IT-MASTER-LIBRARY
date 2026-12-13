@@ -1,0 +1,77 @@
+{
+  "id": "ai-agent-explained",
+  "title": "AI Agent necə işləyir?",
+  "language": "az",
+  "target_duration_seconds": 35,
+  "format": {
+    "platform": "YouTube Shorts",
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "cast": {
+    "learner": {
+      "display_name": "Leyla",
+      "role": "Curious learner",
+      "voice": "az-AZ-BanuNeural",
+      "gender": "female"
+    },
+    "mentor": {
+      "display_name": "Murad",
+      "role": "Technology mentor",
+      "voice": "az-AZ-BabekNeural",
+      "gender": "male"
+    }
+  },
+  "dialogue": [
+    {
+      "speaker": "learner",
+      "text": "AI agent adi chatbotdan nə ilə fərqlənir?",
+      "caption": "AI agent adi chatbotdan nə ilə fərqlənir?",
+      "visual": "student"
+    },
+    {
+      "speaker": "mentor",
+      "text": "Chatbot sualına cavab verir. AI agent isə məqsəd alır, plan qurur və işi addım-addım icra edir.",
+      "caption": "Chatbot cavab verir. AI agent işi icra edir.",
+      "visual": "mentor"
+    },
+    {
+      "speaker": "learner",
+      "text": "Məsələn, ona yeni veb-sayt yarat desəm?",
+      "caption": "Ona veb-sayt yarat desəm?",
+      "visual": "student"
+    },
+    {
+      "speaker": "mentor",
+      "text": "Əvvəl tapşırığı hissələrə bölür. Sonra kod yazan alətdən istifadə edir, brauzerdə yoxlayır və səhvləri düzəldir.",
+      "caption": "Plan qurur, kod yazır, test edir.",
+      "visual": "flow"
+    },
+    {
+      "speaker": "learner",
+      "text": "Bəs o, bütün bunları necə idarə edir?",
+      "caption": "Bütün bu addımları necə idarə edir?",
+      "visual": "student"
+    },
+    {
+      "speaker": "mentor",
+      "text": "Model növbəti addımı seçir, alətlər əməliyyatı yerinə yetirir, yaddaş isə vacib konteksti saxlayır.",
+      "caption": "Model planlayır. Alətlər işləyir. Yaddaş xatırlayır.",
+      "visual": "tools"
+    },
+    {
+      "speaker": "learner",
+      "text": "Deməli, özü işləyə bilir?",
+      "caption": "Deməli, özü işləyə bilir?",
+      "visual": "modules"
+    },
+    {
+      "speaker": "mentor",
+      "text": "Bəli, amma təhlükəsizlik və son yoxlama insanda qalmalıdır.",
+      "caption": "Son yoxlama həmişə insanda qalmalıdır.",
+      "visual": "outro"
+    }
+  ]
+}
