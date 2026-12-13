@@ -123,3 +123,14 @@ Keep the speaker IDs `mentor` and `learner` to reuse the default voice profiles,
 
 ## Rights and privacy
 Use images, characters, recordings, music, sound effects and fonts that you own or are licensed to use. Keep API credentials in GitHub Actions secrets, never in JSON files or commits. This pipeline does not auto-upload or publish any video.
+
+
+## Real 3D animated film generation (Creative Claw)
+
+For multi-shot animated films with reusable characters, native AI video clips, character voices and lip-sync workflows, see the Creative Claw integration:
+
+- [Integration setup and connection](../integrations/creative-claw/README.md)
+- [3D animation production profile for Leyla and Murad](../integrations/creative-claw/FILM-PRODUCTION-PROFILE.md)
+- [Creative Claw MCP config](../integrations/creative-claw/openai/mcp.json)
+
+Important: the included files are official open-source workflow instructions and the MCP endpoint config. The image/video/speech models run on Creative Claw's hosted service and require a connected Creative Claw account. A GitHub Actions workflow cannot inherit the ChatGPT OAuth session automatically. This integration does not turn the local still-image renderer into a 3D video model; use the Creative Claw Film and Character workflows to generate actual moving character footage, then use this repository for production guidance and project organization.
