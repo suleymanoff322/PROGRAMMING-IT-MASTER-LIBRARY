@@ -134,3 +134,7 @@ For multi-shot animated films with reusable characters, native AI video clips, c
 - [Creative Claw MCP config](../integrations/creative-claw/openai/mcp.json)
 
 Important: the included files are official open-source workflow instructions and the MCP endpoint config. The image/video/speech models run on Creative Claw's hosted service and require a connected Creative Claw account. A GitHub Actions workflow cannot inherit the ChatGPT OAuth session automatically. This integration does not turn the local still-image renderer into a 3D video model; use the Creative Claw Film and Character workflows to generate actual moving character footage, then use this repository for production guidance and project organization.
+
+## Speech-to-text (OpenAI)
+
+For transcribing recorded voice notes, lessons, interviews, and other source media before scriptwriting, see [OpenAI Speech-to-Text integration](../integrations/openai-speech/README.md). New work uses the current `gpt-transcribe` model rather than deprecated `whisper-1`. This API integration requires an OpenAI API key and does not alter ChatGPT's internal voice pipeline.
