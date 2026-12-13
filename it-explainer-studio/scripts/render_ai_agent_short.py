@@ -114,8 +114,8 @@ def create_visuals(hero_path: Path, visual_dir: Path) -> dict[str, Path]:
     bg = backdrop(hero_dir)
 
     # The same two presenter designs are retained in every character shot.
-    female_crop = hero_dir.crop((0, 210, 275, 845))
-    male_crop = hero_dir.crop((210, 80, 512, 760))
+    female_crop = hero_dir.crop((0, 70, 112, 365))
+    male_crop = hero_dir.crop((95, 20, 224, 355))
 
     def portrait_scene(crop, title, filename, align="left"):
         canvas = bg.copy()
@@ -194,7 +194,7 @@ def create_visuals(hero_path: Path, visual_dir: Path) -> dict[str, Path]:
     # Three core components.
     modules = backdrop(hero_dir)
     modules = add_top_label(modules, "AGENTİN 3 ƏSAS HİSSƏSİ")
-    orb = hero_dir.crop((150, 360, 380, 660))
+    orb = hero_dir.crop((62, 125, 166, 280))
     orb = ImageOps.fit(orb, (430, 500), method=Image.Resampling.LANCZOS)
     orb = orb.filter(ImageFilter.UnsharpMask(radius=2, percent=125, threshold=2))
     modules.paste(orb.convert("RGBA"), (325, 350))
@@ -355,7 +355,7 @@ def main() -> int:
     ffmpeg = require("ffmpeg")
     ffprobe = require("ffprobe")
     manifest = json.loads((episode_dir / "episode.json").read_text(encoding="utf-8"))
-    hero = episode_dir / "assets" / "hero.webp"
+    hero = episode_dir / "assets" / "hero.jpg"
     if not hero.is_file():
         raise RuntimeError(f"Presenter artwork missing: {hero}")
     voices = {
