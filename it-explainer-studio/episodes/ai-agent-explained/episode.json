@@ -27,51 +27,39 @@
   "dialogue": [
     {
       "speaker": "learner",
-      "text": "AI agent adi chatbotdan nə ilə fərqlənir?",
-      "caption": "AI agent adi chatbotdan nə ilə fərqlənir?",
+      "text": "AI agent chatbotdan nə ilə fərqlənir?",
+      "caption": "AI agent chatbotdan nə ilə fərqlənir?",
       "visual": "student"
     },
     {
       "speaker": "mentor",
-      "text": "Chatbot sualına cavab verir. AI agent isə məqsəd alır, plan qurur və işi addım-addım icra edir.",
-      "caption": "Chatbot cavab verir. AI agent işi icra edir.",
+      "text": "Chatbot cavab verir. Agent isə məqsəd alır, plan qurur və işi yerinə yetirir.",
+      "caption": "Chatbot cavab verir. Agent işi görür.",
       "visual": "mentor"
     },
     {
       "speaker": "learner",
-      "text": "Məsələn, ona yeni veb-sayt yarat desəm?",
-      "caption": "Ona veb-sayt yarat desəm?",
+      "text": "Məsələn, saytı özü yarada bilər?",
+      "caption": "Saytı özü yarada bilər?",
       "visual": "student"
     },
     {
       "speaker": "mentor",
-      "text": "Əvvəl tapşırığı hissələrə bölür. Sonra kod yazan alətdən istifadə edir, brauzerdə yoxlayır və səhvləri düzəldir.",
-      "caption": "Plan qurur, kod yazır, test edir.",
-      "visual": "flow"
-    },
-    {
-      "speaker": "learner",
-      "text": "Bəs o, bütün bunları necə idarə edir?",
-      "caption": "Bütün bu addımları necə idarə edir?",
-      "visual": "student"
-    },
-    {
-      "speaker": "mentor",
-      "text": "Model növbəti addımı seçir, alətlər əməliyyatı yerinə yetirir, yaddaş isə vacib konteksti saxlayır.",
-      "caption": "Model planlayır. Alətlər işləyir. Yaddaş xatırlayır.",
+      "text": "Bəli. Kod yazır, brauzerdə test edir və səhvləri düzəldir.",
+      "caption": "Kod yazır. Test edir. Səhvləri düzəldir.",
       "visual": "tools"
     },
     {
       "speaker": "learner",
-      "text": "Deməli, özü işləyə bilir?",
-      "caption": "Deməli, özü işləyə bilir?",
-      "visual": "modules"
+      "text": "Bəs bütün bunları nə idarə edir?",
+      "caption": "Bütün addımları nə idarə edir?",
+      "visual": "student"
     },
     {
       "speaker": "mentor",
-      "text": "Bəli, amma təhlükəsizlik və son yoxlama insanda qalmalıdır.",
-      "caption": "Son yoxlama həmişə insanda qalmalıdır.",
-      "visual": "outro"
+      "text": "Model addımı seçir, alətlər işi görür, yaddaş konteksti saxlayır. Son yoxlama isə insanda qalır.",
+      "caption": "Model planlayır. Alətlər işləyir. İnsan yoxlayır.",
+      "visual": "modules"
     }
   ]
 }
