@@ -1,6 +1,6 @@
 # 00:00 Message — Roblox Mystery Shorts
 
-**Status:** Pre-production / bilingual localization complete  
+**Status:** Sample build requested for review / bilingual localization complete  
 **Format:** YouTube Shorts, 9:16 vertical, 1080×1920 target  
 **Target duration:** 45 seconds  
 **Visual style:** Cinematic animated cartoon with expressive Roblox-inspired block characters  
